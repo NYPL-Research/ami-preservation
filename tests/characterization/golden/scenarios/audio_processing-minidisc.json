@@ -56,10 +56,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "44100",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r01_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
@@ -102,10 +102,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "44100",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r02_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
@@ -148,10 +148,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "44100",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r03_sc.mp4"
       ],
       "cwd": "<SANDBOX>"

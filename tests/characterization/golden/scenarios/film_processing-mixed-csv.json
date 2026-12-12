@@ -20,6 +20,21 @@
     },
     {
       "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/root/mym_222222_s01/PreservationMasters/mym_222222_s01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
         "ffmpeg",
         "-y",
         "-i",
@@ -33,6 +48,21 @@
         "-movflags",
         "+faststart",
         "<SANDBOX>/root/mym_222222_s01/ServiceCopies/mym_222222_s01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/root/mym_333333_s01/PreservationMasters/mym_333333_s01_pm.flac"
       ],
       "cwd": "<SANDBOX>"
     },

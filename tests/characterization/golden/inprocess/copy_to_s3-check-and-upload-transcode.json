@@ -62,6 +62,25 @@
       "svc": "aws"
     },
     {
+      "capture_output": true,
+      "check": true,
+      "cmd": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/bags/mym_200002/data/EditMasters/mym_200002_v01f02_em.flac"
+      ],
+      "op": "run",
+      "svc": "proc",
+      "text": true
+    },
+    {
       "cmd": [
         "ffmpeg",
         "-y",
@@ -71,10 +90,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-dither_method",
-        "rectangular",
         "-ar",
-        "44100",
+        "48000",
+        "-movflags",
+        "+faststart",
         "-loglevel",
         "error",
         "<WORK>/tmp/<TMPNAME>/mym_200002_v01f02_em.mp4"

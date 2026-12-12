@@ -4,6 +4,12 @@ import os
 import argparse
 import subprocess
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 def convert_audio(file_path, output_format):
     if output_format == "mp3":
         output_file = f"{os.path.splitext(file_path)[0]}.mp3"
@@ -22,10 +28,7 @@ def convert_audio(file_path, output_format):
         command = [
             "ffmpeg",
             "-i", file_path,
-            "-c:a", "aac",
-            "-b:a", "320k",
-            "-dither_method", "rectangular",
-            "-ar", "44100",
+            *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(file_path)),
             output_file
         ]
 

@@ -104,8 +104,7 @@ def generate_audio_service_copy(flac_file, film_folder):
         "ffmpeg",
         "-y",
         "-i", str(flac_file),
-        *ffmpeg.AAC_AUDIO_ARGS,
-        "-movflags", "+faststart",
+        *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(flac_file)),
         str(output_file)
     ]
     LOGGER.info("Generating audio Service Copy %s from %s", output_file, flac_file)

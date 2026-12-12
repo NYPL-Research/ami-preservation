@@ -29,6 +29,12 @@ from subprocess import CalledProcessError
 from tqdm import tqdm
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 
 # Centralized glob patterns
 PATTERNS = {
@@ -223,10 +229,7 @@ class SimplifiedAudioProcessor:
             "-y",  # Overwrite output files without asking
             "-i", str(flac),
             "-threads", "0",
-            "-c:a", "aac",
-            "-b:a", "320k",
-            "-movflags", "+faststart",
-            "-ar", "48000",
+            *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(flac)),
             str(output_file)
         ]
 

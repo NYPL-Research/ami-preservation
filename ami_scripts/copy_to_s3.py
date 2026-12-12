@@ -15,6 +15,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import aws
+from ami_scripts.common import ffmpeg
 
 try:
     import boto3
@@ -219,9 +220,9 @@ def check_bucket(s3_client, filenames_list, bucket_name):
     return to_upload
 
 def transcode_flac(input_path, output_path, dry_run=False):
-    cmd = ["ffmpeg", "-y", "-i", input_path, "-c:a", "aac", "-b:a", "320k", 
-           "-dither_method", "rectangular", "-ar", "44100", "-loglevel", "error", output_path]
     if dry_run: return True
+    cmd = ["ffmpeg", "-y", "-i", input_path, *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(input_path)),
+           "-loglevel", "error", output_path]
     return subprocess.run(cmd).returncode == 0
 
 def create_modified_json(input_path, output_path, new_ref, dry_run=False):

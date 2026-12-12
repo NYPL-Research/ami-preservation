@@ -27,6 +27,12 @@ from enum import Enum
 from subprocess import CalledProcessError
 from tqdm import tqdm
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 # Centralized glob patterns
 PATTERNS = {
     'pm_aea': "**/*_pm.aea",
@@ -244,26 +250,6 @@ class SimplifiedAudioProcessor:
             return 0.0
 
     @staticmethod
-    def _ffprobe_sample_rate(media_path: Path) -> str:
-        """
-        Return sample rate using ffprobe.
-        Falls back to '48000' if sample rate can't be determined.
-        """
-        cmd = [
-            "ffprobe",
-            "-v", "error",
-            "-select_streams", "a:0",
-            "-show_entries", "stream=sample_rate",
-            "-of", "default=noprint_wrappers=1:nokey=1",
-            str(media_path),
-        ]
-        try:
-            out = subprocess.run(cmd, capture_output=True, text=True, check=True).stdout.strip()
-            return out if out and out.isdigit() else "48000"
-        except Exception:
-            return "48000"
-
-    @staticmethod
     def _parse_ffmpeg_time_to_seconds(line: str) -> Optional[float]:
         """
         Parse ffmpeg stderr status lines like:
@@ -351,19 +337,11 @@ class SimplifiedAudioProcessor:
             new_stem = flac.stem.replace('_em', '_sc')
             output_file = dest_dir / f"{new_stem}.mp4"
 
-            sample_rate = self._ffprobe_sample_rate(flac)
-            
-            # Downsample to 48kHz if the source is 96kHz or higher, otherwise keep native
-            sc_sample_rate = "48000" if sample_rate.isdigit() and int(sample_rate) >= 96000 else sample_rate
-
             command = [
                 "ffmpeg",
                 "-y",  # overwrite
                 "-i", str(flac),
-                "-c:a", "aac",
-                "-b:a", "320k",
-                "-movflags", "+faststart",
-                "-ar", sc_sample_rate,
+                *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(flac)),
                 str(output_file),
             ]
 

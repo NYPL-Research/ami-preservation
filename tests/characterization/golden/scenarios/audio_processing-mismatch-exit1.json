@@ -68,10 +68,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "48000",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_666666/ServiceCopies/myd_666666_v01f02_sc.mp4"
       ],
       "cwd": "<SANDBOX>"

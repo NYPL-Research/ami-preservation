@@ -58,6 +58,21 @@
     },
     {
       "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
         "ffmpeg",
         "-y",
         "-i",
@@ -68,11 +83,26 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "48000",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac"
       ],
       "cwd": "<SANDBOX>"
     },
@@ -88,10 +118,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "48000",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
