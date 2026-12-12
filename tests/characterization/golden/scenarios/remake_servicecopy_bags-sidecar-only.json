@@ -18,17 +18,17 @@
       "status": "changed"
     },
     "bags/bag1/manifest-md5.txt": {
-      "content": "<DATE-DEPENDENT> data/ServiceCopies/myh_123456_v01_sc.json\n5a8d50bb17f77c475d3fcfc8f355b6d3  data/ServiceCopies/myh_123456_v01_sc.mp4\n",
-      "size": 150,
+      "content": "<DATE-DEPENDENT>  data/ServiceCopies/myh_123456_v01_sc.json\n5a8d50bb17f77c475d3fcfc8f355b6d3  data/ServiceCopies/myh_123456_v01_sc.mp4\n",
+      "size": 151,
       "status": "changed"
     },
     "bags/bag1/tagmanifest-md5.txt": {
-      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\nb20315be85d624da90f738caca240ae8  manifest-md5.txt\n",
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n25a554e4c3f1de0f0924e8283c2b926d  manifest-md5.txt\n",
       "size": 142,
       "status": "changed"
     }
   },
   "module": "remake_servicecopy_bags",
-  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - WARNING - No PM found for myh_123456_v01_sc.mp4; expected myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Updating sidecar: myh_123456_v01_sc.json\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Calculated Payload-Oxum: 156647.2\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - WARNING - No PM found for myh_123456_v01_sc.mp4; expected myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Updating sidecar: myh_123456_v01_sc.json\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 156647.2\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
   "stdout": ""
 }

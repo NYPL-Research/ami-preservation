@@ -49,17 +49,17 @@
       "status": "changed"
     },
     "bags/bag1/manifest-md5.txt": {
-      "content": "2459386505c922f63619683f4a62ec82 data/ServiceCopies/myh_123456_v01_sc.mp4\n",
-      "size": 74,
+      "content": "2459386505c922f63619683f4a62ec82  data/ServiceCopies/myh_123456_v01_sc.mp4\n",
+      "size": 75,
       "status": "changed"
     },
     "bags/bag1/tagmanifest-md5.txt": {
-      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n67d3c9b5d4ba211e2df9f734ff72c2cc  manifest-md5.txt\n",
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\nc1cd375329d8168ab67472b1e9c64c8e  manifest-md5.txt\n",
       "size": 142,
       "status": "changed"
     }
   },
   "module": "remake_servicecopy_bags",
-  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Re-transcoding SC file: myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Calculated Payload-Oxum: 178304.1\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Re-transcoding SC file: myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 178304.1\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
   "stdout": ""
 }

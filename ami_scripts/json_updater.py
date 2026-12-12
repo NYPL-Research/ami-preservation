@@ -6,8 +6,13 @@ import logging
 from pathlib import Path
 import re
 from pymediainfo import MediaInfo
-import hashlib
 import os
+
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import bagit
 
 def get_args():
     parser = argparse.ArgumentParser(description='Update JSON files in a directory')
@@ -161,106 +166,28 @@ def extract_file_role(filename):
 
 
 def update_json_checksums(source_directory):
-    manifest_path = source_directory / 'manifest-md5.txt'
-    if not manifest_path.exists():
+    """Re-hash every JSON sidecar under data/ in manifest-md5.txt."""
+    json_files = sorted(source_directory.glob('data/**/*.json'))
+    changed = [json_file.relative_to(source_directory).as_posix() for json_file in json_files]
+    if not bagit.update_manifest(source_directory, changed, logging.getLogger()):
         logging.error("Manifest file not found.")
         return
-
-    # Read existing checksums into a dictionary
-    existing_checksums = {}
-    with open(manifest_path, "r") as manifest:
-        for line in manifest:
-            if line.strip():
-                hash_sum, file_name = line.strip().split(maxsplit=1)
-                existing_checksums[file_name] = hash_sum
-
-    # Update checksums for .json files, keeping relative paths
-    json_files = list(source_directory.glob('data/**/*.json'))  # Focus only on JSON files under 'data/'
-    for json_file in json_files:
-        with open(json_file, "rb") as file:
-            file_data = file.read()
-            checksum = hashlib.md5(file_data).hexdigest()
-        relative_path = json_file.relative_to(source_directory)  # Get relative path to file from source directory
-        existing_checksums[str(relative_path)] = checksum  # Use relative path in the manifest
-
-    # Write all checksums back to the manifest, maintaining path structure
-    with open(manifest_path, 'w') as manifest:
-        for file_name, hash_sum in sorted(existing_checksums.items()):  # Sort to maintain consistent order
-            manifest.write(f'{hash_sum} {file_name}\n')
-
     logging.info("Updated JSON checksums in manifest-md5.txt")
 
 
 
 def update_payload_oxum(source_directory):
-    data_directory = source_directory / 'data'
-    if not data_directory.exists():
+    if not (source_directory / 'data').exists():
         logging.error("Data directory does not exist in the bag.")
         return
-
-    total_size = 0
-    total_files = 0
-
-    # Ensure only payload files in 'data' directory are counted
-    for file in data_directory.rglob('*'):
-        if file.is_file():
-            total_size += file.stat().st_size
-            total_files += 1
-
-    oxum = f'{total_size}.{total_files}'
-    bag_info_path = source_directory / 'bag-info.txt'
-    if bag_info_path.exists():
-        with open(bag_info_path, 'r') as file:
-            lines = file.readlines()
-
-        with open(bag_info_path, 'w') as file:
-            for line in lines:
-                if line.startswith('Payload-Oxum'):
-                    file.write(f'Payload-Oxum: {oxum}\n')
-                else:
-                    file.write(line)
-
-        logging.info(f"Updated Payload-Oxum to {oxum} in bag-info.txt")
-    else:
+    if not bagit.update_payload_oxum(source_directory, logging.getLogger()):
         logging.error("bag-info.txt not found.")
-
-
-def calculate_file_checksum(file_path):
-    """Utility function to calculate MD5 checksum for a given file."""
-    hash_md5 = hashlib.md5()
-    with open(file_path, "rb") as f:
-        for chunk in iter(lambda: f.read(4096), b""):
-            hash_md5.update(chunk)
-    return hash_md5.hexdigest()
 
 
 def update_tagmanifest_checksums(source_directory):
     """Update checksums in tagmanifest-md5.txt for bag-info.txt and manifest-md5.txt."""
-    tagmanifest_path = source_directory / 'tagmanifest-md5.txt'
-    if not tagmanifest_path.exists():
+    if not bagit.update_tagmanifest(source_directory, logging.getLogger()):
         logging.error("Tagmanifest file not found.")
-        return
-
-    # Read existing checksums into a dictionary
-    checksums = {}
-    with open(tagmanifest_path, "r") as file:
-        for line in file:
-            parts = line.strip().split(' ', 1)
-            if len(parts) == 2:
-                checksums[parts[1]] = parts[0]
-
-    # Update checksums for bag-info.txt and manifest-md5.txt
-    for filename in ['bag-info.txt', 'manifest-md5.txt']:
-        file_path = source_directory / filename
-        if file_path.exists():
-            checksums[filename] = calculate_file_checksum(file_path)
-
-    # Write updated checksums back to tagmanifest-md5.txt
-    with open(tagmanifest_path, 'w') as file:
-        for filename, checksum in checksums.items():
-            file.write(f'{checksum} {filename}\n')
-
-    logging.info("Updated tagmanifest-md5.txt with new checksums.")
 
 
 def main():

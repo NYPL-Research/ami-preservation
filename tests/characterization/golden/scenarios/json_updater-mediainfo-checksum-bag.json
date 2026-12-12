@@ -25,17 +25,17 @@
       "status": "changed"
     },
     "123456/manifest-md5.txt": {
-      "content": "<DATE-DEPENDENT> data/PreservationMasters/myd_123456_v01_pm.json\nfd3742ac503290fd4492eda4347f2263 data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATE-DEPENDENT> data/ServiceCopies/myd_123456_v01_sc.json\n74ee449e83b97ff5803ad4b4aebbac77 data/ServiceCopies/myd_123456_v01_sc.mp4\n",
-      "size": 310,
+      "content": "<DATE-DEPENDENT>  data/PreservationMasters/myd_123456_v01_pm.json\nfd3742ac503290fd4492eda4347f2263  data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATE-DEPENDENT>  data/ServiceCopies/myd_123456_v01_sc.json\n74ee449e83b97ff5803ad4b4aebbac77  data/ServiceCopies/myd_123456_v01_sc.mp4\n",
+      "size": 314,
       "status": "changed"
     },
     "123456/tagmanifest-md5.txt": {
-      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\ne15505c22e082bbd6c17f9b6c30c6db2  manifest-md5.txt\n<DATE-DEPENDENT> bag-info.txt\n5526cb1ad615bac0808b4c2d9f87ed82 manifest-md5.txt\n",
-      "size": 238,
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n35a275fdc0146061e0057f4483632630  manifest-md5.txt\n",
+      "size": 142,
       "status": "changed"
     }
   },
   "module": "json_updater",
-  "stderr": "INFO:root:Media information updated in all JSON files\nINFO:root:Updated JSON checksums in manifest-md5.txt\nINFO:root:Updated Payload-Oxum to 1693959.4 in bag-info.txt\nINFO:root:Updated tagmanifest-md5.txt with new checksums.\n",
+  "stderr": "INFO:root:Media information updated in all JSON files\nINFO:root:Updated manifest-md5.txt\nINFO:root:Updated JSON checksums in manifest-md5.txt\nINFO:root:Updated Payload-Oxum to 1693959.4\nINFO:root:Updated tagmanifest-md5.txt\n",
   "stdout": ""
 }

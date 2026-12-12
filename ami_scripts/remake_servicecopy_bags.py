@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import argparse
-import hashlib
 import json
 import logging
 import os
@@ -16,6 +15,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import bagit
 
 try:
     from pymediainfo import MediaInfo
@@ -35,7 +35,6 @@ REQUIRED_BAGIT_FILES = ['bag-info.txt', 'bagit.txt', 'manifest-md5.txt', 'tagman
 SILENCE_THRESHOLD = -60.0  # dB
 DEFAULT_MATCH_THRESHOLD = 5
 DEFAULT_PROBE_DURATION = 120
-CHUNK_SIZE = 4096
 
 
 def is_bag(directory: Path) -> bool:
@@ -552,204 +551,6 @@ def update_sidecar_json(data_dir: Path) -> List[str]:
     return modified_files
 
 
-def calculate_md5(file_path: Path) -> str:
-    """
-    Calculate MD5 checksum for a file.
-    
-    Args:
-        file_path: Path to file
-        
-    Returns:
-        MD5 checksum as hex string
-    """
-    logger.debug(f"Calculating MD5 for: {file_path}")
-    hash_md5 = hashlib.md5()
-    
-    try:
-        with open(file_path, 'rb') as f:
-            for chunk in iter(lambda: f.read(CHUNK_SIZE), b''):
-                hash_md5.update(chunk)
-        return hash_md5.hexdigest()
-    except Exception as e:
-        logger.error(f"Failed to calculate MD5 for {file_path}: {e}")
-        raise
-
-
-def update_manifests(bag_path: Path, modified_paths: List[str]) -> None:
-    """
-    Update BagIt manifest files with new checksums.
-    
-    Args:
-        bag_path: Path to BagIt bag directory
-        modified_paths: List of modified file paths relative to bag_path
-    """
-    manifest_path = bag_path / 'manifest-md5.txt'
-    tag_manifest_path = bag_path / 'tagmanifest-md5.txt'
-
-    # Update manifest-md5.txt
-    if manifest_path.exists():
-        try:
-            with open(manifest_path, 'r') as f:
-                lines = f.readlines()
-
-            updated_lines = []
-            for line in lines:
-                parts = line.strip().split(' ', 1)
-                if len(parts) != 2:
-                    updated_lines.append(line)
-                    continue
-                    
-                old_checksum, rel_path = parts
-                rel_path = rel_path.strip()
-                
-                if rel_path in modified_paths:
-                    full_path = bag_path / rel_path
-                    if full_path.is_file():
-                        new_checksum = calculate_md5(full_path)
-                        updated_lines.append(f"{new_checksum} {rel_path}\n")
-                    else:
-                        logger.warning(f"File not found for manifest update: {full_path}")
-                        updated_lines.append(line)
-                else:
-                    updated_lines.append(line)
-
-            with open(manifest_path, 'w') as f:
-                f.writelines(updated_lines)
-                
-            logger.info("Updated manifest-md5.txt")
-
-        except Exception as e:
-            logger.error(f"Failed to update manifest: {e}")
-            raise
-
-    # Update tagmanifest-md5.txt
-    if tag_manifest_path.exists() and manifest_path.exists():
-        try:
-            with open(tag_manifest_path, 'r') as f:
-                lines = f.readlines()
-
-            updated_lines = []
-            for line in lines:
-                parts = line.strip().split(' ', 1)
-                if len(parts) != 2:
-                    updated_lines.append(line)
-                    continue
-                    
-                old_checksum, filename = parts
-                if 'manifest-md5.txt' in filename:
-                    new_checksum = calculate_md5(manifest_path)
-                    updated_lines.append(f"{new_checksum} {filename}\n")
-                else:
-                    updated_lines.append(line)
-
-            with open(tag_manifest_path, 'w') as f:
-                f.writelines(updated_lines)
-                
-        except Exception as e:
-            logger.error(f"Failed to update tagmanifest: {e}")
-            raise
-
-
-def update_payload_oxum(bag_path: Path) -> None:
-    """
-    Recalculate and update Payload-Oxum in bag-info.txt.
-    
-    Args:
-        bag_path: Path to BagIt bag directory
-    """
-    data_path = bag_path / 'data'
-    bag_info_path = bag_path / 'bag-info.txt'
-
-    if not data_path.exists():
-        logger.warning(f"Data directory not found: {data_path}")
-        return
-
-    # Calculate totals
-    total_size = 0
-    total_files = 0
-
-    for file_path in data_path.rglob('*'):
-        if file_path.is_file():
-            total_size += file_path.stat().st_size
-            total_files += 1
-
-    new_oxum = f"{total_size}.{total_files}"
-    logger.info(f"Calculated Payload-Oxum: {new_oxum}")
-
-    # Update bag-info.txt
-    if bag_info_path.exists():
-        try:
-            with open(bag_info_path, 'r') as f:
-                lines = f.readlines()
-
-            updated_lines = []
-            oxum_found = False
-            
-            for line in lines:
-                if line.startswith('Payload-Oxum:'):
-                    updated_lines.append(f'Payload-Oxum: {new_oxum}\n')
-                    oxum_found = True
-                else:
-                    updated_lines.append(line)
-
-            if not oxum_found:
-                updated_lines.append(f'Payload-Oxum: {new_oxum}\n')
-
-            with open(bag_info_path, 'w') as f:
-                f.writelines(updated_lines)
-                
-        except Exception as e:
-            logger.error(f"Failed to update bag-info.txt: {e}")
-            raise
-
-
-def update_tagmanifest(bag_path: Path) -> None:
-    """
-    Update tagmanifest-md5.txt with new checksums for metadata files.
-    
-    Args:
-        bag_path: Path to BagIt bag directory
-    """
-    tag_manifest_path = bag_path / 'tagmanifest-md5.txt'
-    bag_info_path = bag_path / 'bag-info.txt'
-    manifest_path = bag_path / 'manifest-md5.txt'
-
-    if not tag_manifest_path.exists():
-        logger.warning(f"tagmanifest-md5.txt not found: {tag_manifest_path}")
-        return
-
-    try:
-        with open(tag_manifest_path, 'r') as f:
-            lines = f.readlines()
-
-        updated_lines = []
-        for line in lines:
-            parts = line.strip().split(' ', 1)
-            if len(parts) != 2:
-                updated_lines.append(line)
-                continue
-                
-            old_checksum, filename = parts
-
-            if 'manifest-md5.txt' in filename and manifest_path.exists():
-                new_checksum = calculate_md5(manifest_path)
-                updated_lines.append(f"{new_checksum} {filename}\n")
-            elif 'bag-info.txt' in filename and bag_info_path.exists():
-                new_checksum = calculate_md5(bag_info_path)
-                updated_lines.append(f"{new_checksum} {filename}\n")
-            else:
-                updated_lines.append(line)
-
-        with open(tag_manifest_path, 'w') as f:
-            f.writelines(updated_lines)
-            
-        logger.info("Updated tagmanifest-md5.txt")
-
-    except Exception as e:
-        logger.error(f"Failed to update tagmanifest: {e}")
-        raise
-
-
 def process_bag(bag_path: Path, source: str, audio_pan: str) -> None:
     """
     Process a single BagIt bag.
@@ -780,9 +581,7 @@ def process_bag(bag_path: Path, source: str, audio_pan: str) -> None:
 
         if rel_modified:
             # Update BagIt metadata
-            update_manifests(bag_path, rel_modified)
-            update_payload_oxum(bag_path)
-            update_tagmanifest(bag_path)
+            bagit.update_bag(bag_path, rel_modified, logger)
             
             logger.info(f"Successfully processed {len(rel_modified)} files in {bag_path}")
         else:
