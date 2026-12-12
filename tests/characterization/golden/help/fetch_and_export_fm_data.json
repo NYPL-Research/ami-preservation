@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: fetch_and_export_fm_data.py [-h] [--use-dev]\n\nFetch data from FileMaker database.\n\noptions:\n  -h, --help  show this help message and exit\n  --use-dev   Use the development server instead of the production server.\n"
+}

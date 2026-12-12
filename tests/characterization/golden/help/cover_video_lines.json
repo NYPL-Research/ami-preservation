@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: cover_video_lines.py [-h] (-d DIRECTORY | -f FILE) [-t TOP] [-b BOTTOM]\n                            [-p] [-s]\n\nCover top or bottom lines of video files with black.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory of video files.\n  -f FILE, --file FILE  Path to a single video file.\n  -t TOP, --top TOP     Number of lines to cover at the top.\n  -b BOTTOM, --bottom BOTTOM\n                        Number of lines to cover at the bottom.\n  -p, --preview         Preview the result using FFplay.\n  -s, --save            Save the processed video.\n"
+}

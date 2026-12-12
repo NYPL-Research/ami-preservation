@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: test_jdbc.py [-h] [--use-dev]\n\nTest JDBC connection to FileMaker Server\n\noptions:\n  -h, --help  show this help message and exit\n  --use-dev   Use the development server instead of the production server.\n"
+}

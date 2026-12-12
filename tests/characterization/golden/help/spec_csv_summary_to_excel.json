@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: spec_csv_summary_to_excel.py [-h] -s SOURCE -d DESTINATION\n\nProcess a CSV file.\n\noptions:\n  -h, --help            show this help message and exit\n  -s SOURCE, --source SOURCE\n                        source CSV file\n  -d DESTINATION, --destination DESTINATION\n                        destination Excel file\n"
+}

@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: validate_ami_bags.py [-h] [-d DIRECTORY [DIRECTORY ...]]\n                            [-b BAGPATH [BAGPATH ...]] [--slow] [--metadata]\n                            [--log LOG] [-q]\n\nCheck if an AMI bag (JSON only) meets specifications\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY [DIRECTORY ...], --directory DIRECTORY [DIRECTORY ...]\n                        Path to a directory full of bags\n  -b BAGPATH [BAGPATH ...], --bagpath BAGPATH [BAGPATH ...]\n                        Path to a single bag\n  --slow                Recalculate hashes (very slow)\n  --metadata            Validate JSON metadata files in the bag\n  --log LOG             Name of the log file\n  -q, --quiet           Suppress most logs\n"
+}

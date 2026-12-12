@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: film_processing.py [-h] -d INPUT_DIR [-o OUTPUT_CSV]\n\nProcess media files from motion picture film digitization.\n\noptions:\n  -h, --help            show this help message and exit\n  -d INPUT_DIR, --directory INPUT_DIR\n                        Path to the root directory containing the media files.\n  -o OUTPUT_CSV, --output OUTPUT_CSV\n                        Path to save the CSV with MediaInfo.\n"
+}

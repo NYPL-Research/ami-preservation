@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: audio_duration_diff.py [-h] -i INPUT [-o OUTPUT] [--log-file LOG_FILE]\n                              [--log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}]\n\nRecursively look for *_pm.wav, *_pm.flac, *_em.wav, *_em.flac under the input\ndirectory, compute each file's duration via ffprobe, and write a CSV comparing\nPM vs. EM durations.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Path to the root directory to search\n  -o OUTPUT, --output OUTPUT\n                        Output CSV file (default: durations.csv)\n  --log-file LOG_FILE   Optional file to write logs to (default: stderr)\n  --log-level {DEBUG,INFO,WARNING,ERROR,CRITICAL}\n                        Set the logging level (default: INFO)\n"
+}

@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: trello_engineer_notifier.py [-h] -c CARD -e ENGINEER\n\nMove a Trello card to an engineer's specific list and notify them\n\noptions:\n  -h, --help            show this help message and exit\n  -c CARD, --card CARD  Card ID to be moved\n  -e ENGINEER, --engineer ENGINEER\n                        Engineer name to determine the list the card will be\n                        moved to\n"
+}

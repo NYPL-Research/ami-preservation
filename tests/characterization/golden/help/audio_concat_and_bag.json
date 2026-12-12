@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: audio_concat_and_bag.py [-h] (-b BAG | -d DIRECTORY) -o OUTPUT\n\nProcess and repackage audio files into BagIt format.\n\noptions:\n  -h, --help            show this help message and exit\n  -b BAG, --bag BAG     Path to a single bag directory to process\n  -d DIRECTORY, --directory DIRECTORY\n                        Path to a directory containing multiple bags to\n                        process\n  -o OUTPUT, --output OUTPUT\n                        Output directory for concatenated and re-bagged files\n"
+}

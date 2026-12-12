@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: export_s3_to_csv.py [-h] -b BUCKET -o OUT\n\nExport contents of an S3 bucket to a CSV file.\n\noptions:\n  -h, --help            show this help message and exit\n  -b BUCKET, --bucket BUCKET\n                        Name of the S3 bucket\n  -o OUT, --out OUT     Output CSV file location and name\n"
+}

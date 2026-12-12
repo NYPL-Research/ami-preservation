@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: iso_transcoder_cat_mkvmerge.py [-h] [-i I] [-o O] [-s] [-f]\n\nTranscode VOB files from ISO images to H.264 MP4s.\n\noptions:\n  -h, --help          show this help message and exit\n  -i I, --input I     the path to the input directory or files\n  -o O, --output O    the output file path (optional, defaults to the same as\n                      the input)\n  -s, --split         split each VOB into a separate MP4 (optional, defaults\n                      to concatenating VOBs)\n  -f, --force-concat  force concatenating all VOBs into one MP4 (optional)\n"
+}

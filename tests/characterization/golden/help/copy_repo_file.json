@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: copy_repo_file.py [-h] [-i OBJECT] [-a ASSETS] [--uuid UUID] [-r REPO]\n                         [-s] [-d DESTINATION]\n\nrsync a file from repo\n\noptions:\n  -h, --help            show this help message and exit\n  -i OBJECT, --object OBJECT\n                        cms id of the object to retrieve files for\n  -a ASSETS, --assets ASSETS\n                        csv of assets in repo\n  --uuid UUID           uuid of file in repo\n  -r REPO, --repo REPO  path to repo folder, probably /Volumes/repo/\n  -s, --servicecopies   switch to download service files from S3\n  -d DESTINATION, --destination DESTINATION\n                        path to destination\n"
+}

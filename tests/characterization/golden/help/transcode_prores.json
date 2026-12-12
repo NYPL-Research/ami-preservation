@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: transcode_prores.py [-h] -i INPUT -o OUTPUT [--hd]\n\nTranscode MKV, MOV, and MP4 to ProRes HQ MOV\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Input file or directory\n  -o OUTPUT, --output OUTPUT\n                        Destination directory for ProRes files\n  --hd                  Upscale SD to 1080p HD with pillarboxing and\n                        deinterlacing\n"
+}

@@ -1,0 +1,147 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_444444_v01_pm.m2t",
+        "-c",
+        "copy",
+        "<SANDBOX>/batch/myh_444444_v01_pm.mkv"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height,sample_aspect_ratio",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/batch/myh_444444_v01_pm.mkv"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/batch/myh_444444_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_444444_v01_pm.mkv",
+        "-map",
+        "0:v",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "idet,bwdif=1",
+        "-map",
+        "0:1",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "<SANDBOX>/batch/myh_444444_v01_sc.mp4"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_444444_v01_pm.mkv",
+        "-f",
+        "framemd5",
+        "-an",
+        "<SANDBOX>/batch/myh_444444_v01_pm.framemd5"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "batch/myh_444444_v01_pm.m2t"
+  ],
+  "files_written": {
+    "batch/PreservationMasters/myh_444444_v01_pm.framemd5": {
+      "content": "#format: frame checksums\n#version: 2\n#hash: MD5\n#software: Lavf62.3.100\n#tb 0: 1001/30000\n#media_type 0: video\n#codec_id 0: rawvideo\n#dimensions 0: 1440x1080\n#sar 0: 4/3\n#stream#, dts,        pts, duration,     size, hash\n0,          0,          0,        1,  2332800, eafed0f89e0c6e706357a30e640cf7e0\n0,          1,          1,        1,  2332800, 549b64543d24f62ae95744030ea0f154\n0,          2,          2,        1,  2332800, 7570bbb2aeda24cacaabda9102210944\n0,          3,          3,        1,  2332800, 011b9f69cc9f505880f24a3a783f9dd3\n0,          4,          4,        1,  2332800, a502c833e0f7fc8693a96fd15cb5a9ec\n0,          5,          5,        1,  2332800, 4c74ba76a58d3913bc3bda906599f0f6\n0,          6,          6,        1,  2332800, a4de7d40895c29c4ad909a686db91716\n0,          7,          7,        1,  2332800, 42947bd3c6315943a0014fe258d63d8e\n0,          8,          8,        1,  2332800, 8d5b6b00315aab9c8138a0eb0f780505\n0,          9,          9,        1,  2332800, a5fdf793e6bf37ec555c2db1ea85c135\n0,         10,         10,        1,  2332800, c1e5e2fb76733e52b60a57afcaddcbe0\n0,         11,         11,        1,  2332800, 88e8e206d54fc9e609276d152e45c67c\n0,         12,         12,        1,  2332800, f00fe75638a57272e5ac7ded1dd155d1\n0,         13,         13,        1,  2332800, 6c806859c3819dd936d2bb22ea83a842\n0,         14,         14,        1,  2332800, 136ddb1894082b6bd5dda9b2d18470e9\n0,         15,         15,        1,  2332800, 0bf15bbae8344866791560e1a928cb84\n0,         16,         16,        1,  2332800, 3a48f104b1e7ed2890cb13539a8fe862\n0,         17,         17,        1,  2332800, fac0689687bb10932844de57463c14ee\n0,         18,         18,        1,  2332800, 3d51b81a34268d47e139070bd0f650c6\n0,         19,         19,        1,  2332800, 6e28967d1917534de6bf19979a332d6b\n0,         20,         20,        1,  2332800, ea48d9cc2e5cb933a7302fe1bb597c75\n0,         21,         21,        1,  2332800, 78d8afac727fd043707b139ee3b3ff74\n0,         22,         22,        1,  2332800, bd4ff3d7f41c03c5df4a83aec2cda4bc\n0,         23,         23,        1,  2332800, d74234989fe72b77d0ff3bbb18dda4d4\n0,         24,         24,        1,  2332800, fe45fdd2a0a3935778aa6edac2ce258d\n0,         25,         25,        1,  2332800, bee2525cbd42123abdae20797f653caa\n0,         26,         26,        1,  2332800, 31c1af4309b9597c16ccf3bd6fe5a2f4\n0,         27,         27,        1,  2332800, e28b9de64ab6edc3f503eb2a08d656f6\n0,         28,         28,        1,  2332800, 04237384ec00336032e5156d66818972\n0,         29,         29,        1,  2332800, 327f051151ddea12a8373d1092489fa4\n0,         30,         30,        1,  2332800, 1c6592107bf3ac2d7570c5309ffa81cc\n0,         31,         31,        1,  2332800, c6b775c63e13eecd5331c3fb8eb9bb3b\n0,         32,         32,        1,  2332800, 917d84a411c6c01cc922d1d06f7ae6c1\n0,         33,         33,        1,  2332800, 23651e749ee6845a23b2e6714f33e160\n0,         34,         34,        1,  2332800, 2b031e30f773f84ba6ce1f1af59a76c5\n0,         35,         35,        1,  2332800, 7223ec8ec99637f8e21dd918b5296925\n0,         36,         36,        1,  2332800, fb7e2c19d4a8d2301480a77f262613ac\n0,         37,         37,        1,  2332800, 79d346b684471c6cdb2ad90c81e26da1\n0,         38,         38,        1,  2332800, d6c9bb9818f3bb318608916625a433a4\n0,         39,         39,        1,  2332800, 0bd565480845c1f78f9b7d88ae7ce818\n0,         40,         40,        1,  2332800, 242f65fddee291a8a112a9bc6f25a95d\n0,         41,         41,        1,  2332800, 3ddab6f535a67d73e78a229c9397e4a5\n0,         42,         42,        1,  2332800, 2550aeb29443bd719ba48930532984dd\n0,         43,         43,        1,  2332800, d9a374b3c88ca546d749d0dea8745b26\n0,         44,         44,        1,  2332800, a00ce5a865bc5241d96b9b4aa1c77fd5\n0,         45,         45,        1,  2332800, e1c809713792a326497c8f81c53b236b\n0,         46,         46,        1,  2332800, 3b5c2ffa3e99d691cc0171577fbe16eb\n0,         47,         47,        1,  2332800, 80d61e5bf4e62478e8cecc1e8b9c1b1e\n0,         48,         48,        1,  2332800, 5bf7abd84b751bfc2f42a23cb9187ee1\n0,         49,         49,        1,  2332800, e7ef6c0c2b2511be81cb753bd87f95f6\n0,         50,         50,        1,  2332800, e5b1dc05c135caf374ef798519bb9fbc\n0,         51,         51,        1,  2332800, dbe6030f079d7016850047cbd41070b1\n0,         52,         52,        1,  2332800, cc96e1c936f22213469aea3874e61611\n0,         53,         53,        1,  2332800, a87c8c6405135a5802f6598a3bc6ec8d\n0,         54,         54,        1,  2332800, 84c59102249a3d10e28355e89e4a971c\n0,         55,         55,        1,  2332800, 077c5439d60b444b6a829ccba6f9cc46\n0,         56,         56,        1,  2332800, 120dc6bca256ee1de5e3877a822e5641\n0,         57,         57,        1,  2332800, 348561f88fa8b91ad51d95d28be051f5\n0,         58,         58,        1,  2332800, 743010f2e4768d1cca917c8b4471193c\n0,         59,         59,        1,  2332800, 5b5a42c8387256f2feac40c4b1790b45\n",
+      "size": 5022,
+      "status": "created"
+    },
+    "batch/PreservationMasters/myh_444444_v01_pm.mkv": {
+      "size": 1485633,
+      "status": "created"
+    },
+    "batch/ProcessedHDV/myh_444444_v01_pm.m2t": {
+      "size": 1534832,
+      "status": "created"
+    },
+    "batch/ServiceCopies/myh_444444_v01_sc.mp4": {
+      "size": 1799795,
+      "status": "created"
+    }
+  },
+  "module": "video_processing",
+  "stderr": "<DATETIME> - INFO - Processing HDV (.m2t) files...\n<DATETIME> - INFO - Rewrapping HDV: myh_444444_v01_pm.m2t → myh_444444_v01_pm.mkv\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, mpegts, from '<SANDBOX>/batch/myh_444444_v01_pm.m2t':\n  Duration: <TIME>, start: 1.423344, bitrate: 6102 kb/s\n  Program 1 \n    Metadata:\n      service_name    : Service01\n      service_provider: FFmpeg\n  Stream #0:0[0x100]: Video: mpeg2video (Main) ([2][0][0][0] / 0x0002), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], 29.97 fps, 29.97 tbr, 90k tbn, start 1.433367\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 1425408 vbv_delay: N/A\n  Stream #0:1[0x101]: Audio: mp2 (mp3float) ([3][0][0][0] / 0x0003), 48000 Hz, stereo, fltp, 384 kb/s, start 1.423344\nStream mapping:\n  Stream #0:0 -> #0:0 (copy)\n  Stream #0:1 -> #0:1 (copy)\nOutput #0, matroska, to '<SANDBOX>/batch/myh_444444_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: mpeg2video (Main) (mpg2 / <ADDR>D), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], q=2-31, 29.97 fps, 29.97 tbr, 1k tbn\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 1425408 vbv_delay: N/A\n  Stream #0:1: Audio: mp2 (P[0][0][0] / 0x0050), 48000 Hz, stereo, fltp, 384 kb/s\nPress [q] to stop, [?] for help\n[out#0/matroska @ <ADDR>] video:1354KiB audio:94KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.127448%\n<PROGRESS>\n<DATETIME> - INFO - Converting MKV and DV to MP4...\n<DATETIME> - INFO - FFmpeg command: ffmpeg -i <SANDBOX>/batch/myh_444444_v01_pm.mkv -map 0:v -c:v libx264 -movflags faststart -pix_fmt yuv420p -crf 21 -vf idet,bwdif=1 -map 0:1 -c:a aac -b:a 320k -ar 48000 <SANDBOX>/batch/myh_444444_v01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_444444_v01_pm.mkv':\n  Metadata:\n    ENCODER         : Lavf62.3.100\n  Duration: <TIME>, start: 0.000000, bitrate: 5895 kb/s\n  Stream #0:0: Video: mpeg2video (Main), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], 29.97 fps, 29.97 tbr, 1k tbn, start 0.010000\n    Metadata:\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 1425408 vbv_delay: N/A\n  Stream #0:1: Audio: mp2, 48000 Hz, stereo, s16p, 384 kb/s\n    Metadata:\n      DURATION        : <TIME>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:0 -> #0:0 (mpeg2video (native) -> h264 (libx264))\n  Stream #0:1 -> #0:1 (mp2 (native) -> aac (native))\nPress [q] to stop, [?] for help\n[libx264 @ <ADDR>] using SAR=4/3\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 4.2, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/batch/myh_444444_v01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], q=2-31, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n      DURATION        : <TIME>\n<PROGRESS>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:    60 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:    60 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:    60 Undetermined:     0\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:1688KiB audio:65KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.258697%\n<PROGRESS>\n[libx264 @ <ADDR>] frame I:1     Avg QP:14.11  size: 31781\n[libx264 @ <ADDR>] frame P:30    Avg QP:23.05  size: 23077\n[libx264 @ <ADDR>] frame B:89    Avg QP:28.12  size: 11278\n[libx264 @ <ADDR>] consecutive B-frames:  0.8%  0.0%  2.5% 96.7%\n[libx264 @ <ADDR>] mb I  I16..4: 63.4% 34.8%  1.7%\n[libx264 @ <ADDR>] mb P  I16..4:  1.3%  4.0%  0.1%  P16..4:  8.3%  3.7%  2.1%  0.0%  0.0%    skip:80.6%\n[libx264 @ <ADDR>] mb B  I16..4:  0.1%  0.2%  0.0%  B16..8:  7.6%  1.3%  0.3%  direct: 3.9%  skip:86.4%  L0:58.9% L1:29.2% BI:11.9%\n[libx264 @ <ADDR>] 8x8 transform intra:59.5% inter:72.9%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 8.6% 29.1% 27.4% inter: 3.5% 10.1% 9.3%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 89%  9%  2%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 15% 74%  1%  0%  0%  1%  0%  1%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 28% 26% 33%  2%  2%  2%  4%  2%  2%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 71% 12% 16%  1%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 55.2%  8.8% 22.3% 13.7%\n[libx264 @ <ADDR>] ref B L0: 85.1% 12.0%  2.9%\n[libx264 @ <ADDR>] ref B L1: 95.4%  4.6%\n[libx264 @ <ADDR>] kb/s:6904.35\n[aac @ <ADDR>] Qavg: 59381.422\n<DATETIME> - INFO - MP4 created: <SANDBOX>/batch/myh_444444_v01_sc.mp4\n<DATETIME> - INFO - Generating framemd5 files...\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_444444_v01_pm.mkv':\n  Metadata:\n    ENCODER         : Lavf62.3.100\n  Duration: <TIME>, start: 0.000000, bitrate: 5895 kb/s\n  Stream #0:0: Video: mpeg2video (Main), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], 29.97 fps, 29.97 tbr, 1k tbn, start 0.010000\n    Metadata:\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 1425408 vbv_delay: N/A\n  Stream #0:1: Audio: mp2, 48000 Hz, stereo, s16p, 384 kb/s\n    Metadata:\n      DURATION        : <TIME>\nStream mapping:\n  Stream #0:0 -> #0:0 (mpeg2video (native) -> rawvideo (native))\nPress [q] to stop, [?] for help\nOutput #0, framemd5, to '<SANDBOX>/batch/myh_444444_v01_pm.framemd5':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: rawvideo (I420 / <ADDR>), yuv420p(tv, progressive), 1440x1080 [SAR 4:3 DAR 16:9], q=2-31, 559312 kb/s, 29.97 fps, 29.97 tbn\n    Metadata:\n      encoder         : Lavc62.11.100 rawvideo\n      DURATION        : <TIME>\n[out#0/framemd5 @ <ADDR>] video:136688KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\n<PROGRESS>\n<DATETIME> - INFO - Moving files...\n",
+  "stdout": ""
+}

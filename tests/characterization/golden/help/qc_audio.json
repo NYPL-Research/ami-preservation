@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: qc_audio.py [-h] [-o OUTPUT] [-c CONFIG] [-v] [--compare-pairs]\n                   inputs [inputs ...]\n\nAudio Quality Control Tool - Advanced signal analysis for preservation files\n\npositional arguments:\n  inputs                Input audio files or directories\n\noptions:\n  -h, --help            show this help message and exit\n  -o OUTPUT, --output OUTPUT\n                        Output directory for CSV report\n  -c CONFIG, --config CONFIG\n                        Configuration JSON file\n  -v, --visualize       Create waveform visualizations\n  --compare-pairs       Compare PM/EM file pairs\n"
+}

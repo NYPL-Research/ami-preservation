@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: cd_processing.py [-h] -i INPUT [-p PREFIX] [-s] [-e]\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Root folder of disc subdirs (join) OR\n                        PreservationMasters dir (split)\n  -p PREFIX, --prefix PREFIX\n                        Three‑letter prefix for joined masters (join mode\n                        only)\n  -s, --split           Activate split mode (default is join)\n  -e, --editmasters     After joining, create loudness‑checked EditMasters\n"
+}

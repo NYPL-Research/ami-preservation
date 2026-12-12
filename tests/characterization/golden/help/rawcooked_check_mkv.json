@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: rawcooked_check_mkv.py [-h] -d DIRECTORY [-p PERCENTAGE]\n\nProcess a given percentage of MKV files in a directory with rawcooked.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory containing MKV files.\n  -p PERCENTAGE, --percentage PERCENTAGE\n                        Percentage of MKV files to process.\n"
+}

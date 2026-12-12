@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: markdown_linter.py [-h] -i INPUT [-o OUTPUT]\n\nEnhanced Markdown linter and fixer for NYPL digital asset specs.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Input Markdown file\n  -o OUTPUT, --output OUTPUT\n                        Write cleaned Markdown to this file\n"
+}

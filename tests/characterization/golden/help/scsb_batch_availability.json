@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: scsb_batch_availability.py [-h] input_csv output_csv\n\nCheck SCSB availability for barcodes in a CSV.\n\npositional arguments:\n  input_csv   Path to the input CSV file.\n  output_csv  Path to the output CSV file.\n\noptions:\n  -h, --help  show this help message and exit\n"
+}

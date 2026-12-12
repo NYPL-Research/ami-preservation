@@ -1,0 +1,314 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch",
+    "-p",
+    "auto"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height,sample_aspect_ratio",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,highpass=f=20,lowpass=f=18000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.0.RMS_level:mode=print",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,highpass=f=20,lowpass=f=18000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.0.RMS_level:mode=print",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:v",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=4/3",
+        "-filter_complex",
+        "[0:1]pan=stereo|c0=c1|c1=c1[outa0]",
+        "-map",
+        "[outa0]",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "<SANDBOX>/batch/myh_123456_v01_sc.mp4"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-f",
+        "framemd5",
+        "-an",
+        "<SANDBOX>/batch/myh_123456_v01_pm.framemd5"
+      ],
+      "cwd": ""
+    },
+    {
+      "argv": [
+        "<SANDBOX>"
+      ],
+      "cwd": ""
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "batch/myh_123456_v01_pm.mkv"
+  ],
+  "files_written": {
+    "batch/PreservationMasters/myh_123456_v01_pm.framemd5": {
+      "content": "#format: frame checksums\n#version: 2\n#hash: MD5\n#software: Lavf62.3.100\n#tb 0: 1001/30000\n#media_type 0: video\n#codec_id 0: rawvideo\n#dimensions 0: 720x486\n#sar 0: 10/11\n#stream#, dts,        pts, duration,     size, hash\n0,          0,          0,        1,  1399680, 4b3fa0e8d0308903e935ad33153ab1b0\n0,          1,          1,        1,  1399680, 79ad25654d0ef27da9e5a01d81004b99\n0,          2,          2,        1,  1399680, 84880a0e3501d59cf2367b5d5188ca01\n0,          3,          3,        1,  1399680, a2de17bd87b0c3596740e173f8477b4d\n0,          4,          4,        1,  1399680, 7799db30b0b284a2074a91bfb82212ba\n0,          5,          5,        1,  1399680, a9c5e45117048c20911f715acf195d48\n0,          6,          6,        1,  1399680, 9a08ebb1c1e20e7502df5cc1fb115249\n0,          7,          7,        1,  1399680, a5b06129618955bbf76018b2a2aa4374\n0,          8,          8,        1,  1399680, df5c8ca1a9733401c45b234e525e5ea3\n0,          9,          9,        1,  1399680, 250ef2bbc2f597810ee0fc19182b3973\n0,         10,         10,        1,  1399680, b5bf01bfe25eff93f212c5b71326ef61\n0,         11,         11,        1,  1399680, 19d0bf6652da702b99492ecfc8f2e5a2\n0,         12,         12,        1,  1399680, 855b1f2b063140843d0ba983d57ad08f\n0,         13,         13,        1,  1399680, 115a7954ef4f4ace8816e9ce2f51f10e\n0,         14,         14,        1,  1399680, 57c0c4787f3bb9fef776a21e3f0a824c\n0,         15,         15,        1,  1399680, 4bd82d5fd0261a92a1b53716d9a78843\n0,         16,         16,        1,  1399680, c05765eb82ed1a0bb697cd640a3b9a42\n0,         17,         17,        1,  1399680, 94d74f5c12fb5ba3508c3e9a11753c87\n0,         18,         18,        1,  1399680, 02f1eba8f5c83b6972aa456813d509cd\n0,         19,         19,        1,  1399680, d8afdf84f150d43ce4c6e978ad52feb4\n0,         20,         20,        1,  1399680, 4776cc2000d91759593d0d4d6506372e\n0,         21,         21,        1,  1399680, ed8673ea850b56b36e0d9ea5dcac5fb5\n0,         22,         22,        1,  1399680, 4047df8fd87640668f5a2ac60e8ad484\n0,         23,         23,        1,  1399680, 702933484c3c99eac00d43373817fa1c\n0,         24,         24,        1,  1399680, e08a6e8e003edc2227cd710d8371fec3\n0,         25,         25,        1,  1399680, 919fc7314828b10e9b7cbc18513dba43\n0,         26,         26,        1,  1399680, 935e6f500ee9e2277db05c77beda99bc\n0,         27,         27,        1,  1399680, ccfee3df8c9aabeb20047fe185f4d1fc\n0,         28,         28,        1,  1399680, bc1610ff95fe655ff519b741708a6acd\n0,         29,         29,        1,  1399680, b4a1779bdae3b857f40e79300e113b30\n0,         30,         30,        1,  1399680, daa0ffa2f91030d91f51f8538e48a456\n0,         31,         31,        1,  1399680, 0bc65347b5aedcfe41f748ccacae43b9\n0,         32,         32,        1,  1399680, a95147910e1459acfb32baabb13e1f7a\n0,         33,         33,        1,  1399680, 28e8fff00d57727679891f3f509f4e62\n0,         34,         34,        1,  1399680, cbf43c2aaa8e7b4d089623c8d86259c3\n0,         35,         35,        1,  1399680, 1673a922cac735c6b8a424e1d903bbc3\n0,         36,         36,        1,  1399680, 59f0637ed0584f888b96c96fc140e5c6\n0,         37,         37,        1,  1399680, a9a9f45f8be0902aed74c1c1a5aa199a\n0,         38,         38,        1,  1399680, 9a81cf19b697d487ffda5bc9ba369ae6\n0,         39,         39,        1,  1399680, e8325fb3f161c7117ab498dd96d21c17\n0,         40,         40,        1,  1399680, d9db1f33d85df6569625ce76506d2be8\n0,         41,         41,        1,  1399680, 916864a4f1dc21fd96f6a91c33600adb\n0,         42,         42,        1,  1399680, 21e858dc0f48f74cd4831e0e07487a4f\n0,         43,         43,        1,  1399680, 5077112866b0189d404d1fc1ab8a8d7f\n0,         44,         44,        1,  1399680, 6aa3db2b2cc6919061f0d5a8a1e084b2\n0,         45,         45,        1,  1399680, a3e9ef17cb9903c44593ecbc1ef6db92\n0,         46,         46,        1,  1399680, 34f7cae322d7927655bf5a522f22be0f\n0,         47,         47,        1,  1399680, f2a08eaa10005952756bff9058e7e2ca\n0,         48,         48,        1,  1399680, 4c0fa056e22f34b620934c236000f6ab\n0,         49,         49,        1,  1399680, d82875dc5c195731dc43da24eb97a3c3\n0,         50,         50,        1,  1399680, c524e689ece9bb05154185380af2c7d7\n0,         51,         51,        1,  1399680, 5fc6c5f19b0d0618fdb76a34b4454e85\n0,         52,         52,        1,  1399680, dd96d68460e4f34572e8fa881839c228\n0,         53,         53,        1,  1399680, 36c94372365f6572888a76ea2f16530e\n0,         54,         54,        1,  1399680, f1acc5a33c3d926d1836c8dc68332c08\n0,         55,         55,        1,  1399680, 2c3f7269879b1136b833e9e94228b31a\n0,         56,         56,        1,  1399680, b122d39b6eea266acffebd84223c0be1\n0,         57,         57,        1,  1399680, 3e381baf85eefe328dfa4e034d3d032b\n0,         58,         58,        1,  1399680, d24e77b7277f26ca1a8934d63dedf86f\n0,         59,         59,        1,  1399680, a7db567df74674323785b1d0e1abdccb\n0,         60,         60,        1,  1399680, b0cafbe9d2fae9951b030a0563e2dbff\n0,         61,         61,        1,  1399680, d0b4440f8396a98cbeacbbfe8600730c\n0,         62,         62,        1,  1399680, 9609293c8cfb99d4b8dde45ac357e471\n0,         63,         63,        1,  1399680, b5bd174b5ec69823e1dd1529d970019c\n0,         64,         64,        1,  1399680, 3062a2c9e1bf21c74b8e7cb1f56ba811\n0,         65,         65,        1,  1399680, 5c28136d199ed4d08fb2f06db76582ff\n0,         66,         66,        1,  1399680, a32ed1207e8c259101d286fcf42fd3f6\n0,         67,         67,        1,  1399680, fc7edf4a5643da78ce4f1100f6e91513\n0,         68,         68,        1,  1399680, d5b48a278ff504532ae2c6a581f18dea\n0,         69,         69,        1,  1399680, 3ee96ddfa917faad8e5c8cb5ecd30b0d\n0,         70,         70,        1,  1399680, f11147e4d902d5fa951fe990fcd13973\n0,         71,         71,        1,  1399680, d1b9bcd973fbc1c58a58d8ca48db790f\n0,         72,         72,        1,  1399680, f3be9903f16cf4cef53ebf11386b1d9c\n0,         73,         73,        1,  1399680, 3863b69b7b1e1060621b6a3bd92a6ca4\n0,         74,         74,        1,  1399680, 258c5e97522025f64d1eb7835e1e060d\n0,         75,         75,        1,  1399680, ac41e45912f8c500d95e5a2f8aed826e\n0,         76,         76,        1,  1399680, 4419a02fd50d00670e7f4c8d2b85ea2a\n0,         77,         77,        1,  1399680, 4ae911debdfe04bae65592baf5673197\n0,         78,         78,        1,  1399680, c295f5282370cb353e2234554fcb0f14\n0,         79,         79,        1,  1399680, 976384d87d52a7c70de4136dd44e4712\n0,         80,         80,        1,  1399680, b492b9b47f305251db353027f5c2f777\n0,         81,         81,        1,  1399680, ea1ba604e7f6da80d3b37e6fcaef4a91\n0,         82,         82,        1,  1399680, 1d994e5bf0895b2afdf847867a904760\n0,         83,         83,        1,  1399680, 135f0973e2c69f5f5ef3e3bd9bb26cea\n0,         84,         84,        1,  1399680, 1e8c15e226355d5f98deab4973222413\n0,         85,         85,        1,  1399680, ac690b995a5fce32796d3ddbdbb12db6\n0,         86,         86,        1,  1399680, 5acd307ce32cb0933fbf9a9df16f9f87\n0,         87,         87,        1,  1399680, ba5b88954d03c23052cc5e9d16efbf13\n0,         88,         88,        1,  1399680, 04baa641b2f5d9eb5b59b8ce7cd7d382\n0,         89,         89,        1,  1399680, fec7475931411153207c52bfefb03e56\n",
+      "size": 7422,
+      "status": "created"
+    },
+    "batch/PreservationMasters/myh_123456_v01_pm.mkv": {
+      "size": 4595372,
+      "status": "created"
+    },
+    "batch/ServiceCopies/myh_123456_v01_sc.mp4": {
+      "size": 653675,
+      "status": "created"
+    }
+  },
+  "module": "video_processing",
+  "stderr": "<DATETIME> - INFO - Converting MKV and DV to MP4...\n<DATETIME> - INFO -   → Analyzing audio for auto-panning (probing 240s starting at <SECONDS>)...\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/batch/myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Analyzing audio stream: 1\n<DATETIME> - INFO - Stream 1 – L: nf=-infdB p50=-infdB p95=-infdB thr=-infdB act=0.00% mean=-91.0 max=-91.0 | R: nf=-21.0dB p50=-21.0dB p95=-21.0dB thr=-13.0dB act=0.00% mean=-21.1 max=-18.1\n<DATETIME> - INFO - ltcdump output: #User bits  Timecode   |    Pos. (samples)\n\n<DATETIME> - INFO - Found LTC matches: []\n<DATETIME> - INFO - ltcdump output: #User bits  Timecode   |    Pos. (samples)\n\n<DATETIME> - INFO - Found LTC matches: []\n<DATETIME> - INFO - Stream 1: Both quiet by abs gate, but RIGHT louder by 72.9 dB → RIGHT-to-center.\n<DATETIME> - INFO - FFmpeg command: ffmpeg -i <SANDBOX>/batch/myh_123456_v01_pm.mkv -map 0:v -c:v libx264 -movflags faststart -pix_fmt yuv420p -crf 21 -vf idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=4/3 -filter_complex [0:1]pan=stereo|c0=c1|c1=c1[outa0] -map [outa0] -c:a aac -b:a 320k -ar 48000 <SANDBOX>/batch/myh_123456_v01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 12242 kb/s\n  Stream #0:0: Video: ffv1, yuv422p10le(tv, bottom coded first (swapped)), 720x486, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:1 (pcm_s24le) -> pan:default\n  Stream #0:0 -> #0:0 (ffv1 (native) -> h264 (libx264))\n  pan:default -> Stream #0:1 (aac)\nPress [q] to stop, [?] for help\n[Parsed_pan_0 @ <ADDR>] Pure channel mapping detected: 1 1\n[libx264 @ <ADDR>] using SAR=8/9\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.1, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/batch/myh_123456_v01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 720x480 [SAR 8:9 DAR 4:3], q=2-31, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:    90 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:    41 BFF:    33 Progressive:    16 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:    44 BFF:    30 Progressive:    16 Undetermined:     0\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:546KiB audio:86KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.963024%\n<PROGRESS>\n[libx264 @ <ADDR>] frame I:1     Avg QP:16.09  size: 11179\n[libx264 @ <ADDR>] frame P:45    Avg QP:23.44  size:  4666\n[libx264 @ <ADDR>] frame B:134   Avg QP:31.09  size:  2518\n[libx264 @ <ADDR>] consecutive B-frames:  0.6%  0.0%  1.7% 97.8%\n[libx264 @ <ADDR>] mb I  I16..4: 46.5% 42.4% 11.1%\n[libx264 @ <ADDR>] mb P  I16..4:  0.9%  3.1%  0.3%  P16..4: 10.7%  4.4%  2.9%  0.0%  0.0%    skip:77.5%\n[libx264 @ <ADDR>] mb B  I16..4:  0.0%  0.2%  0.0%  B16..8: 12.0%  1.3%  0.4%  direct: 3.5%  skip:82.5%  L0:67.3% L1:26.7% BI: 6.0%\n[libx264 @ <ADDR>] 8x8 transform intra:63.0% inter:28.4%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 9.0% 20.1% 17.9% inter: 4.6% 9.1% 7.4%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 86% 13%  2%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  8% 11% 79%  0%  0%  0%  0%  0%  0%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 31% 23% 30%  2%  2%  3%  4%  3%  3%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 69% 15% 16%  1%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 54.5%  8.2% 23.1% 14.2%\n[libx264 @ <ADDR>] ref B L0: 83.9% 12.1%  4.1%\n[libx264 @ <ADDR>] ref B L1: 96.0%  4.0%\n[libx264 @ <ADDR>] kb/s:1487.98\n[aac @ <ADDR>] Qavg: 62984.020\n<DATETIME> - INFO - MP4 created: <SANDBOX>/batch/myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Generating framemd5 files...\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 12242 kb/s\n  Stream #0:0: Video: ffv1, yuv422p10le(tv, bottom coded first (swapped)), 720x486, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> rawvideo (native))\nPress [q] to stop, [?] for help\nOutput #0, framemd5, to '<SANDBOX>/batch/myh_123456_v01_pm.framemd5':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: rawvideo (Y3[10][10] / 0xA0A3359), yuv422p10le(tv, bottom coded first (swapped)), 720x486 [SAR 10:11 DAR 400:297], q=2-31, 209742 kb/s, 29.97 fps, 29.97 tbn\n    Metadata:\n      encoder         : Lavc62.11.100 rawvideo\n      DURATION        : <TIME>\n[out#0/framemd5 @ <ADDR>] video:123019KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\n<PROGRESS>\n<DATETIME> - INFO - Moving files...\n",
+  "stdout": ""
+}

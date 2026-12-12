@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: update_vendor_collection_titles.py [-h] -v VENDOR -c COLLECTIONS -o\n                                          OUTPUT\n\nUpdate vendor CSV with collection titles from collections CSV\n\noptions:\n  -h, --help            show this help message and exit\n  -v VENDOR, --vendor VENDOR\n                        Path to the vendor CSV file\n  -c COLLECTIONS, --collections COLLECTIONS\n                        Path to the collections CSV file\n  -o OUTPUT, --output OUTPUT\n                        Path for the output CSV file\n"
+}

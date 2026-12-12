@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: iso_transcoder_makemkv.py [-h] -i I -o O [-f] [--extract-subs-only]\n                                 [--srt-only]\n\nTranscode MKV files created from ISO images to H.264 MP4s and extract OCR\nsubtitles.\n\noptions:\n  -h, --help           show this help message and exit\n  -i I, --input I      Path to the input directory with ISO files\n  -o O, --output O     Output directory for MP4 and subtitle files\n  -f, --force          Force concatenation of MKV files before transcoding\n  --extract-subs-only  Extract bitmap subtitle tracks only (.idx/.sub); skip\n                       OCR and MP4 transcoding\n  --srt-only           Extract and OCR subtitle tracks only; skip MP4\n                       transcoding\n"
+}

@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: mediainfo_extractor.py [-h] [-d DIRECTORY] [-f FILE] [-o OUTPUT] [-v]\n                              [--dry-run]\n\nExtract MediaInfo from video and audio files\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Path to folder containing media files\n  -f FILE, --file FILE  Path to individual media file\n  -o OUTPUT, --output OUTPUT\n                        Path to save CSV output file\n  -v, --vendor          Process as BagIt with sidecar JSON metadata\n  --dry-run             Run without writing to CSV or database (if DB, still\n                        connects to check records)\n"
+}

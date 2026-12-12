@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: ocr_subs.py [-h] -i INPUT_PATH\n\nExtract VobSub tracks from MKVs and OCR them to SRT files using macOS Vision.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT_PATH, --input INPUT_PATH\n                        Path to an MKV file or directory of MKVs\n"
+}

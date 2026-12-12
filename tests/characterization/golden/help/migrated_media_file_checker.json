@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: migrated_media_file_checker.py [-h] -f FILES -s SPEC -o OUTPUT\n\nCompare spec and file list CSVs.\n\noptions:\n  -h, --help            show this help message and exit\n  -f FILES, --files FILES\n                        Path to the CSV of media files.\n  -s SPEC, --spec SPEC  Path to the CSV of spec objects.\n  -o OUTPUT, --output OUTPUT\n                        Path to the output CSV for missing IDs.\n"
+}
