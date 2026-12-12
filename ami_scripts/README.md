@@ -1814,7 +1814,6 @@ media_metrics_aggregator -i /path/to/amidb_export.csv -o /path/to/format_average
 | `-o`, `--output` | **Required.** Output CSV. |
 
 Notes:
-- Known issue: some audio formats are left out of the totals.
 - If a required column is missing, the script prints a message and writes nothing.
 
 ### migration_status_reporter.py

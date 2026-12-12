@@ -21,7 +21,8 @@ def analyze_csv(file_path, output_path):
         df[column] = pd.to_numeric(df[column], errors='coerce')
 
     # Extract the base filename to group files from the same physical object together
-    df['physical_object'] = df['asset.referenceFilename'].str.extract(r'(^.*?(?=_v))')
+    # (the prefix and ID, e.g. myd_123456 from myd_123456_v01_pm.mkv or mya_123456_a01_pm.flac)
+    df['physical_object'] = df['asset.referenceFilename'].str.extract(r'^([A-Za-z]+_\d+)(?=_)', expand=False)
 
     # Sum up the file sizes for files derived from the same physical object
     physical_object_sums = df.groupby('physical_object')['technical.fileSize.measure'].sum()

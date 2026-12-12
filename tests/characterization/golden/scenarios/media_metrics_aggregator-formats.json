@@ -10,8 +10,8 @@
   "files_deleted": [],
   "files_written": {
     "averages.csv": {
-      "content": "Format,Average Duration,Average File Size (Base 1024),Average File Size (Base 1000)\nBetacam SP,01:30:00.999,1.36 TiB,1500.0 GB\nVHS,00:45:00.250,35.86 GiB,38.5 GB\n",
-      "size": 162,
+      "content": "Format,Average Duration,Average File Size (Base 1024),Average File Size (Base 1000)\nBetacam SP,01:30:00.999,1.36 TiB,1500.0 GB\nVHS,00:45:00.250,35.86 GiB,38.5 GB\naudio cassette analog,00:23:00.562,429.15 MiB,0.5 GB\n",
+      "size": 215,
       "status": "created"
     }
   },
