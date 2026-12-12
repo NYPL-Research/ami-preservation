@@ -184,7 +184,7 @@ The script performs the following steps:
 
 This script automates the process of transcoding WAV files to FLAC, organizing the files into appropriate directories, updating metadata in JSON files, and creating BagIt bags.
 
-```python3 audio_processing.py -s /path/to/source_directory -d /path/to/destination_directory```
+```python3 audio_processing.py -i /path/to/source_directory -o /path/to/destination_directory```
 
 The script performs the following steps:
 
@@ -216,7 +216,7 @@ Script Functionality:
 
 This script prepares and cleans a SPEC CSV file for import into AMIDB by performing various data transformation and cleanup operations. It allows for adding work order and project code to the new Excel file, offers a vendor mode for specific processing, and can optionally interact with Trello for project management purposes.
 
-```python3 clean_spec_csv_to_excel.py -s /path/to/source_csv.csv -w WORKORDER_ID -p PROJECT_CODE -d /path/to/destination_directory -c /path/to/config.json -pt PROJECT_TYPE [-v] [-t] [--single-card]```
+```python3 clean_spec_csv_to_excel.py -i /path/to/source_csv.csv -w WORKORDER_ID -p PROJECT_CODE -o /path/to/destination_directory -c /path/to/config.json -pt PROJECT_TYPE [-v] [-t] [--single-card]```
 
 Updated Features:
 1. Improved Command-Line Arguments:
@@ -609,7 +609,7 @@ This script performs the following steps:
 
 This script is designed to efficiently process multiple JSON files within a specified directory, converting and consolidating them into a single CSV file. It leverages multiprocessing for enhanced performance, making it suitable for handling large volumes of data.
 
-```python3 json_to_csv.py -s /path/to/source_directory -d /path/to/destination_file.csv```
+```python3 json_to_csv.py -i /path/to/source_directory -o /path/to/destination_file.csv```
 
 This script performs the following steps:
 
@@ -623,11 +623,11 @@ JSON to DataFrame Conversion: Each JSON file is read and converted into a pandas
 
 This script provides functionalities to update JSON files within a specified directory, update media information using MediaInfo, change specific key values within the JSON files, and maintain checksums for BagIt compliance.
 
-```python3 json_updater.py -s <source_directory> [-m] [-k <key_to_update>] [-c]```
+```python3 json_updater.py -i <source_directory> [-m] [-k <key_to_update>] [-c]```
 
 Options
 
-* -s, --source: Required. The path to the source directory containing JSON files.
+* -i, --input: Required. The path to the source directory containing JSON files.
 * -m, --mediainfo: Optional. Update JSON files with media information extracted using MediaInfo.
 * -k, --key: Optional. The dot-separated path to a specific key within the JSON files that should be updated.
 * -c, --checksum: Optional. Update the checksums in the manifest file and payload oxum for BagIt compliance.
@@ -852,7 +852,7 @@ This script performs the following steps:
 
 This script streamlines the synchronization and organization of JSON files. It rsyncs JSON files from a specified source directory to a target destination directory. To enhance file management, it organizes these files into subdirectories derived from the filenames.
 
-```python3 rsync_and_organize_json.py -s <source_directory> -d <destination_directory>```
+```python3 rsync_and_organize_json.py -i <source_directory> -o <destination_directory>```
 
 This script performs the following steps:
 
@@ -866,7 +866,7 @@ This script performs the following steps:
 
 This script is designed to safely copy files from one directory to another using the rsync utility while performing various checks to ensure the integrity of the copied files. 
 
-```python3 rsync_validator.py -s SOURCE_DIR -d DESTINATION_DIR [-c]```
+```python3 rsync_validator.py -i SOURCE_DIR -o DESTINATION_DIR [-c]```
 
 This script performs the following steps:
 
@@ -883,7 +883,7 @@ This script performs the following steps:
 
 This script is designed to process a specified CSV file to generate an Excel file that includes both the original dataset and various summary statistics and information derived from the data. The Excel file will contain two sheets: one with the original CSV data and another with summary statistics and box-related information.
 
-```python3 spec_csv_summary_to_excel.py -s <source_csv_file> -d <destination_excel_file>```
+```python3 spec_csv_summary_to_excel.py -i <source_csv_file> -o <destination_excel_file>```
 
 This script performs the following steps:
 

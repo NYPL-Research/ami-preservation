@@ -17,6 +17,6 @@ def _setup(sb):
 
 M = 'spec_csv_summary_to_excel'
 SCENARIOS = [
-    {'name': f'{M}-basic', 'module': M, 'setup': _setup, 'args': lambda sb: ['-s', str(sb / 'spec.csv'), '-d', str(sb / 'out.xlsx')]},
-    {'name': f'{M}-latin1', 'module': M, 'setup': _setup, 'args': lambda sb: ['-s', str(sb / 'latin1.csv'), '-d', str(sb / 'out.xlsx')]},
+    {'name': f'{M}-basic', 'module': M, 'setup': _setup, 'args': lambda sb: ['-i', str(sb / 'spec.csv'), '-o', str(sb / 'out.xlsx')]},
+    {'name': f'{M}-latin1', 'module': M, 'setup': _setup, 'args': lambda sb: ['-i', str(sb / 'latin1.csv'), '-o', str(sb / 'out.xlsx')]},
 ]

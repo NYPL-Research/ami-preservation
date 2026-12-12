@@ -1,8 +1,8 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/src",
-    "-d",
+    "-o",
     "<SANDBOX>/dest"
   ],
   "commands": [

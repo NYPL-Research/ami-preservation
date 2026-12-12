@@ -18,7 +18,7 @@ def get_args():
     p = argparse.ArgumentParser(
         description="Automate: trim via SoX → loudnorm → optional denoise"
     )
-    p.add_argument('-s','--source', required=True,
+    p.add_argument('-i','--input', required=True,
                    help='Directory containing PreservationMasters audio files')
     p.add_argument('--denoise', action='store_true',
                    help='Apply FFmpeg arnndn denoise filter after loudnorm')
@@ -76,7 +76,7 @@ def detect_noise_floor(path: str, scan_duration: float) -> float:
 
 def trim_with_sox(args):
     src_files = []
-    for root,_,files in os.walk(args.source):
+    for root,_,files in os.walk(args.input):
         for f in files:
             if f.lower().endswith(('.wav','flac')):
                 src_files.append(os.path.join(root, f))
@@ -84,7 +84,7 @@ def trim_with_sox(args):
         logging.error("No audio files found to process")
         sys.exit(1)
 
-    edit_dir = args.source.replace('PreservationMasters','EditMasters')
+    edit_dir = args.input.replace('PreservationMasters','EditMasters')
     os.makedirs(edit_dir, exist_ok=True)
 
     for src in sorted(src_files):
@@ -252,7 +252,7 @@ def main():
     trim_with_sox(args)
 
     # Determine edit directory
-    edit_dir = args.source.replace('PreservationMasters','EditMasters')
+    edit_dir = args.input.replace('PreservationMasters','EditMasters')
 
     # 2) Loudnorm → *_em
     loudnorm_improved(

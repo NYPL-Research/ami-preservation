@@ -554,14 +554,14 @@ def create_argument_parser() -> argparse.ArgumentParser:
         formatter_class=argparse.ArgumentDefaultsHelpFormatter
     )
     parser.add_argument(
-        '-s', '--source',
+        '-i', '--input',
         help='path to the source directory of audio files',
         type=validate_directory,
         metavar='SOURCE_DIR',
         required=True
     )
     parser.add_argument(
-        '-d', '--destination',
+        '-o', '--output',
         help='path to the output directory',
         type=validate_directory,
         metavar='DEST_DIR',
@@ -606,8 +606,8 @@ def main() -> None:
         parser.error("Whisper is not installed. Please install with 'pip3 install -U openai-whisper'.")
 
     config = ProcessingConfig(
-        source_dir=args.source,
-        dest_dir=args.destination,
+        source_dir=args.input,
+        dest_dir=args.output,
         model=args.model,
         output_format=args.format,
         transcribe=args.transcribe

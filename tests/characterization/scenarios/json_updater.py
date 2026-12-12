@@ -50,13 +50,13 @@ def _keys(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-mediainfo', 'module': M, 'setup': _loose,
-     'args': lambda sb: ['-s', str(sb / 'jsons'), '-m']},
+     'args': lambda sb: ['-i', str(sb / 'jsons'), '-m']},
     {'name': f'{M}-mediainfo-checksum-bag', 'module': M, 'setup': _bag,
-     'args': lambda sb: ['-s', str(sb / '123456'), '-m', '-c']},
+     'args': lambda sb: ['-i', str(sb / '123456'), '-m', '-c']},
     {'name': f'{M}-checksum-only-no-bag', 'module': M, 'setup': _keys,
-     'args': lambda sb: ['-s', str(sb / 'jsons'), '-c']},
+     'args': lambda sb: ['-i', str(sb / 'jsons'), '-c']},
     {'name': f'{M}-key-update', 'module': M, 'setup': _keys, 'stdin': '33433999999999\n',
-     'args': lambda sb: ['-s', str(sb / 'jsons'), '-k', 'bibliographic.barcode']},
+     'args': lambda sb: ['-i', str(sb / 'jsons'), '-k', 'bibliographic.barcode']},
     {'name': f'{M}-key-no-json', 'module': M, 'setup': lambda sb: (sb / 'empty').mkdir(),
-     'args': lambda sb: ['-s', str(sb / 'empty'), '-k', 'bibliographic.barcode']},
+     'args': lambda sb: ['-i', str(sb / 'empty'), '-k', 'bibliographic.barcode']},
 ]

@@ -1,6 +1,6 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/myd_123456/PreservationMasters",
     "--min-content-duration",
     "0.5",

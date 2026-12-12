@@ -42,14 +42,14 @@ def move_files(temp_dest_dir, dest_dir):
 
 def main():
     parser = argparse.ArgumentParser(description="Safely copy files using rsync and verify the copied files.")
-    parser.add_argument('-s', '--source', required=True, help="Source directory")
-    parser.add_argument('-d', '--destination', required=True, help="Destination directory")
+    parser.add_argument('-i', '--input', required=True, help="Source directory")
+    parser.add_argument('-o', '--output', required=True, help="Destination directory")
     parser.add_argument('-c', '--checksum', action='store_true', help="Enable checksum comparison for file content")
 
     args = parser.parse_args()
 
-    src_dir = args.source
-    dest_dir = args.destination
+    src_dir = args.input
+    dest_dir = args.output
 
     # Create a temporary subdirectory within the destination directory
     temp_dest_dir = os.path.join(dest_dir, "temp_rsync")

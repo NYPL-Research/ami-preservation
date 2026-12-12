@@ -1,8 +1,8 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/jsons",
-    "-d",
+    "-o",
     "<SANDBOX>/out.csv"
   ],
   "commands": [],

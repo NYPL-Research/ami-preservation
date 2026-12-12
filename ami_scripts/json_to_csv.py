@@ -9,8 +9,8 @@ from multiprocessing import Pool, cpu_count
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument('-s', '--source', required=True, help='Source directory containing JSON files')
-    parser.add_argument('-d', '--destination', required=True, help='Destination CSV file')
+    parser.add_argument('-i', '--input', required=True, help='Source directory containing JSON files')
+    parser.add_argument('-o', '--output', required=True, help='Destination CSV file')
     return parser.parse_args()
 
 def read_json(file):
@@ -29,8 +29,8 @@ def read_json(file):
 
 def main():
     args = parse_args()
-    source_dir = Path(args.source)
-    destination_file = Path(args.destination)
+    source_dir = Path(args.input)
+    destination_file = Path(args.output)
 
     json_files = list(source_dir.rglob('*.json'))
 

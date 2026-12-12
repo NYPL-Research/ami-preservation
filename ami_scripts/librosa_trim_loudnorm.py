@@ -37,7 +37,7 @@ def get_args():
         formatter_class=argparse.RawDescriptionHelpFormatter
     )
 
-    p.add_argument('-s', '--source', required=True,
+    p.add_argument('-i', '--input', required=True,
                    help='Directory containing PreservationMasters')
 
     # MODES
@@ -834,7 +834,7 @@ def process_trimming(args):
     """Phase 1: Detect Silence, Analyze Topology & Trim"""
     src_files = [
         os.path.join(r, f)
-        for r, _, fs in os.walk(args.source)
+        for r, _, fs in os.walk(args.input)
         for f in fs
         if f.lower().endswith(('.wav', '.flac'))
     ]
@@ -843,7 +843,7 @@ def process_trimming(args):
         logging.error("No audio files found")
         sys.exit(1)
 
-    edit_dir = args.source.replace('PreservationMasters', 'EditMasters')
+    edit_dir = args.input.replace('PreservationMasters', 'EditMasters')
     os.makedirs(edit_dir, exist_ok=True)
 
     stats = {'processed': 0, 'skipped': 0, 'warnings': 0, 'forced': 0}
@@ -1045,7 +1045,7 @@ def main():
     logging.info(f"AUDIO PROCESSING PIPELINE - ENHANCED v2.5")
     logging.info(f"Multi-Feature Silence Detection + Advanced Topology Analysis")
     logging.info("="*60)
-    logging.info(f"Source: {args.source}")
+    logging.info(f"Source: {args.input}")
 
     if args.trim_only: logging.info("Mode: TRIM ONLY (Review Mode)")
     if args.dry_run: logging.info("Mode: DRY RUN (No files will be modified)")

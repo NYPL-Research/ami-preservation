@@ -32,7 +32,7 @@ M = 'clean_spec_csv_to_excel'
 
 
 def _args(*extra):
-    return lambda sb: ['-s', str(sb / 'spec_export.csv'), '-p', 'PRJ-9', '-d', str(sb / 'out'), *extra]
+    return lambda sb: ['-i', str(sb / 'spec_export.csv'), '-p', 'PRJ-9', '-o', str(sb / 'out'), *extra]
 
 
 SCENARIOS = [
@@ -45,5 +45,5 @@ SCENARIOS = [
      'args': _args('-pt', 'priority', '-w', 'WO-77', '-t', '--single-card')},
     {'name': f'{M}-missing-project-type', 'module': M, 'setup': _setup, 'args': _args()},
     {'name': f'{M}-no-destination', 'module': M, 'setup': _setup,
-     'args': lambda sb: ['-s', str(sb / 'spec_export.csv'), '-p', 'PRJ-9', '-pt', 'public']},
+     'args': lambda sb: ['-i', str(sb / 'spec_export.csv'), '-p', 'PRJ-9', '-pt', 'public']},
 ]

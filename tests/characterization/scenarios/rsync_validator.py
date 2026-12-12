@@ -17,7 +17,7 @@ def _src(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-basic', 'module': M, 'setup': _src,
-     'args': lambda sb: ['-s', str(sb / 'src'), '-d', str(sb / 'dest')]},
+     'args': lambda sb: ['-i', str(sb / 'src'), '-o', str(sb / 'dest')]},
     {'name': f'{M}-checksum', 'module': M, 'setup': _src,
-     'args': lambda sb: ['-s', str(sb / 'src'), '-d', str(sb / 'dest'), '-c']},
+     'args': lambda sb: ['-i', str(sb / 'src'), '-o', str(sb / 'dest'), '-c']},
 ]

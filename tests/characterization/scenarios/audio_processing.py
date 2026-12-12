@@ -65,7 +65,7 @@ def _mismatch(sb: Path):
 
 
 def _args(name):
-    return lambda sb: ['-s', str(sb / 'src' / name), '-d', str(sb / 'dest')]
+    return lambda sb: ['-i', str(sb / 'src' / name), '-o', str(sb / 'dest')]
 
 
 SCENARIOS = [

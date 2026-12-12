@@ -1,6 +1,6 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/myd_123456/PreservationMasters",
     "--denoise",
     "--padding",

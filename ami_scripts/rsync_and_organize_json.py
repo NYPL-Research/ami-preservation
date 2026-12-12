@@ -27,13 +27,13 @@ def rsync_file(dst_dir, json_file):
 
 def main():
     parser = argparse.ArgumentParser(description='Rsync JSON files into subdirectories.')
-    parser.add_argument('-s', '--source', required=True, help='Source directory containing JSON files.')
-    parser.add_argument('-d', '--destination', required=True, help='Destination directory to rsync files to.')
+    parser.add_argument('-i', '--input', required=True, help='Source directory containing JSON files.')
+    parser.add_argument('-o', '--output', required=True, help='Destination directory to rsync files to.')
     args = parser.parse_args()
 
     # convert source and destination directories to Path objects
-    src_dir = Path(args.source)
-    dst_dir = Path(args.destination)
+    src_dir = Path(args.input)
+    dst_dir = Path(args.output)
 
     # create the destination directory if it does not exist
     dst_dir.mkdir(parents=True, exist_ok=True)

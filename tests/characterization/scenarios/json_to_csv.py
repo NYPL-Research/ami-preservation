@@ -19,5 +19,5 @@ SCENARIOS = [
     # Pool workers print the decode error; unbuffered output keeps it from being lost when the
     # pool is terminated (with buffering it appears only some of the time).
     {'name': f'{M}-tree', 'module': M, 'setup': _jsons, 'env': {'PYTHONUNBUFFERED': '1'},
-     'args': lambda sb: ['-s', str(sb / 'jsons'), '-d', str(sb / 'out.csv')]},
+     'args': lambda sb: ['-i', str(sb / 'jsons'), '-o', str(sb / 'out.csv')]},
 ]

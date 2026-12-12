@@ -17,13 +17,13 @@ from ami_scripts.common import trello
 
 def get_args():
     parser = argparse.ArgumentParser(description='Prep SPEC CSV for Import into AMIDB')
-    parser.add_argument('-s', '--source',
+    parser.add_argument('-i', '--input',
                         help='path to the source XLSX', required=True)
     parser.add_argument('-w', '--workorder',
                         help='Work Order ID to apply to new XLSX', required=False)
     parser.add_argument('-p', '--projectcode',
                     help='Project Code to apply to new XLSX', required=True)
-    parser.add_argument('-d', '--destination',
+    parser.add_argument('-o', '--output',
                         help='path to the output directory', required=False)
     parser.add_argument('-c', '--config',
                         help='path to the config file', default='config.json', required=False)
@@ -301,14 +301,14 @@ def categorize_and_create_trello_cards(df, single_card=False):
 
 
 def cleanup_csv(args):
-    if args.source:
-        csv_name = os.path.basename(args.source)
+    if args.input:
+        csv_name = os.path.basename(args.input)
         clean_name = os.path.splitext(csv_name)[0] + '_CLEAN.xlsx'
 
         # Detect file encoding
-        file_encoding = detect_encoding(args.source)
+        file_encoding = detect_encoding(args.input)
         # Instead of passing `errors` to `read_csv()`, open the file in text mode:
-        with open(args.source, mode='r', encoding=file_encoding, errors='replace') as df:
+        with open(args.input, mode='r', encoding=file_encoding, errors='replace') as df:
             df = pd.read_csv(df)
         
         # Convert 'format_1' to lowercase to ensure consistency in processing
@@ -354,16 +354,16 @@ def cleanup_csv(args):
         # Reset the index to get a clean sequential index
         df.reset_index(drop=True, inplace=True)
         
-        if args.destination:
-            if os.path.exists(args.destination):
-                output_file_path = os.path.join(args.destination, clean_name)
+        if args.output:
+            if os.path.exists(args.output):
+                output_file_path = os.path.join(args.output, clean_name)
                 if args.vendor:  
                     df.to_excel(output_file_path, sheet_name='Sheet1', index=False)
-                    print(f"{clean_name} successfully written to {args.destination}")
+                    print(f"{clean_name} successfully written to {args.output}")
                 else: 
                     writer = pd.ExcelWriter(output_file_path, engine='xlsxwriter')
                     df.to_excel(writer, sheet_name='Sheet1')
-                    print(f"{clean_name} successfully written to {args.destination}")
+                    print(f"{clean_name} successfully written to {args.output}")
                     writer.close()
 
 def main():

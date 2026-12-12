@@ -1,6 +1,6 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/empty",
     "-k",
     "bibliographic.barcode"

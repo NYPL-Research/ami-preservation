@@ -1,6 +1,6 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/jsons",
     "-k",
     "bibliographic.barcode"

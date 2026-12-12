@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: json_to_csv.py [-h] -s SOURCE -d DESTINATION\n\noptions:\n  -h, --help            show this help message and exit\n  -s SOURCE, --source SOURCE\n                        Source directory containing JSON files\n  -d DESTINATION, --destination DESTINATION\n                        Destination CSV file\n"
+  "stdout": "usage: json_to_csv.py [-h] -i INPUT -o OUTPUT\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Source directory containing JSON files\n  -o OUTPUT, --output OUTPUT\n                        Destination CSV file\n"
 }

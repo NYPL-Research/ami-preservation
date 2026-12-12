@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: json_updater.py [-h] -s SOURCE [-m] [-k KEY] [-c]\n\nUpdate JSON files in a directory\n\noptions:\n  -h, --help            show this help message and exit\n  -s SOURCE, --source SOURCE\n                        Path to the source directory of JSON files\n  -m, --mediainfo       Update MediaInfo information in JSON files\n  -k KEY, --key KEY     Key to update in JSON files\n  -c, --checksum        Update checksums and payload oxum for BagIt bag\n"
+  "stdout": "usage: json_updater.py [-h] -i INPUT [-m] [-k KEY] [-c]\n\nUpdate JSON files in a directory\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Path to the source directory of JSON files\n  -m, --mediainfo       Update MediaInfo information in JSON files\n  -k KEY, --key KEY     Key to update in JSON files\n  -c, --checksum        Update checksums and payload oxum for BagIt bag\n"
 }

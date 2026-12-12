@@ -36,7 +36,7 @@ def _bogus_model(sb: Path):
 
 
 def _args(*extra):
-    return lambda sb: ['-s', str(sb / PM_DIR), *extra]
+    return lambda sb: ['-i', str(sb / PM_DIR), *extra]
 
 
 SCENARIOS = [
@@ -55,5 +55,5 @@ SCENARIOS = [
     {'name': 'sox_trim_loudnorm-source-without-pm-folder', 'module': M,
      'setup': lambda sb: fxa.noisy_tone(sb / 'flat' / 'myd_654321_v01f01_pm.wav', seconds=1, silence_head=1,
                                         silence_tail=1, rate=48000),
-     'args': lambda sb: ['-s', str(sb / 'flat'), '--padding', '0.5']},
+     'args': lambda sb: ['-i', str(sb / 'flat'), '--padding', '0.5']},
 ]

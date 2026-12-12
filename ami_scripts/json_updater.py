@@ -17,7 +17,7 @@ from ami_scripts.common import log
 
 def get_args():
     parser = argparse.ArgumentParser(description='Update JSON files in a directory')
-    parser.add_argument('-s', '--source', help='Path to the source directory of JSON files', required=True)
+    parser.add_argument('-i', '--input', help='Path to the source directory of JSON files', required=True)
     parser.add_argument('-m', '--mediainfo', help='Update MediaInfo information in JSON files', action='store_true')
     parser.add_argument('-k', '--key', help='Key to update in JSON files')
     parser.add_argument('-c', '--checksum', action='store_true', help='Update checksums and payload oxum for BagIt bag')
@@ -194,7 +194,7 @@ def update_tagmanifest_checksums(source_directory):
 def main():
     log.setup()
     arguments = get_args()
-    source_directory = Path(arguments.source)
+    source_directory = Path(arguments.input)
 
     # Remove unwanted hidden files first
     remove_unwanted_files(source_directory)

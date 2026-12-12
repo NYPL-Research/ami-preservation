@@ -15,14 +15,14 @@ def guess_encoding(file):
 def main():
     # Define and parse command line arguments
     parser = argparse.ArgumentParser(description='Process a CSV file.')
-    parser.add_argument('-s', '--source', required=True, help='source CSV file')
-    parser.add_argument('-d', '--destination', required=True, help='destination Excel file')
+    parser.add_argument('-i', '--input', required=True, help='source CSV file')
+    parser.add_argument('-o', '--output', required=True, help='destination Excel file')
     args = parser.parse_args()
 
 
     # 1) Read the csv into a dataframe
-    encoding = guess_encoding(args.source)
-    df = pd.read_csv(args.source, encoding=encoding, dtype={'id_barcode': str, 'id_barcode.1': str})
+    encoding = guess_encoding(args.input)
+    df = pd.read_csv(args.input, encoding=encoding, dtype={'id_barcode': str, 'id_barcode.1': str})
 
     # Strip leading/trailing white space from 'name_d_calc', 'id_barcode.1', 'ux_loc_active_d'
     df['name_d_calc'] = df['name_d_calc'].str.strip()
@@ -32,7 +32,7 @@ def main():
     # 2) Export the dataframe to Excel with 2 sheets
 
     # Create a Pandas Excel writer using XlsxWriter as the engine.
-    writer = pd.ExcelWriter(args.destination, engine='xlsxwriter')
+    writer = pd.ExcelWriter(args.output, engine='xlsxwriter')
 
     # Write the original dataframe to the first sheet
     df.to_excel(writer, sheet_name='Original CSV', index=False)

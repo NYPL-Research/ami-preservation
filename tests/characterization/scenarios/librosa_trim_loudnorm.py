@@ -25,7 +25,7 @@ def _mixed(sb: Path):
 
 
 def _args(*extra):
-    return lambda sb: ['-s', str(sb / PM_DIR), *extra]
+    return lambda sb: ['-i', str(sb / PM_DIR), *extra]
 
 
 SCENARIOS = [

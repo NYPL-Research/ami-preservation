@@ -25,7 +25,7 @@ ENV = {'PYTHONUNBUFFERED': '1'}   # Pool workers' prints can be lost at pool tea
 
 SCENARIOS = [
     {'name': f'{M}-one-file', 'module': M, 'setup': _one, 'env': ENV,
-     'args': lambda sb: ['-s', str(sb / 'src'), '-d', str(sb / 'dest')]},
+     'args': lambda sb: ['-i', str(sb / 'src'), '-o', str(sb / 'dest')]},
     {'name': f'{M}-skip-bad-name', 'module': M, 'setup': _skip, 'env': ENV,
-     'args': lambda sb: ['-s', str(sb / 'src'), '-d', str(sb / 'dest')]},
+     'args': lambda sb: ['-i', str(sb / 'src'), '-o', str(sb / 'dest')]},
 ]
