@@ -20,7 +20,11 @@ from datetime import date
 from typing import List
 
 # import your client & loader from the download script
-from prsv_download import PreservicaClient, load_credentials, PreservicaError
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.prsv_download import PreservicaClient, load_credentials, PreservicaError
 
 # how many records to fetch per page (you can adjust this)
 PAGE_SIZE = 1000

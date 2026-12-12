@@ -89,7 +89,7 @@ def to_seconds(ts: str) -> int:
     h, m, s = map(int, ts.split(":"))
     return h * 3600 + m * 60 + s
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(
         description="Trim and transcode to ProRes or MP4, with optional HD up-res & pillarbox."
     )
@@ -122,3 +122,7 @@ if __name__ == "__main__":
         prores=args.prores,
         mp4=args.mp4
     )
+
+
+if __name__ == "__main__":
+    main()

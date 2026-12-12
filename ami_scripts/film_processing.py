@@ -262,7 +262,7 @@ def extract_track_info(media_info, path, project_code_pattern, valid_extensions)
 
     return None
 
-if __name__ == '__main__':
+def main():
     logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
     
     parser = argparse.ArgumentParser(description='Process media files from motion picture film digitization.')
@@ -312,3 +312,7 @@ if __name__ == '__main__':
                 md_csv.writerows(all_file_data)
     else:
         LOGGER.error("Error: %s does not exist or is not a directory.", root_path)
+
+
+if __name__ == "__main__":
+    main()

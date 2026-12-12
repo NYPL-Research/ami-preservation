@@ -82,10 +82,14 @@ def analyze_csv(file_path, output_path):
     output_df.to_csv(output_path, index=False)
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description='Analyze a CSV file.')
     parser.add_argument('-i', '--input', type=str, required=True, help='Path to the input CSV file')
     parser.add_argument('-o', '--output', type=str, required=True, help='Path to the output CSV file')
 
     args = parser.parse_args()
     analyze_csv(args.input, args.output)
+
+
+if __name__ == "__main__":
+    main()

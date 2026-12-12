@@ -23,7 +23,7 @@ def _http(method, url, body):
 
 M = 'prsv_list_ids'
 SCENARIOS = [
-    {'name': f'{M}-as-module-import-error', 'module': M, 'env': PRESERVICA_ENV, 'services': {'http': _http}, 'args': []},
+    {'name': f'{M}-as-module', 'module': M, 'env': PRESERVICA_ENV, 'services': {'http': _http}, 'args': []},
     {'name': f'{M}-as-script', 'module': M, 'mode': 'script', 'env': PRESERVICA_ENV, 'services': {'http': _http},
      'args': lambda sb: ['-o', str(sb / 'out')]},
     {'name': f'{M}-as-script-search-500', 'module': M, 'mode': 'script', 'env': PRESERVICA_ENV,

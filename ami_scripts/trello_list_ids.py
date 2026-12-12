@@ -49,6 +49,10 @@ def fetch_trello_lists_and_members(board_id):
     else:
         print("Failed to fetch members:", member_response.status_code)
 
-if __name__ == "__main__":
+def main():
     board_id = input("Enter the Trello board ID: ")
     fetch_trello_lists_and_members(board_id)
+
+
+if __name__ == "__main__":
+    main()

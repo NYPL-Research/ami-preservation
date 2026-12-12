@@ -575,5 +575,9 @@ def cli() -> None:
         join_discs(path, args.prefix, args.editmasters)
 
 
-if __name__ == "__main__":
+def main():
     cli()
+
+
+if __name__ == "__main__":
+    main()
