@@ -25,6 +25,12 @@ from matplotlib.gridspec import GridSpec
 import numpy as np
 from datetime import datetime, date
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 try:
     from fmrest import Server
 except ImportError:
@@ -207,18 +213,10 @@ class FileMakerClient:
 
     def connect(self, username: str, password: str) -> bool:
         try:
-            url = f"https://{self.config.server}"
             logging.info(f"Connecting to FileMaker at {self.config.server}...")
             
-            self.fms = Server(
-                url,
-                database=self.config.database,
-                layout=self.config.layout,
-                user=username,
-                password=password,
-                verify_ssl=True,
-                api_version='v1'
-            )
+            self.fms = filemaker.data_api_server(
+                self.config.server, self.config.database, self.config.layout, username, password)
             
             self.fms.login()
             self._connected = True

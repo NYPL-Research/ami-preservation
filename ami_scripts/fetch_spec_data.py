@@ -9,6 +9,12 @@ import re
 from fmrest import Server
 from fmrest.exceptions import FileMakerError
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 # Logging setup
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 
@@ -30,9 +36,7 @@ if not all([server, database, layout]):
     exit(1)
 
 def connect_to_filemaker(server, username, password, database, layout):
-    url = f"https://{server}"
-    api_version = 'v1'
-    fms = Server(url, database=database, layout=layout, user=username, password=password, verify_ssl=True, api_version=api_version)
+    fms = filemaker.data_api_server(server, database, layout, username, password)
     try:
         fms.login()
         logging.info("Successfully connected to the FileMaker database.")

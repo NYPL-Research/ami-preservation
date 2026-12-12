@@ -25,3 +25,13 @@ def connect(server: str, database: str, username: str, password: str, jar: str |
     import jaydebeapi
     return jaydebeapi.connect(JDBC_DRIVER, jdbc_url(server, database), [username, password],
                               jar if jar is not None else jdbc_jar_path())
+
+
+def data_api_server(server: str, database: str, layout: str, username: str, password: str):
+    """An fmrest (FileMaker Data API) Server for https://<server>, as the scripts configure it.
+
+    Not logged in: each script calls .login() and handles failures in its own way.
+    """
+    from fmrest import Server
+    return Server(f"https://{server}", database=database, layout=layout, user=username, password=password,
+                  verify_ssl=True, api_version='v1')
