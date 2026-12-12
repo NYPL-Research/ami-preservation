@@ -1185,8 +1185,7 @@ rsync_validator -i /path/to/source/folder -o /path/to/destination
 
 Notes:
 - Give the source path without a trailing slash: the source folder itself is then copied into the destination (for example `/path/to/destination/folder`).
-- Only the checksum comparison can stop the final move. Differences found by `diff`, size or file count are printed, but the files are still moved; read the output before relying on the copy.
-- Known issue: `-c/--checksum` reports failure even when files match. The copy is then left in `temp_rsync` inside the destination.
+- If any check fails (diff, size, file count, or checksum with `-c`), nothing is moved: the copy is left in `temp_rsync` inside the destination for inspection and the script exits with status 1.
 
 ## FileMaker and SPEC
 
