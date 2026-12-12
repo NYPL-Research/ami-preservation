@@ -62,6 +62,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import log
 
 CATEGORIES = {
     "NTSC DVD SD (D1 Resolution)": {
@@ -206,7 +207,6 @@ except ImportError:
     print("colorama is not installed. Please install it by running: python3 -m pip install colorama")
     sys.exit(1)
 
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 
 def normalize_lang_for_filename(lang):
@@ -1024,6 +1024,7 @@ def organize_files(input_directory, output_directory):
 
 
 def main():
+    log.setup()
     parser = argparse.ArgumentParser(
         description="Transcode MKV files created from ISO images to H.264 MP4s and extract OCR subtitles."
     )

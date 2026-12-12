@@ -41,6 +41,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
 # -------------------------
 # Configuration
@@ -868,10 +869,8 @@ def main():
     args = parser.parse_args()
 
     # Logging Setup
-    logging.basicConfig(
-        level=logging.DEBUG if args.debug else logging.INFO,
-        format='%(message)s' if not args.debug else '%(asctime)s [%(levelname)s] %(message)s',
-    )
+    # plain report output; timestamps only with --debug
+    log.setup(logging.DEBUG if args.debug else logging.INFO, plain=not args.debug)
 
     check_dependencies()
 

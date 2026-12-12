@@ -14,9 +14,10 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
-# Logging setup
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+# Logging setup (module level: this script checks its environment at import time)
+log.setup()
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Script to read SPEC AMI IDs from a CSV or Excel file and process them using a Filemaker database.")

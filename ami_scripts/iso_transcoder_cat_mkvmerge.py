@@ -15,15 +15,13 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import log
 # Check for colorama installation
 try:
     from colorama import Fore, Style
 except ImportError:
     print("colorama is not installed. Please install it by running: python3 -m pip install colorama")
     sys.exit(1)
-
-# Configure logging
-logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 
 def verify_mkvmerge_installation():
@@ -345,6 +343,7 @@ def verify_transcoding(iso_paths, output_directory):
             print(f" - {iso}")
 
 def main():
+    log.setup()
     parser = argparse.ArgumentParser(description='Transcode VOB files from ISO images to H.264 MP4s.')
     parser.add_argument('-i', '--input', dest='i', help='the path to the input directory or files')
     parser.add_argument('-o', '--output', dest='o', help='the output file path (optional, defaults to the same as the input)')

@@ -8,6 +8,12 @@ import logging
 import json
 import shutil
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 def get_args():
     p = argparse.ArgumentParser(
         description="Automate: trim via SoX → loudnorm → optional denoise"
@@ -39,7 +45,7 @@ def get_args():
 
 def setup_logging(verbose: bool):
     level = logging.DEBUG if verbose else logging.INFO
-    logging.basicConfig(format='%(asctime)s %(levelname)s: %(message)s', level=level)
+    log.setup(level)
 
 def get_audio_duration(path: str) -> float:
     cmd = ['ffprobe','-v','quiet','-show_entries','format=duration',

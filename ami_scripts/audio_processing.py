@@ -32,6 +32,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import log
 
 # Centralized glob patterns
 PATTERNS = {
@@ -47,11 +48,6 @@ PATTERNS = {
     'iso': "**/*.iso",
 }
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s'
-)
 logger = logging.getLogger(__name__)
 
 
@@ -601,6 +597,7 @@ def validate_directory(path: str) -> Path:
 
 def main() -> None:
     """Main entry point for the script."""
+    log.setup()
     parser = create_argument_parser()
     args = parser.parse_args()
 

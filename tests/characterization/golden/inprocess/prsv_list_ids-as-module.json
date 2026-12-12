@@ -75,6 +75,6 @@
     }
   },
   "module": "prsv_list_ids",
-  "stderr": "<DATETIME> INFO: Authenticated successfully\n<DATETIME> INFO: Fetched 2 IDs (total 2 so far)\n<DATETIME> INFO: Fetched 1 IDs (total 3 so far)\n<DATETIME> INFO: Total AMI IDs found: 3 (writing in sorted order)\n<DATETIME> INFO: Wrote all AMI IDs to ./prsv_all_ami_ids_2025-03-14.csv\n",
+  "stderr": "<DATETIME> - INFO - Authenticated successfully\n<DATETIME> - INFO - Fetched 2 IDs (total 2 so far)\n<DATETIME> - INFO - Fetched 1 IDs (total 3 so far)\n<DATETIME> - INFO - Total AMI IDs found: 3 (writing in sorted order)\n<DATETIME> - INFO - Wrote all AMI IDs to ./prsv_all_ami_ids_2025-03-14.csv\n",
   "stdout": ""
 }

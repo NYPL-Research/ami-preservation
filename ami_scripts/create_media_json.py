@@ -9,15 +9,15 @@ from pathlib import Path
 import re
 from fmrest import Server
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 def setup_logging():
-    logger = logging.getLogger(__name__)
-    logger.setLevel(logging.DEBUG)
-    formatter = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
-    console_handler = logging.StreamHandler()
-    console_handler.setLevel(logging.INFO)
-    console_handler.setFormatter(formatter)
-    logger.addHandler(console_handler)
-    return logger
+    log.setup()
+    return logging.getLogger(__name__)
 
 def get_args():
     parser = argparse.ArgumentParser(description="Create NYPL JSON Files using media files and FileMaker database")

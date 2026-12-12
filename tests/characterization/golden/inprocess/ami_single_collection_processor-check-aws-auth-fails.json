@@ -31,6 +31,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_single_collection_processor",
-  "stderr": "<DATETIME> - root - INFO - Starting AMI Collection Processor\n<DATETIME> - root - INFO - Collection ID: C12345\n<DATETIME> - root - INFO - Configuration: Config(server=fm-prod.fake.invalid, database=FAKE_FMDB, layout=fake_layout)\n<DATETIME> - root - INFO - Authenticating with AWS...\n<DATETIME> - root - ERROR - AWS Authentication Failed: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n<DATETIME> - root - ERROR - Halting execution due to AWS error: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n",
+  "stderr": "<DATETIME> - INFO - Starting AMI Collection Processor\n<DATETIME> - INFO - Collection ID: C12345\n<DATETIME> - INFO - Configuration: Config(server=fm-prod.fake.invalid, database=FAKE_FMDB, layout=fake_layout)\n<DATETIME> - INFO - Authenticating with AWS...\n<DATETIME> - ERROR - AWS Authentication Failed: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n<DATETIME> - ERROR - Halting execution due to AWS error: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n",
   "stdout": ""
 }

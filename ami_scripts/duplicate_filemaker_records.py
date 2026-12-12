@@ -13,9 +13,8 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
-# Configure logging
-logging.basicConfig(level=logging.INFO, format='%(message)s')
 logger = logging.getLogger(__name__)
 
 # Summary counters
@@ -30,6 +29,9 @@ summary = {
 VIDEO_EXTENSIONS = {'.mkv', '.mov', '.mp4', '.dv', '.iso', '.m4v'}
 AUDIO_EXTENSIONS = {'.wav', '.flac', '.aea', '.mp3'}
 ALL_MEDIA_EXTENSIONS = VIDEO_EXTENSIONS | AUDIO_EXTENSIONS
+
+# Logging (module level: this script parses arguments and logs at import time)
+log.setup(plain=True)
 
 # Parse command-line arguments
 parser = argparse.ArgumentParser(description='Script to duplicate FileMaker records for media derivatives.')

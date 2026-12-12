@@ -13,6 +13,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import bagit
+from ami_scripts.common import log
 
 def get_args():
     parser = argparse.ArgumentParser(description='Update JSON files in a directory')
@@ -191,7 +192,7 @@ def update_tagmanifest_checksums(source_directory):
 
 
 def main():
-    logging.basicConfig(level=logging.INFO)
+    log.setup()
     arguments = get_args()
     source_directory = Path(arguments.source)
 

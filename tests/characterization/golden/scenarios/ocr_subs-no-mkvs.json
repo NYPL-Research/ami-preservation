@@ -8,6 +8,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ocr_subs",
-  "stderr": "ERROR: No MKV files found in directory: <SANDBOX>/empty\n",
+  "stderr": "<DATETIME> - ERROR - No MKV files found in directory: <SANDBOX>/empty\n",
   "stdout": ""
 }

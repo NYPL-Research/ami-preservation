@@ -12,12 +12,8 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import bagit
+from ami_scripts.common import log
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO,
-    format='%(asctime)s - %(levelname)s - %(message)s'
-)
 logger = logging.getLogger(__name__)
 
 
@@ -91,6 +87,7 @@ def process_bag(bag_path: Path) -> None:
         logger.error(f"Failed during bag processing for {bag_path}: {e}")
 
 def main():
+    log.setup()
     parser = argparse.ArgumentParser(description="Fix missing '_sc' suffix in JSON sidecars and update BagIt manifests.")
     
     # Updated to require the -i / --input flag

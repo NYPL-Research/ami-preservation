@@ -8,6 +8,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "sox_trim_loudnorm",
-  "stderr": "<DATETIME> ERROR: No audio files found to process\n",
+  "stderr": "<DATETIME> - ERROR - No audio files found to process\n",
   "stdout": ""
 }

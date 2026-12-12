@@ -28,6 +28,6 @@
     }
   },
   "module": "json_updater",
-  "stderr": "INFO:root:Removed unwanted file: <SANDBOX>/jsons/.DS_Store\nINFO:root:Removed unwanted file: <SANDBOX>/jsons/PreservationMasters/._myd_123456_v01_pm.mkv\nWARNING:root:No media file found for JSON file <SANDBOX>/jsons/Orphans/myd_999999_v01_pm.json\nINFO:root:Media information updated in all JSON files\n",
+  "stderr": "<DATETIME> - INFO - Removed unwanted file: <SANDBOX>/jsons/.DS_Store\n<DATETIME> - INFO - Removed unwanted file: <SANDBOX>/jsons/PreservationMasters/._myd_123456_v01_pm.mkv\n<DATETIME> - WARNING - No media file found for JSON file <SANDBOX>/jsons/Orphans/myd_999999_v01_pm.json\n<DATETIME> - INFO - Media information updated in all JSON files\n",
   "stdout": ""
 }

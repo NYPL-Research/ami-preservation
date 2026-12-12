@@ -27,6 +27,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
 
 # Configuration constants
@@ -124,10 +125,7 @@ CSV_HEADERS: List[str] = [
 
 def setup_logging() -> None:
     """Configure logging with consistent format."""
-    logging.basicConfig(
-        level=logging.INFO, 
-        format='%(asctime)s - %(levelname)s - %(message)s'
-    )
+    log.setup()
 
 
 def create_argument_parser() -> argparse.ArgumentParser:

@@ -16,6 +16,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
 from ami_scripts.common import bagit
+from ami_scripts.common import log
 
 try:
     from pymediainfo import MediaInfo
@@ -23,11 +24,6 @@ except ImportError:
     print("Error: pymediainfo is required. Install with: pip install pymediainfo")
     sys.exit(1)
 
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO, 
-    format='%(asctime)s - %(levelname)s - %(message)s'
-)
 logger = logging.getLogger(__name__)
 
 # Constants
@@ -594,6 +590,7 @@ def process_bag(bag_path: Path, source: str, audio_pan: str) -> None:
 
 def main() -> None:
     """Main entry point."""
+    log.setup()
     parser = argparse.ArgumentParser(
         description='Remake or fix Service Copy MP4 files in BagIt packages',
         formatter_class=argparse.RawDescriptionHelpFormatter

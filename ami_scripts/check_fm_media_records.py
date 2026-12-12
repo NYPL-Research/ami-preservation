@@ -13,9 +13,9 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
 # ── Configuration ───────────────────────────────────────────────────────────────
-logging.basicConfig(level=logging.INFO, format='%(message)s')
 
 VIDEO_EXTS = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
 AUDIO_EXTS = {'.wav', '.flac'}
@@ -56,6 +56,7 @@ def record_exists(conn, filename: str) -> bool:
 
 # ── Main ───────────────────────────────────────────────────────────────────────
 def main():
+    log.setup(plain=True)
     p = argparse.ArgumentParser(
         description="Check FileMaker for every media file in a directory"
     )

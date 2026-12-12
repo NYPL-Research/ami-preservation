@@ -52,6 +52,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_record_exporter_and_analyzer",
-  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - PlatformAPIClient - ERROR - Failed to connect to Platform API: Invalid request. Oauth server retruned error: {'error': 'invalid_client'}\n<DATETIME> - __main__ - ERROR - Failed to connect to Platform API\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stderr": "<DATETIME> - INFO - Starting SPEC AMI processing...\n<DATETIME> - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - ERROR - Failed to connect to Platform API: Invalid request. Oauth server retruned error: {'error': 'invalid_client'}\n<DATETIME> - ERROR - Failed to connect to Platform API\n<DATETIME> - INFO - Disconnected from FileMaker database.\n",
   "stdout": ""
 }

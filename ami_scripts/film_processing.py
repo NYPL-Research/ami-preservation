@@ -17,6 +17,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import log
 
 LOGGER = logging.getLogger(__name__)
 
@@ -263,7 +264,7 @@ def extract_track_info(media_info, path, project_code_pattern, valid_extensions)
     return None
 
 def main():
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+    log.setup()
     
     parser = argparse.ArgumentParser(description='Process media files from motion picture film digitization.')
     parser.add_argument('-d', '--directory', dest='input_dir', required=True, help='Path to the root directory containing the media files.')

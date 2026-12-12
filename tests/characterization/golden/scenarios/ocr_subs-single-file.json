@@ -44,6 +44,6 @@
     }
   },
   "module": "ocr_subs",
-  "stderr": "INFO: Probing: myd_444444_v01_pm.mkv\nINFO: [myd_444444_v01_pm.mkv] Extracting Subtitle Track ID 2 (Lang: spa)\nINFO: [myd_444444_v01_pm.mkv] Running Apple Native OCR on Track 2... (This may take a minute)\nINFO: Success -> Created: myd_444444_v01_spa.srt\n",
+  "stderr": "<DATETIME> - INFO - Probing: myd_444444_v01_pm.mkv\n<DATETIME> - INFO - [myd_444444_v01_pm.mkv] Extracting Subtitle Track ID 2 (Lang: spa)\n<DATETIME> - INFO - [myd_444444_v01_pm.mkv] Running Apple Native OCR on Track 2... (This may take a minute)\n<DATETIME> - INFO - Success -> Created: myd_444444_v01_spa.srt\n",
   "stdout": "----------------------------------------\n"
 }

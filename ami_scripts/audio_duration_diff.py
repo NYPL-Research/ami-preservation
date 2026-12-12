@@ -22,6 +22,12 @@ import sys
 from pathlib import Path
 from tqdm import tqdm
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 
 def get_args():
     parser = argparse.ArgumentParser(
@@ -81,11 +87,7 @@ def main():
         log_handlers.append(logging.FileHandler(args.log_file))
     else:
         log_handlers.append(logging.StreamHandler())
-    logging.basicConfig(
-        level=getattr(logging, args.log_level),
-        format="%(asctime)s %(levelname)s: %(message)s",
-        handlers=log_handlers
-    )
+    log.setup(getattr(logging, args.log_level), handlers=log_handlers)
 
     input_dir = Path(args.input).resolve()
     output_csv = Path(args.output)

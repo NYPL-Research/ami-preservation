@@ -19,6 +19,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import log
 
 
 @dataclass
@@ -672,10 +673,7 @@ def parse_arguments() -> argparse.Namespace:
 
 def setup_logging() -> None:
     """Set up logging configuration."""
-    logging.basicConfig(
-        level=logging.INFO,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-    )
+    log.setup()
 
 
 def main() -> None:

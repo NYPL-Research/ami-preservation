@@ -31,6 +31,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
 from ami_scripts.common import aws
+from ami_scripts.common import log
 
 try:
     from fmrest import Server
@@ -771,11 +772,7 @@ class ReportGenerator:
 def setup_logging(verbose: bool = False) -> None:
     """Set up logging configuration."""
     level = logging.DEBUG if verbose else logging.INFO
-    logging.basicConfig(
-        level=level,
-        format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
-    )
+    log.setup(level)
 
 def parse_arguments() -> argparse.Namespace:
     """Parse command line arguments with enhanced validation."""

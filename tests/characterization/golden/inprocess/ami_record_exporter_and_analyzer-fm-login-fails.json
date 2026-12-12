@@ -35,6 +35,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_record_exporter_and_analyzer",
-  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - ERROR - Failed to connect to Filemaker server: FileMaker Server returned error 212, Invalid user account and/or password; please try again\n<DATETIME> - __main__ - ERROR - Failed to connect to FileMaker database\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stderr": "<DATETIME> - INFO - Starting SPEC AMI processing...\n<DATETIME> - ERROR - Failed to connect to Filemaker server: FileMaker Server returned error 212, Invalid user account and/or password; please try again\n<DATETIME> - ERROR - Failed to connect to FileMaker database\n<DATETIME> - INFO - Disconnected from FileMaker database.\n",
   "stdout": ""
 }

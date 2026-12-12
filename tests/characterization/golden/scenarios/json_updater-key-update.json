@@ -16,6 +16,6 @@
     }
   },
   "module": "json_updater",
-  "stderr": "WARNING:root:Key 'bibliographic.barcode' not found in JSON file <SANDBOX>/jsons/PreservationMasters/myd_123456_v01_pm.json\nINFO:root:Key 'bibliographic.barcode' updated in selected JSON files\n",
+  "stderr": "<DATETIME> - WARNING - Key 'bibliographic.barcode' not found in JSON file <SANDBOX>/jsons/PreservationMasters/myd_123456_v01_pm.json\n<DATETIME> - INFO - Key 'bibliographic.barcode' updated in selected JSON files\n",
   "stdout": "Enter the new value for the key 'bibliographic.barcode': "
 }

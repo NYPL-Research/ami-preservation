@@ -24,6 +24,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     import sys
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
 from ami_scripts.prsv_download import PreservicaClient, load_credentials, PreservicaError
 
 # how many records to fetch per page (you can adjust this)
@@ -98,10 +99,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="%(asctime)s %(levelname)s: %(message)s"
-    )
+    log.setup(logging.DEBUG if args.verbose else logging.INFO)
 
     # load creds & init client
     user, pw, tenant = load_credentials(args.config_file)

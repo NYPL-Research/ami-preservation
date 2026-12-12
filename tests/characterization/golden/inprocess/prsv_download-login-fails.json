@@ -21,6 +21,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "prsv_download",
-  "stderr": "<DATETIME> ERROR: Auth failed (403): denied\nTraceback (most recent call last):\n  File \"ami_scripts/prsv_download.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/prsv_download.py\", line <N>, in main\n    client = PreservicaClient(user, pw, tenant)\n  File \"ami_scripts/prsv_download.py\", line <N>, in __init__\n    self._authenticate()\n  File \"ami_scripts/prsv_download.py\", line <N>, in _authenticate\n    raise AuthError(\"Failed to obtain access token\")\nAuthError: Failed to obtain access token\n",
+  "stderr": "<DATETIME> - ERROR - Auth failed (403): denied\nTraceback (most recent call last):\n  File \"ami_scripts/prsv_download.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/prsv_download.py\", line <N>, in main\n    client = PreservicaClient(user, pw, tenant)\n  File \"ami_scripts/prsv_download.py\", line <N>, in __init__\n    self._authenticate()\n  File \"ami_scripts/prsv_download.py\", line <N>, in _authenticate\n    raise AuthError(\"Failed to obtain access token\")\nAuthError: Failed to obtain access token\n",
   "stdout": ""
 }

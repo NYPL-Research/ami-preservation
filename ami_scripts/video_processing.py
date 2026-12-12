@@ -28,6 +28,7 @@ from ami_scripts.common.colorbars import (
     get_video_info,
 )
 from ami_scripts.common import ffmpeg
+from ami_scripts.common import log
 
 LOGGER = logging.getLogger(__name__)
 video_extensions = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
@@ -641,10 +642,7 @@ def main():
 
     args = parser.parse_args()
 
-    logging.basicConfig(
-        level=logging.INFO,
-        format='%(asctime)s - %(levelname)s - %(message)s'
-    )
+    log.setup()
 
     input_dir = pathlib.Path(args.directory)
 

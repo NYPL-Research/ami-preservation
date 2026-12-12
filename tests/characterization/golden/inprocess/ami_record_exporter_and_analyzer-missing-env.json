@@ -14,6 +14,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_record_exporter_and_analyzer",
-  "stderr": "<DATETIME> - root - ERROR - Missing required environment variables: OAUTH_SERVER, SCSB_API_URL\n",
+  "stderr": "<DATETIME> - ERROR - Missing required environment variables: OAUTH_SERVER, SCSB_API_URL\n",
   "stdout": ""
 }

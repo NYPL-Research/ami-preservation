@@ -138,6 +138,6 @@
     }
   },
   "module": "prsv_download",
-  "stderr": "<DATETIME> INFO: Authenticated successfully\n<DATETIME> INFO: Found AMI myd_100001 → IO UUID io-1\n<DATETIME> INFO: Verifying MD5 for myd_100001_v01_pm.mkv...\n<DATETIME> INFO: Download complete: myd_100001_v01_pm.mkv\n<DATETIME> INFO: Verifying MD5 for myd_100001_v01_pm.json...\n<DATETIME> INFO: Download complete: myd_100001_v01_pm.json\n",
+  "stderr": "<DATETIME> - INFO - Authenticated successfully\n<DATETIME> - INFO - Found AMI myd_100001 → IO UUID io-1\n<DATETIME> - INFO - Verifying MD5 for myd_100001_v01_pm.mkv...\n<DATETIME> - INFO - Download complete: myd_100001_v01_pm.mkv\n<DATETIME> - INFO - Verifying MD5 for myd_100001_v01_pm.json...\n<DATETIME> - INFO - Download complete: myd_100001_v01_pm.json\n",
   "stdout": "\n100.00% | myd_100001_v01_pm.mkv\n\n100.00% | myd_100001_v01_pm.json\n"
 }

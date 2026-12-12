@@ -8,8 +8,13 @@ import requests
 import time
 from typing import List, Dict
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 # Set up logging. Adjust level to DEBUG if you need extra detail:
-logging.basicConfig(level=logging.INFO, format="%(levelname)s: %(message)s")
 
 def get_scsb_availability(barcodes: List[str]) -> Dict[str, str]:
     """
@@ -69,6 +74,7 @@ def get_scsb_availability(barcodes: List[str]) -> Dict[str, str]:
 
 
 def main():
+    log.setup()
     parser = argparse.ArgumentParser(description="Check SCSB availability for barcodes in a CSV.")
     parser.add_argument("input_csv", help="Path to the input CSV file.")
     parser.add_argument("output_csv", help="Path to the output CSV file.")

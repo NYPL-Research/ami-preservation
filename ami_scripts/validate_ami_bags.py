@@ -33,6 +33,12 @@ from dateutil import parser
 from pathlib import Path
 import subprocess
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 LOGGER = logging.getLogger(__name__)
 
 # =============================================================================
@@ -1669,11 +1675,7 @@ def _configure_logging(args: argparse.Namespace) -> None:
     """
     Configure the logger based on command-line arguments (log file or not).
     """
-    log_format = "%(asctime)s - %(levelname)s - %(message)s"
-    if args.log:
-        logging.basicConfig(filename=args.log, level=logging.INFO, format=log_format)
-    else:
-        logging.basicConfig(level=logging.INFO, format=log_format)
+    log.setup(log_file=args.log)
 
 
 def _make_parser() -> argparse.ArgumentParser:

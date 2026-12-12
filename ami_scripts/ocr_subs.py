@@ -9,8 +9,12 @@ import sys
 import json
 from pathlib import Path
 
-# Configure logging
-logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 
 def check_dependencies():
     """Ensure mkvtoolnix (mkvmerge/mkvextract) and vobsub-to-srt are installed."""
@@ -116,6 +120,7 @@ def extract_and_ocr(mkv_file):
     print("-" * 40)
 
 def main():
+    log.setup()
     parser = argparse.ArgumentParser(description='Extract VobSub tracks from MKVs and OCR them to SRT files using macOS Vision.')
     parser.add_argument('-i', '--input', dest='input_path', required=True, help='Path to an MKV file or directory of MKVs')
     args = parser.parse_args()

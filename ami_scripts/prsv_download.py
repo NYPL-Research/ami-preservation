@@ -26,6 +26,12 @@ from urllib3.exceptions import ProtocolError
 from urllib3.util.retry import Retry
 import lxml.etree
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import log
+
 
 # --- Custom Exceptions -------------------------------------------------------
 
@@ -316,10 +322,7 @@ def parse_args():
 
 def main():
     args = parse_args()
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose else logging.INFO,
-        format="%(asctime)s %(levelname)s: %(message)s"
-    )
+    log.setup(logging.DEBUG if args.verbose else logging.INFO)
 
     ami_ids = read_ids_from_csv(args.csv) if args.csv else args.ids
     user, pw, tenant = load_credentials(args.config_file)

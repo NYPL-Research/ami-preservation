@@ -36,6 +36,6 @@
     }
   },
   "module": "json_updater",
-  "stderr": "INFO:root:Media information updated in all JSON files\nINFO:root:Updated manifest-md5.txt\nINFO:root:Updated JSON checksums in manifest-md5.txt\nINFO:root:Updated Payload-Oxum to 1693959.4\nINFO:root:Updated tagmanifest-md5.txt\n",
+  "stderr": "<DATETIME> - INFO - Media information updated in all JSON files\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated JSON checksums in manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 1693959.4\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n",
   "stdout": ""
 }

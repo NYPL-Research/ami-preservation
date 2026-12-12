@@ -49,6 +49,7 @@ from ami_scripts.common.colorbars import (
     ffprobe_json,
     get_video_info,
 )
+from ami_scripts.common import log as common_log
 
 # ---------------------------------------------------------------------------
 # Configuration / tunables
@@ -68,11 +69,6 @@ KEYFRAME_SNAP_WINDOW = 10.0
 PREDICTIVE_CODECS = {"h264", "hevc", "h265", "mpeg4", "mpeg2video", "mpeg1video", "vp8", "vp9", "av1"}
 INTRA_CODECS = {"ffv1", "prores", "prores_ks", "v210", "rawvideo", "mjpeg", "dnxhd", "dnxhr"}
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s  %(levelname)-8s  %(message)s",
-    datefmt="%H:%M:%S",
-)
 log = logging.getLogger(__name__)
 
 
@@ -369,6 +365,7 @@ def process_file(input_path: Path, output_dir: Optional[Path], exact_trim: bool,
 
 
 def main() -> None:
+    common_log.setup()
     global MAX_HEAD_SCAN, MIN_BAR_DURATION, TRIM_PADDING
 
     parser = argparse.ArgumentParser(

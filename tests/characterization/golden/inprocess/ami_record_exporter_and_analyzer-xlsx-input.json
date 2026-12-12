@@ -52,6 +52,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_record_exporter_and_analyzer",
-  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - PlatformAPIClient - INFO - Successfully connected to the Platform API.\n<DATETIME> - __main__ - ERROR - No valid SPEC AMI IDs found in input file\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stderr": "<DATETIME> - INFO - Starting SPEC AMI processing...\n<DATETIME> - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - INFO - Successfully connected to the Platform API.\n<DATETIME> - ERROR - No valid SPEC AMI IDs found in input file\n<DATETIME> - INFO - Disconnected from FileMaker database.\n",
   "stdout": ""
 }
