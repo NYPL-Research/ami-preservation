@@ -50,3 +50,15 @@ SCENARIOS = [
     {'name': f'{M}-no-ids', 'module': M, 'setup': _setup, 'args': _args()},
     {'name': f'{M}-bad-object-id', 'module': M, 'setup': _setup, 'args': _args('--object', 'ncow 421')},
 ]
+
+# No -a: the default ~/assets.csv is used (HOME points at the sandbox's home folder).
+def _setup_home_assets(sb: Path):
+    _setup(sb)
+    (sb / 'home').mkdir(exist_ok=True)
+    (sb / 'home' / 'assets.csv').write_bytes((sb / 'assets.csv').read_bytes())
+
+
+SCENARIOS.append({'name': f'{M}-default-assets-in-home', 'module': M, 'setup': _setup_home_assets,
+                  'env': lambda sb: {'HOME': str(sb / 'home')},
+                  'args': lambda sb: ['-r', str(sb / 'repo'), '-o', str(sb / 'dest'), '--object', '123456']})
+

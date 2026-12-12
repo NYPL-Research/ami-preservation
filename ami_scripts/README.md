@@ -1600,7 +1600,7 @@ python3 ami_scripts/copy_repo_file.py --object 123456 -a /path/to/assets.csv -r 
 | Option | What it does |
 |---|---|
 | `--object` | Object ID (CMS ID) to retrieve files for, lowercase letters, digits and underscores only (for example `123456` or `1126_7993`). Repeat to retrieve several. |
-| `-a`, `--assets` | CSV of repository assets. |
+| `-a`, `--assets` | CSV of repository assets (default: `~/assets.csv`). |
 | `--uuid` | UUID of a single file in the repository. Repeat to retrieve several. |
 | `-r`, `--repo` | Path to the repository folder, usually `/Volumes/repo/`. Needed unless `-s` is used. |
 | `-s`, `--servicecopies` | Download service copies from S3 instead of copying from the repository. |
@@ -1608,7 +1608,7 @@ python3 ami_scripts/copy_repo_file.py --object 123456 -a /path/to/assets.csv -r 
 
 Notes:
 - At least one `--object` or `--uuid` is required.
-- Always pass `-a`: the default `~/assets.csv` is not expanded and is rejected as missing. The `-o` default is only accepted if that volume is mounted.
+- The `-o` default is only accepted if that volume is mounted.
 
 ### ami_file_sync.py
 

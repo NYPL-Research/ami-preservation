@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import os
 import pathlib
 import re
 import subprocess
@@ -40,6 +41,7 @@ def _make_parser():
         return id
 
     def validate_file(p):
+        p = os.path.expanduser(p)  # e.g. the default ~/assets.csv
         path = pathlib.Path(p)
 
         if not path.is_file():
@@ -50,6 +52,7 @@ def _make_parser():
         return p
 
     def validate_dir(p):
+        p = os.path.expanduser(p)  # e.g. the default ~/assets.csv
         path = pathlib.Path(p)
 
         if not path.is_dir():
