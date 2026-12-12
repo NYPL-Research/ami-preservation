@@ -1,7 +1,7 @@
 """fetch_spec_data.py: fmrest find per SPEC AMI ID -> formats .xlsx. Env checked at import time."""
 from fmrest.exceptions import FileMakerError
 
-from _common import FM_ENV, fail, write_csv, without
+from _common import FM_ENV, SPEC_ENV, fail, write_csv, without
 
 RECORDS = {
     '100001': [{'ref_ami_id': '100001', 'format_1': 'video', 'format_2': 'video cassette analog', 'format_3': 'VHS'}],
@@ -35,4 +35,14 @@ SCENARIOS = [
      'args': lambda sb: ['-u', 'u', '-p', 'p', '-i', str(sb / 'ids.csv'), '-o', str(sb / 'out.xlsx')]},
     {'name': f'{M}-missing-env', 'module': M, 'setup': _setup, 'env': without(FM_ENV, 'FM_LAYOUT'),
      'args': lambda sb: ['-u', 'u', '-p', 'p', '-i', str(sb / 'ids.csv'), '-o', str(sb / 'out.xlsx')]},
+    # SPEC_* names, credentials from the environment (no -u/-p)
+    {'name': f'{M}-spec-env-creds', 'module': M, 'setup': _setup, 'env': SPEC_ENV, 'services': {'fm_find': _find},
+     'args': lambda sb: ['-i', str(sb / 'bare.csv'), '-o', str(sb / 'out.xlsx')]},
+    # both old and new names set: the SPEC_* values win
+    {'name': f'{M}-spec-env-wins', 'module': M, 'setup': _setup, 'env': {**FM_ENV, **SPEC_ENV}, 'services': {'fm_find': _find},
+     'args': lambda sb: ['-i', str(sb / 'bare.csv'), '-o', str(sb / 'out.xlsx')]},
+    # no credentials anywhere: usage error
+    {'name': f'{M}-no-creds', 'module': M, 'setup': _setup,
+     'env': without(FM_ENV, 'FM_DATABASE_USERNAME', 'FM_DATABASE_PASSWORD'),
+     'args': lambda sb: ['-i', str(sb / 'bare.csv'), '-o', str(sb / 'out.xlsx')]},
 ]

@@ -18,9 +18,9 @@ from ami_scripts.common import filemaker
 def fetch_data_from_jdbc(use_dev=False):
     # Load environment variables for the appropriate server
     server_ip = os.getenv('FM_DEV_SERVER') if use_dev else os.getenv('FM_SERVER')
-    database_name = os.getenv('FM_DATABASE')  # This remains the same for both servers
-    username = os.getenv('FM_DATABASE_USERNAME')
-    password = os.getenv('FM_DATABASE_PASSWORD')
+    database_name = filemaker.spec_env('SPEC_DATABASE')  # This remains the same for both servers
+    username = filemaker.spec_env('SPEC_DATABASE_USERNAME')
+    password = filemaker.spec_env('SPEC_DATABASE_PASSWORD')
 
     # Dynamically set the JDBC path
     jdbc_path = filemaker.jdbc_jar_path()
@@ -67,16 +67,12 @@ def fetch_data_from_jdbc(use_dev=False):
 def main():
     # Set up argument parsing to allow choosing between dev and prod
     parser = argparse.ArgumentParser(description="Fetch data from FileMaker database.")
-    parser.add_argument(
-        "--use-dev", 
-        action="store_true", 
-        help="Use the development server instead of the production server."
-    )
+    filemaker.add_dev_server_flag(parser)
     
     args = parser.parse_args()
 
     # Call the data fetching function, passing the dev/prod flag
-    df = fetch_data_from_jdbc(use_dev=args.use_dev)
+    df = fetch_data_from_jdbc(use_dev=args.dev_server)
     
     # If data is successfully fetched, proceed with other operations (e.g., plotting)
     if not df.empty:

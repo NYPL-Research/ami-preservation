@@ -36,7 +36,7 @@ log.setup(plain=True)
 # Parse command-line arguments
 parser = argparse.ArgumentParser(description='Script to duplicate FileMaker records for media derivatives.')
 parser.add_argument('-d', '--directory', required=True, help='Path to the directory containing media files.')
-parser.add_argument('--dev-server', action='store_true', help='Connect to the DEV server instead of the production server.')
+filemaker.add_dev_server_flag(parser)
 args = parser.parse_args()
 
 # Determine which server to connect to

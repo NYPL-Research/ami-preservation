@@ -8,6 +8,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "ami_single_collection_processor",
-  "stderr": "<DATETIME> - INFO - Starting AMI Collection Processor\n<DATETIME> - INFO - Collection ID: C12345\n<DATETIME> - ERROR - Configuration error: Missing required environment variables: FM_LAYOUT\n",
+  "stderr": "<DATETIME> - INFO - Starting AMI Collection Processor\n<DATETIME> - INFO - Collection ID: C12345\n<DATETIME> - ERROR - Configuration error: Missing required environment variables: SPEC_LAYOUT\n",
   "stdout": ""
 }

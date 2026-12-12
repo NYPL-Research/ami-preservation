@@ -62,8 +62,7 @@ def main():
     )
     p.add_argument('-d', '--directory', required=True,
                    help="Root path to crawl for media files")
-    p.add_argument('--dev-server', action='store_true',
-                   help="Use FM_DEV_SERVER instead of FM_SERVER")
+    filemaker.add_dev_server_flag(p)
     args = p.parse_args()
 
     # 1) build list of all media files

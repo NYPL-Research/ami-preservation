@@ -14,6 +14,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import log
+from ami_scripts.common import filemaker
 
 def setup_logging():
     log.setup()
@@ -21,13 +22,12 @@ def setup_logging():
 
 def get_args():
     parser = argparse.ArgumentParser(description="Create NYPL JSON Files using media files and FileMaker database")
-    parser.add_argument('-u', '--username', required=True, help='Username for FileMaker database')
-    parser.add_argument('-p', '--password', required=True, help='Password for FileMaker database')
+    filemaker.add_spec_credential_flags(parser)
     parser.add_argument('-m', '--media', required=True, help='Path to directory of media files')
     parser.add_argument('-d', '--digitizer', choices=['Media Preserve', 'NYPL', 'Memnon', 'DCVideo'], required=False, help='Name of the digitizer')
     parser.add_argument('-o', '--output', required=True, help='Path to destination for JSON files')
     parser.add_argument('-c', '--config', required=True, help='Path to config file')
-    return parser.parse_args()
+    return filemaker.resolve_spec_credentials(parser, parser.parse_args())
 
 def connect_to_filemaker(server, username, password, database, layout):
     url = f"https://{server}"
@@ -271,8 +271,8 @@ def main():
 
     # Setup FileMaker connection
     server = os.getenv('FM_SERVER')
-    database = os.getenv('FM_DATABASE')
-    layout = os.getenv('FM_LAYOUT')
+    database = filemaker.spec_env('SPEC_DATABASE')
+    layout = filemaker.spec_env('SPEC_LAYOUT')
     if not all([server, database, layout]):
         logger.error("Server, database, and layout need to be set as environment variables.")
         return

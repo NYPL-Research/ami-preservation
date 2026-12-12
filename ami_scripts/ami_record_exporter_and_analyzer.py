@@ -69,8 +69,8 @@ class Config:
     
     def __init__(self):
         self.server = os.getenv('FM_SERVER')
-        self.database = os.getenv('FM_DATABASE')
-        self.layout = os.getenv('FM_LAYOUT')
+        self.database = filemaker.spec_env('SPEC_DATABASE')
+        self.layout = filemaker.spec_env('SPEC_LAYOUT')
         self.client_id = os.getenv("OAUTH_CLIENT_ID")
         self.client_secret = os.getenv("OAUTH_CLIENT_SECRET")
         self.oauth_server = os.getenv("OAUTH_SERVER")
@@ -83,8 +83,8 @@ class Config:
         """Validate that required environment variables are set."""
         required_vars = [
             ('FM_SERVER', self.server),
-            ('FM_DATABASE', self.database),
-            ('FM_LAYOUT', self.layout),
+            ('SPEC_DATABASE', self.database),
+            ('SPEC_LAYOUT', self.layout),
             ('OAUTH_CLIENT_ID', self.client_id),
             ('OAUTH_CLIENT_SECRET', self.client_secret),
             ('OAUTH_SERVER', self.oauth_server),
@@ -648,16 +648,7 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Process SPEC AMI IDs using FileMaker database and APIs."
     )
-    parser.add_argument(
-        '-u', '--username',
-        required=True,
-        help="Username for the FileMaker database"
-    )
-    parser.add_argument(
-        '-p', '--password',
-        required=True,
-        help="Password for the FileMaker database"
-    )
+    filemaker.add_spec_credential_flags(parser)
     parser.add_argument(
         '-i', '--input',
         required=True,
@@ -668,7 +659,7 @@ def parse_arguments() -> argparse.Namespace:
         required=True,
         help="Path to output XLSX file for exported data"
     )
-    return parser.parse_args()
+    return filemaker.resolve_spec_credentials(parser, parser.parse_args())
 
 
 def setup_logging() -> None:

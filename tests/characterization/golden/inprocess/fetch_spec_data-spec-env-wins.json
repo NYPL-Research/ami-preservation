@@ -1,0 +1,73 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/bare.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_SPECDB",
+      "kwargs": {},
+      "layout": "fake_spec_layout",
+      "op": "Server",
+      "password": "fake_spec_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_spec_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "100001"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "100003"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.xlsx": {
+      "content": "## sheet: Formats\nSPEC_AMI_ID\tFormat 1\tFormat 2\tFormat 3\n100001\tvideo\tvideo cassette analog\tVHS\n## sheet: Not Found IDs\nNot Found SPEC_AMI_IDs\n100003\n",
+      "status": "created"
+    }
+  },
+  "module": "fetch_spec_data",
+  "stderr": "<DATETIME> - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - INFO - Attempting to find: 100001\n<DATETIME> - INFO - Attempting to find: 100003\n<DATETIME> - INFO - No record found for ID: 100003\n",
+  "stdout": ""
+}

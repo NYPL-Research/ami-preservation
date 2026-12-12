@@ -23,6 +23,16 @@ FM_ENV = {
     'FM_LAYOUT': 'fake_layout',
 }
 
+# The same settings under the SPEC_* names (Dec 2026); values differ so snapshots show which name won.
+SPEC_ENV = {
+    'FM_SERVER': 'fm-prod.fake.invalid',
+    'FM_DEV_SERVER': 'fm-dev.fake.invalid',
+    'SPEC_DATABASE': 'FAKE_SPECDB',
+    'SPEC_DATABASE_USERNAME': 'fake_spec_user',
+    'SPEC_DATABASE_PASSWORD': 'fake_spec_password',
+    'SPEC_LAYOUT': 'fake_spec_layout',
+}
+
 TRELLO_ENV = {
     'TRELLO_API_KEY': 'fake-trello-key',
     'TRELLO_TOKEN': 'fake-trello-token',

@@ -750,8 +750,7 @@ def main():
                         help="Root folder containing your PM/EM/SC/MZ subdirs")
     parser.add_argument('-o', '--output', required=True,
                         help="Where to write the JSON files")
-    parser.add_argument('--dev-server', action='store_true',
-                        help="Use dev instead of prod credentials")
+    filemaker.add_dev_server_flag(parser)
     parser.add_argument('--verbose', '-v', action='store_true',
                         help="Enable verbose logging")
 

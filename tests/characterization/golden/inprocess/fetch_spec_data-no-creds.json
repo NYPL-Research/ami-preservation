@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/bare.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [],
+  "exit_code": 2,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "fetch_spec_data",
+  "stderr": "usage: fetch_spec_data.py [-h] [-u USERNAME] [-p PASSWORD] -i INPUT -o OUTPUT\nfetch_spec_data.py: error: FileMaker credentials missing: set SPEC_DATABASE_USERNAME and SPEC_DATABASE_PASSWORD, or pass -u/--username and -p/--password\n",
+  "stdout": ""
+}

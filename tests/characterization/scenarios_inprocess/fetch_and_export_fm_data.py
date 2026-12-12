@@ -10,6 +10,8 @@ SCENARIOS = [
      'services': {'jdbc': JDBC}},
     {'name': 'fetch_and_export_fm_data-dev', 'module': 'fetch_and_export_fm_data', 'args': ['--use-dev'], 'env': FM_ENV,
      'services': {'jdbc': JDBC}},
+    {'name': 'fetch_and_export_fm_data-dev-server', 'module': 'fetch_and_export_fm_data', 'args': ['--dev-server'], 'env': FM_ENV,
+     'services': {'jdbc': JDBC}},
     {'name': 'fetch_and_export_fm_data-empty', 'module': 'fetch_and_export_fm_data', 'args': [], 'env': FM_ENV,
      'services': {'jdbc': jdbc_rules((r'FROM OBJECTS', table(['object_id', 'format_1'], [])))}},
     {'name': 'fetch_and_export_fm_data-query-fails', 'module': 'fetch_and_export_fm_data', 'args': [], 'env': FM_ENV,

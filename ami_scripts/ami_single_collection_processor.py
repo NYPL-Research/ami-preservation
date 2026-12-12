@@ -101,16 +101,16 @@ class Config:
     """Configuration management for FileMaker connection."""
     def __init__(self):
         self.server = os.getenv('FM_SERVER')
-        self.database = os.getenv('FM_DATABASE')
-        self.layout = os.getenv('FM_LAYOUT')
+        self.database = filemaker.spec_env('SPEC_DATABASE')
+        self.layout = filemaker.spec_env('SPEC_LAYOUT')
         self._validate()
 
     def _validate(self) -> None:
         missing_vars = []
         for var_name, value in [
             ('FM_SERVER', self.server),
-            ('FM_DATABASE', self.database),
-            ('FM_LAYOUT', self.layout)
+            ('SPEC_DATABASE', self.database),
+            ('SPEC_LAYOUT', self.layout)
         ]:
             if not value:
                 missing_vars.append(var_name)
@@ -792,8 +792,7 @@ Examples:
         """
     )
     
-    parser.add_argument('-u', '--username', help='FileMaker database username')
-    parser.add_argument('-p', '--password', help='FileMaker database password')
+    filemaker.add_spec_credential_flags(parser)
     parser.add_argument('-c', '--collection-id', required=True, help='Collection ID to query')
     parser.add_argument('-o', '--output', help='Excel output file path')
     parser.add_argument('--pdf', action='store_true', help='Generate PDF report alongside Excel file')
@@ -820,11 +819,11 @@ def main() -> int:
         args = parse_arguments()
         setup_logging(args.verbose)
 
-        username = args.username or os.getenv('FM_DATABASE_USERNAME')
-        password = args.password or os.getenv('FM_DATABASE_PASSWORD')
+        username = args.username or filemaker.spec_env('SPEC_DATABASE_USERNAME')
+        password = args.password or filemaker.spec_env('SPEC_DATABASE_PASSWORD')
         
         if not username or not password:
-            logging.error("Missing credentials. Please set FM_DATABASE_USERNAME/PASSWORD environment variables or use -u/-p flags.")
+            logging.error("Missing credentials. Please set SPEC_DATABASE_USERNAME/PASSWORD environment variables or use -u/-p flags.")
             return 1
         
         logging.info("Starting AMI Collection Processor")

@@ -21,16 +21,15 @@ log.setup()
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Script to read SPEC AMI IDs from a CSV or Excel file and process them using a Filemaker database.")
-    parser.add_argument('-u', '--username', required=True, help="The username for the Filemaker database.")
-    parser.add_argument('-p', '--password', required=True, help="The password for the Filemaker database.")
+    filemaker.add_spec_credential_flags(parser)
     parser.add_argument('-i', '--input', required=True, help="The path to the input file containing SPEC AMI IDs.")
     parser.add_argument('-o', '--output', required=True, help="The path to the output Excel file for exporting data.")
-    return parser.parse_args()
+    return filemaker.resolve_spec_credentials(parser, parser.parse_args())
 
 # Environment variables
 server = os.getenv('FM_SERVER')
-database = os.getenv('FM_DATABASE')
-layout = os.getenv('FM_LAYOUT')
+database = filemaker.spec_env('SPEC_DATABASE')
+layout = filemaker.spec_env('SPEC_LAYOUT')
 
 if not all([server, database, layout]):
     logging.error("Server, database, and layout need to be set as environment variables.")

@@ -12,8 +12,7 @@ from ami_scripts.common import filemaker
 
 def get_args():
     parser = argparse.ArgumentParser(description='Test JDBC connection to FileMaker Server')
-    parser.add_argument('--use-dev', action='store_true',
-                        help='Use the development server instead of the production server.')
+    filemaker.add_dev_server_flag(parser)
     return parser.parse_args()
 
 def test_jdbc_connection(use_dev=False):
@@ -49,4 +48,4 @@ def test_jdbc_connection(use_dev=False):
 
 if __name__ == "__main__":
     args = get_args()
-    test_jdbc_connection(args.use_dev)
+    test_jdbc_connection(args.dev_server)

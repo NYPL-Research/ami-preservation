@@ -9,7 +9,7 @@ grand_parent: Resources
 
 # Configuring Environmental Variables for Scripts
 
-Certain scripts utilized in our workflows, such as `clean_spec_csv_to_excel.py`, `fmrest_barcode`, and `digitization_performance_tracker.py`, and `fetch_and_export_fm_data.py`, require specific environmental variables to be set in your `.zshrc` file to function correctly. These variables typically include API keys, tokens, configuration settings, and database credentials necessary for the scripts to interact with external services like Trello, FileMaker, and AMI Database.
+Certain scripts utilized in our workflows, such as `clean_spec_csv_to_excel.py`, `digitization_performance_tracker.py`, and `fetch_spec_data.py`, require specific environmental variables to be set in your `.zshrc` file to function correctly. These variables typically include API keys, tokens, configuration settings, and database credentials necessary for the scripts to interact with external services like Trello and our two FileMaker databases: the AMI production database and SPEC, our collection management system.
 
 **Setting up Environmental Variables:**
 
@@ -28,28 +28,25 @@ Certain scripts utilized in our workflows, such as `clean_spec_csv_to_excel.py`,
      export TRELLO_TOKEN='your_trello_token'
      export TRELLO_LIST_ID='your_trello_list_id'
      ```
-   - For `fmrest_barcode`, which requires FileMaker server details:
+   - **FileMaker servers**, used by every FileMaker script. Scripts with a `--dev-server` option connect to `FM_DEV_SERVER` instead of `FM_SERVER`:
      ```bash
-     export FILEMAKER_SERVER='your_filemaker_server'
-     export FILEMAKER_DATABASE='your_filemaker_database'
-     export FILEMAKER_LAYOUT='your_filemaker_layout'
+     export FM_SERVER='<server_ip>'
+     export FM_DEV_SERVER='<dev_server_ip>'
      ```
-   - For `digitization_performance_tracker.py`, which requires AMI Database connection details:
+   - **AMI production database**, used by scripts such as `classify_audio.py`, `mediainfo_extractor.py`, `check_fm_media_records.py`, `duplicate_filemaker_records.py`, `filemaker_to_json_validator.py`, and `digitization_performance_tracker.py`:
      ```bash
-    export FM_SERVER='<server_ip>'
-    export AMI_DATABASE='<database_name>'
-    export AMI_DATABASE_USERNAME='<username>'
-    export AMI_DATABASE_PASSWORD='<password>'
+     export AMI_DATABASE='<database_name>'
+     export AMI_DATABASE_USERNAME='<username>'
+     export AMI_DATABASE_PASSWORD='<password>'
      ```
-
-   - For `fetch_and_export_fm_data.py`, which requires FileMaker connection details for both production and development servers:
+   - **SPEC (collection management system)**, used by `fetch_spec_data.py`, `create_media_json.py`, `ami_record_exporter_and_analyzer.py`, `ami_single_collection_processor.py`, and `fetch_and_export_fm_data.py`. These scripts read the username and password from here; `-u`/`-p` on the command line are optional overrides:
      ```bash
-    export FM_SERVER='<server_ip>'
-    export FM_DEV_SERVER='<dev_server_ip>'
-    export FM_DATABASE='<database_name>'
-    export FM_DATABASE_USERNAME='<username>'
-    export FM_DATABASE_PASSWORD='<password>'
+     export SPEC_DATABASE='<database_name>'
+     export SPEC_LAYOUT='<layout_name>'
+     export SPEC_DATABASE_USERNAME='<username>'
+     export SPEC_DATABASE_PASSWORD='<password>'
      ```
+     These were previously named `FM_DATABASE`, `FM_LAYOUT`, `FM_DATABASE_USERNAME`, and `FM_DATABASE_PASSWORD`. The old names still work, but please rename them in your `.zshrc` when convenient.
 
 4. **Save and close TextEdit.** After adding your variables, save the changes and close the editor.
 

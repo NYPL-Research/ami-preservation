@@ -864,7 +864,7 @@ def main():
     
     # DB Flags
     parser.add_argument("--update", action="store_true", help="Perform actual DB updates")
-    parser.add_argument("--dev-server", action="store_true", help="Use Dev Server")
+    filemaker.add_dev_server_flag(parser)
 
     args = parser.parse_args()
 
