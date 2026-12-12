@@ -847,7 +847,6 @@ qc_audio /path/to/PreservationMasters /path/to/EditMasters --compare-pairs -o /p
 | `--compare-pairs` | Compare PM/EM file pairs. |
 
 Notes:
-- Known issue: file paths containing an apostrophe fail.
 
 ### cd_processing.py
 

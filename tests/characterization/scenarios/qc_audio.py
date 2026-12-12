@@ -43,3 +43,9 @@ SCENARIOS = [
     {'name': 'qc_audio-no-files-exit1', 'module': M, 'setup': lambda sb: (sb / 'empty').mkdir(),
      'args': lambda sb: [str(sb / 'empty'), '-o', str(sb / 'reports')]},
 ]
+
+# qc_audio links each file under a plain name in a random temp folder (qc_audio_XXXXXXXX) so paths
+# with apostrophes etc. survive ffmpeg's filter graph; mask the random part.
+for _s in SCENARIOS:
+    _s.setdefault('extra_patterns', []).append((r'qc_audio_[a-z0-9_]{8}', 'qc_audio_<RAND>'))
+

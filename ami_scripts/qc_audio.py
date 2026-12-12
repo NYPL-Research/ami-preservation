@@ -10,6 +10,9 @@ import subprocess
 import csv
 import sys
 import shlex
+import os
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from datetime import datetime
 from typing import List, Dict, Optional, Tuple
@@ -59,6 +62,19 @@ class QCResult:
     duration_diff: Optional[float] = None
     
     status: str = "pass"
+
+
+@contextmanager
+def lavfi_safe_path(filepath):
+    """A path to `filepath` that can go inside an ffmpeg filter graph (amovie='...') unescaped.
+
+    Filter graphs treat ' , : [ ] ; \\ specially, and quoting rules differ by level, so instead of
+    escaping, this links the file under a plain name in a temporary folder.
+    """
+    with tempfile.TemporaryDirectory(prefix='qc_audio_') as tmp:
+        link = Path(tmp) / ('input' + Path(filepath).suffix)
+        os.symlink(os.path.abspath(filepath), link)
+        yield str(link)
 
 
 class AudioQC:
@@ -153,8 +169,6 @@ class AudioQC:
     
     def _analyze_levels(self, result: QCResult):
         """Analyze audio levels using astats and ebur128"""
-        # Escape path for amovie filter just in case of spaces/apostrophes
-        safe_path = str(result.filepath).replace("'", r"\'")
         
         # Linear filter chain: Much more stable for ffprobe reading
         filter_complex = (
@@ -162,17 +176,17 @@ class AudioQC:
             "ebur128=metadata=1:framelog=verbose"
         )
         
-        cmd = [
-            self.ffprobe,
-            '-f', 'lavfi',
-            '-i', f"amovie='{safe_path}',{filter_complex}",
-            '-show_entries', 'frame_tags',
-            '-print_format', 'json',
-            '-v', 'quiet'
-        ]
-        
         try:
-            output = subprocess.check_output(cmd, text=True, stderr=subprocess.PIPE)
+            with lavfi_safe_path(result.filepath) as safe_path:
+                cmd = [
+                    self.ffprobe,
+                    '-f', 'lavfi',
+                    '-i', f"amovie='{safe_path}',{filter_complex}",
+                    '-show_entries', 'frame_tags',
+                    '-print_format', 'json',
+                    '-v', 'quiet'
+                ]
+                output = subprocess.check_output(cmd, text=True, stderr=subprocess.PIPE)
             data = json.loads(output)
             
             # Process frame data
@@ -241,19 +255,17 @@ class AudioQC:
         if result.channels != 2:
             return
             
-        safe_path = str(result.filepath).replace("'", r"\'")
-            
-        cmd = [
-            self.ffprobe,
-            '-f', 'lavfi',
-            '-i', f"amovie='{safe_path}',aphasemeter=video=0",
-            '-show_entries', 'frame_tags=lavfi.aphasemeter.phase',
-            '-print_format', 'json',
-            '-v', 'quiet'
-        ]
-        
         try:
-            output = subprocess.check_output(cmd, text=True)
+            with lavfi_safe_path(result.filepath) as safe_path:
+                cmd = [
+                    self.ffprobe,
+                    '-f', 'lavfi',
+                    '-i', f"amovie='{safe_path}',aphasemeter=video=0",
+                    '-show_entries', 'frame_tags=lavfi.aphasemeter.phase',
+                    '-print_format', 'json',
+                    '-v', 'quiet'
+                ]
+                output = subprocess.check_output(cmd, text=True)
             data = json.loads(output)
             
             correlations = []
