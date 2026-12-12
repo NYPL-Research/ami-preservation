@@ -53,7 +53,7 @@ This guide covers step-by-step troubleshooting to help resolve JDBC connectivity
    Replace `<server_name>` with the actual server name. This command checks if you can reach the server on port 2399.
 
 ### Step 5: Troubleshoot Based on Specific Error Codes
-- If the failure message is `(802): Unable to open file`, try connecting to the **development server** using `test_jdbc.py` with the `--use-dev` flag to rule out server-specific issues.
+- If the failure message is `(802): Unable to open file`, try connecting to the **development server** using `test_jdbc.py` with the `--dev-server` flag to rule out server-specific issues.
 
 ### Step 6: Enlist IT Support if Issues Persist
 1. **Request IT Assistance**:  

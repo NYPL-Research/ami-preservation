@@ -903,7 +903,7 @@ Constructs a summary DataFrame containing overall statistics such as the total n
 
 This script is a utility for testing JDBC connections to a FileMaker server. It dynamically determines whether to connect to the production server or the development server based on command-line arguments.
 
-```python3 test_jdbc.py [--use-dev]```
+```python3 test_jdbc.py [--dev-server]```
 
 1. Load Environment Variables:
 2. Retrieves connection details such as server IP, database name, username, and password from the environment variables:

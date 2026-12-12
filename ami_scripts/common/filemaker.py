@@ -34,13 +34,9 @@ def server_ip(dev: bool = False) -> str | None:
 
 
 def add_dev_server_flag(parser: argparse.ArgumentParser) -> None:
-    """--dev-server (args.dev_server): use FM_DEV_SERVER instead of FM_SERVER.
-
-    --use-dev is still accepted (hidden) until the old option spellings are retired.
-    """
+    """--dev-server (args.dev_server): use FM_DEV_SERVER instead of FM_SERVER."""
     parser.add_argument('--dev-server', action='store_true',
                         help='Use the development server (FM_DEV_SERVER) instead of production (FM_SERVER)')
-    parser.add_argument('--use-dev', dest='dev_server', action='store_true', help=argparse.SUPPRESS)
 
 JDBC_DRIVER = 'com.filemaker.jdbc.Driver'
 

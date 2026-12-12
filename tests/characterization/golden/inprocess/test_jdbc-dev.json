@@ -1,6 +1,6 @@
 {
   "args": [
-    "--use-dev"
+    "--dev-server"
   ],
   "calls": [
     {
