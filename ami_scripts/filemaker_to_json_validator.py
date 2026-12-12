@@ -334,6 +334,7 @@ class FileMakerClient:
         try:
             query = 'UPDATE tbl_metadata SET "technical.timedTextFiles" = ? WHERE "asset.referenceFilename" = ?'
             cursor.execute(query, [filenames, reference_filename])
+            self.connection.commit()
             return True
         except Exception as e:
             logging.error(f"Failed to push timed text updates to FM for {reference_filename}: {e}")

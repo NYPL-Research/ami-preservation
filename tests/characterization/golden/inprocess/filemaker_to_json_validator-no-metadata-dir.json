@@ -132,6 +132,10 @@
       "svc": "jdbc"
     },
     {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
       "op": "cursor.close",
       "svc": "jdbc"
     },
