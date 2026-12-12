@@ -1140,7 +1140,7 @@ mediaconch_policy_rule_updater -i /path/to/policies \
 
 Notes:
 - Put names, operators and values in quotes when they contain spaces or special characters.
-- Rewritten files lose the `<?xml version="1.0"?>` first line; work on a copy or under version control so changes can be reviewed.
+- Only the edited rule changes in a rewritten file: the `<?xml ...?>` line, comments (notes and commented-out rules) and formatting are kept. The policies are under version control, so review the change with `git diff` before committing.
 
 ### rsync_and_organize_json.py
 

@@ -2,11 +2,13 @@
 
 import os
 import argparse
+import re
 import xml.etree.ElementTree as ET
 
 def update_rule(file_path, old_name, new_name, new_operator, new_value):
-    # Parse the XML file
-    tree = ET.parse(file_path)
+    # Parse the XML file, keeping comments (by default ElementTree drops them, and the policies
+    # use comments for notes and disabled rules)
+    tree = ET.parse(file_path, parser=ET.XMLParser(target=ET.TreeBuilder(insert_comments=True)))
     root = tree.getroot()
 
     updated = False
@@ -28,8 +30,20 @@ def update_rule(file_path, old_name, new_name, new_operator, new_value):
         updated = True
     
     if updated:
-        # Save the modified XML back to the file
-        tree.write(file_path)
+        # Save the modified XML back to the file, keeping the original <?xml ...?> line (ElementTree
+        # drops it) and final newline, so only the edited rule differs.
+        with open(file_path, encoding='utf-8') as f:
+            original = f.read()
+        declaration = re.match(r'\s*(<\?xml[^>]*\?>)', original)
+        # ElementTree writes empty tags as <x />; the policies use <x/>. (" />" cannot occur
+        # elsewhere: > inside attribute values and text is escaped.)
+        body = ET.tostring(root, encoding='unicode').replace(' />', '/>')
+        with open(file_path, 'w', encoding='utf-8') as f:
+            if declaration:
+                f.write(declaration.group(1) + '\n')
+            f.write(body)
+            if original.endswith('\n') and not body.endswith('\n'):
+                f.write('\n')
 
     return updated
 
