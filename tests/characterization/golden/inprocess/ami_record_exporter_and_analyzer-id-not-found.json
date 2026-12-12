@@ -102,10 +102,15 @@
       "svc": "fmrest"
     }
   ],
-  "exit_code": 1,
+  "exit_code": 0,
   "files_deleted": [],
-  "files_written": {},
+  "files_written": {
+    "out.xlsx": {
+      "content": "## sheet: AMI ID Details\nAMI ID\tBarcode\tFormat\tMigration Status\tSPEC Item Location\tBox Name\tBox Barcode\tSierra Location Code\tSierra Location Name\tSCSB Availability\n200001\t33433000200001\tVHS\tMigrated\tShelf 9\tNo Box\t\tN/A\tN/A\tAvailable\n## sheet: Box Summary\nBox Name\tBox Barcode\tSPEC Box Location\tRequested Items\tRemaining Items in Box\tAll Items in Box\tSCSB Availability\nNo Box\tNo Barcode\tNot Specified\t0\t0\t0\t\n## sheet: Format Counts\nBox Name\tFormat\tCount\nNo Box\tVHS\t1\nTotal\t\t1\n",
+      "status": "created"
+    }
+  },
   "module": "ami_record_exporter_and_analyzer",
-  "stderr": "<DATETIME> - INFO - Starting SPEC AMI processing...\n<DATETIME> - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - INFO - Successfully connected to the Platform API.\n<DATETIME> - INFO - Found 2 SPEC AMI IDs to process\n<DATETIME> - INFO - Processing AMI ID: 200001\n<DATETIME> - INFO - Handling single item in SCSB: 33433000200001\n<DATETIME> - INFO - Processing AMI ID: 299999\n<DATETIME> - ERROR - Error during processing: FileMaker Server returned error 401, No records match the request\n<DATETIME> - INFO - Disconnected from FileMaker database.\nTraceback (most recent call last):\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in main\n    ami_id_details, box_summary = processor.process_records(spec_ami_ids)\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in process_records\n    records = self.fm_client.find_records({\"ref_ami_id\": ami_id})\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in find_records\n    found = self.fms.find([query], offset=offset, limit=limit)\nfmrest.exceptions.FileMakerError: FileMaker Server returned error 401, No records match the request\n",
+  "stderr": "<DATETIME> - INFO - Starting SPEC AMI processing...\n<DATETIME> - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - INFO - Successfully connected to the Platform API.\n<DATETIME> - INFO - Found 2 SPEC AMI IDs to process\n<DATETIME> - INFO - Processing AMI ID: 200001\n<DATETIME> - INFO - Handling single item in SCSB: 33433000200001\n<DATETIME> - INFO - Processing AMI ID: 299999\n<DATETIME> - WARNING - No records found for AMI ID: 299999\n<DATETIME> - INFO - Exported details to <SANDBOX>/out.xlsx with sheets: 'AMI ID Details', 'Box Summary', and 'Format Counts'.\n<DATETIME> - INFO - Processing completed successfully\n<DATETIME> - INFO - Disconnected from FileMaker database.\n",
   "stdout": ""
 }

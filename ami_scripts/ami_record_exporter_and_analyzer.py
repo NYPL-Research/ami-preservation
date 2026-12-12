@@ -225,7 +225,13 @@ class FileMakerClient(APIClient):
         Runs a find with pagination. FileMaker Data API
         returns at most `limit` records per call starting at `offset`.
         """
-        found = self.fms.find([query], offset=offset, limit=limit)
+        try:
+            found = self.fms.find([query], offset=offset, limit=limit)
+        except Exception as e:
+            # The Data API reports "no match" as error 401 rather than an empty result
+            if "No records match the request" in str(e):
+                return []
+            raise
         return [rec.to_dict() for rec in found]
 
     
