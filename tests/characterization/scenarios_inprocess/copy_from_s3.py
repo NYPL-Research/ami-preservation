@@ -42,3 +42,14 @@ SCENARIOS = [
     {'name': f'{M}-status-all', 'module': M, 'setup': lambda sb: (_setup(sb), (sb / 'bucket.txt').write_text(LISTING.replace('.mkv', '.mp4').replace('.flac', '.mp4'))),
      'args': _args('mp4', 'status'), 'services': {'proc': _proc}},
 ]
+
+
+# An ID with a leading zero, given without it (as a spreadsheet would save it): must still match.
+def _setup_leading_zero(sb):
+    write_csv(sb / 'numbers.csv', None, [['12345']])
+    (sb / 'bucket.txt').write_text("2024-01-01 10:00:00   123 myd_012345_v01_pm.mkv\n")
+
+
+SCENARIOS.append({'name': f'{M}-leading-zero-id', 'module': M, 'setup': _setup_leading_zero,
+                  'args': _args('mkv', 'copy'), 'services': {'proc': _proc}})
+

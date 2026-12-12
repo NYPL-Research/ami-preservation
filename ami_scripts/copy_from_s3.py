@@ -23,7 +23,9 @@ def extract_id_from_filename(filename):
 
 def read_numbers(file_path):
     with open(file_path, 'r') as file:
-        return [str(int(row[0])) for row in csv.reader(file) if row]
+        # Normalize to the 6-digit IDs used in file names: '0200003' -> '200003', and '12345'
+        # (a leading zero dropped, e.g. by a spreadsheet) -> '012345'.
+        return [str(int(row[0])).zfill(6) for row in csv.reader(file) if row]
 
 def find_files(input_csv, numbers_list, extension):
     files_to_copy = []
