@@ -1319,13 +1319,12 @@ ami_single_collection_processor -c COLLECTION_ID --pdf --check-aws --aws-profile
 | `-p`, `--password` | SPEC password (default: `$SPEC_DATABASE_PASSWORD`). |
 | `-c`, `--collection-id` | **Required.** Collection ID to report on. |
 | `-o`, `--output` | Excel file to write (default: `~/Desktop/<collection ID>_Migration_Status.xlsx`). |
-| `--pdf` | Also create a PDF report. |
+| `--pdf` | Also create a PDF report, next to the Excel file with the same name. |
 | `-v`, `--verbose` | Show detailed (debug) logging. |
 | `--check-aws` | Check the S3 service copy bucket for files belonging to migrated items (needs AWS credentials). |
 | `--aws-profile` | AWS profile to use with `--check-aws`. |
 
 Notes:
-- The PDF is always written to `~/Desktop/<collection ID>_Migration_Status.pdf`, even when `-o` points somewhere else.
 - If you are not logged in to AWS, run `aws sso login --profile <profile>` (or `aws_auth.py`) first.
 
 ### clean_spec_csv_to_excel.py

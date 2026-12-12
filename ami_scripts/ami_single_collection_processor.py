@@ -858,8 +858,8 @@ def main() -> int:
 
         pdf_path = None
         if args.pdf:
-            pdf_file = desktop_dir / f"{args.collection_id}_Migration_Status.pdf"
-            pdf_path = validate_output_path(str(pdf_file))
+            # Next to the Excel file (on the Desktop when -o is not given), as the --pdf help says
+            pdf_path = validate_output_path(str(excel_path.with_suffix('.pdf')))
 
         fm_client = FileMakerClient(config)
 

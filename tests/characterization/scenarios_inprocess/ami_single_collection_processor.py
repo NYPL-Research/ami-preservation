@@ -54,6 +54,9 @@ M = 'ami_single_collection_processor'
 SCENARIOS = [
     {'name': f'{M}-env-creds-pdf', 'module': M, 'env': FM_ENV, 'services': {'fm_find': _find},
      'args': ['-c', 'C12345', '--pdf']},
+    # -o with --pdf: the PDF goes next to the Excel file, not to the Desktop
+    {'name': f'{M}-output-pdf', 'module': M, 'env': FM_ENV, 'services': {'fm_find': _find},
+     'args': lambda sb: ['-c', 'C12345', '--pdf', '-o', str(sb / 'reports' / 'out.xlsx')]},
     {'name': f'{M}-cli-creds-output-verbose', 'module': M, 'env': without(FM_ENV, 'FM_DATABASE_USERNAME', 'FM_DATABASE_PASSWORD'),
      'services': {'fm_find': _find}, 'args': lambda sb: ['-u', 'cli_user', '-p', 'cli_pw', '-c', 'C12345', '-v',
                                                          '-o', str(sb / 'reports' / 'out.xlsx')]},
