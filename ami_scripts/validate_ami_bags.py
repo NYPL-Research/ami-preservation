@@ -1608,10 +1608,12 @@ class ami_bag(bagit.Bag):
         for fn in sorted(self.metadata_files):
             jpath = os.path.join(self.path, fn)
             j_obj = ami_json(filepath=jpath)
-            ex = j_obj.dict["technical"]["extension"]
-            j_obj.set_mediafilepath(jpath.replace('json', ex))
 
             try:
+                # Pair the JSON with its media file (a missing media file is a JSON error too)
+                ex = j_obj.dict["technical"]["extension"]
+                j_obj.set_mediafilepath(jpath.replace('json', ex))
+
                 # Run your JSON validation
                 j_obj.validate_json()
 

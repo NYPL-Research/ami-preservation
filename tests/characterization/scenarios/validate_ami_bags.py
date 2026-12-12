@@ -46,7 +46,7 @@ def _mixed(sb: Path, part_bag: bool = True):
     fb.make_bag(b)
     # not a bag at all
     fx.write_json(d / '890123' / 'myd_890123_v01_pm.json', {'technical': {}})
-    # PM missing its JSON; part-file name (with --metadata this crashes the script)
+    # JSON whose media file is missing (renamed to a part-file name); --metadata reports it as out of spec
     if not part_bag:
         fb.fix_mtimes(d)
         return

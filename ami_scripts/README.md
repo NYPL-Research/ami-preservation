@@ -943,7 +943,6 @@ validate_ami_bags -b /path/to/batch/123456 --slow
 Notes:
 - Give at least one of `-i` or `-b`.
 - This script changes bags in one case: hidden macOS files (`.DS_Store`, `._*`) that are not listed in the bag manifest are deleted. Hidden files that are listed in the manifest are reported as errors.
-- Known issue: `--metadata` crashes if a media file listed in a bag is missing.
 
 ### json_validator.py
 
