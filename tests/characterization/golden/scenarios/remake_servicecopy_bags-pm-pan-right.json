@@ -40,40 +40,6 @@
     {
       "argv": [
         "ffmpeg",
-        "-t",
-        "120",
-        "-i",
-        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
-        "-map",
-        "0:1",
-        "-af",
-        "pan=mono|c0=c0,volumedetect",
-        "-f",
-        "null",
-        "-"
-      ],
-      "cwd": "<SANDBOX>"
-    },
-    {
-      "argv": [
-        "ffmpeg",
-        "-t",
-        "120",
-        "-i",
-        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
-        "-map",
-        "0:1",
-        "-af",
-        "pan=mono|c0=c1,volumedetect",
-        "-f",
-        "null",
-        "-"
-      ],
-      "cwd": "<SANDBOX>"
-    },
-    {
-      "argv": [
-        "ffmpeg",
         "-i",
         "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
         "-filter_complex",
@@ -125,6 +91,6 @@
     }
   },
   "module": "remake_servicecopy_bags",
-  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Transcoding SC from PM: myh_123456_v01_pm.mkv → myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Analyzing audio stream: 1\n<DATETIME> - INFO - Stream 1 - Left: -91.0dB, Right: -21.1dB\n<DATETIME> - INFO - Stream 1: Right-only audio. Panning to center.\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 1754888.2\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Transcoding SC from PM: myh_123456_v01_pm.mkv → myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Stream 1: -p right: right channel to both sides.\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 1754888.2\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
   "stdout": ""
 }

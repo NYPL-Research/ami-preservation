@@ -216,6 +216,19 @@ def detect_audio_pan(input_file: Path, audio_pan: str,
 
     logger.info(f"Detected {len(audio_streams)} audio streams: {audio_streams} in {input_file}")
 
+    # An explicit choice is applied as asked (the same filters video_processing uses);
+    # only "auto" analyzes the channels.
+    explicit = {
+        'left': ('pan=stereo|c0=c0|c1=c0', 'left channel to both sides'),
+        'right': ('pan=stereo|c0=c1|c1=c1', 'right channel to both sides'),
+        'center': ('pan=stereo|c0=c0+c1|c1=c0+c1', 'both channels mixed to both sides'),
+    }
+    if audio_pan in explicit:
+        pan, description = explicit[audio_pan]
+        for i, stream_index in enumerate(audio_streams):
+            logger.info(f"Stream {stream_index}: -p {audio_pan}: {description}.")
+        return [f"[0:{stream_index}]{pan}[outa{i}]" for i, stream_index in enumerate(audio_streams)]
+
     pan_filters = []
     pan_filter_idx = 0
 

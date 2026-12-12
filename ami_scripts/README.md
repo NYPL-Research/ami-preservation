@@ -265,7 +265,7 @@ remake_servicecopy_bags -i /path/to/bags --source pm -p auto
 | `-v`, `--verbose` | Show detailed debug logging, including the ffmpeg commands. |
 
 Notes:
-- In the current code, `left`, `right` and `center` all behave the same way: each channel's volume is measured and a silent channel is replaced with the other one. Only `auto` adds LTC detection.
+- `left` and `right` copy that channel to both sides and `center` mixes both channels, as in `video_processing`. `auto` measures each channel (and checks for LTC) and pans, keeps, or drops each stream accordingly.
 
 ### hflip_film_packages.py
 
