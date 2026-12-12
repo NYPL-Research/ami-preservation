@@ -6,7 +6,7 @@
     "Video/Width is 720",
     "-n",
     "Video/Width is 720 or 1920",
-    "-o",
+    "--operator",
     ">=",
     "-v",
     "720"

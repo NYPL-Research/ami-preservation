@@ -2,9 +2,9 @@
   "args": [
     "-p",
     "<SANDBOX>/paths.csv",
-    "-d",
+    "-o",
     "<SANDBOX>/dest",
-    "-i",
+    "--ids",
     "<SANDBOX>/ids.csv",
     "-m",
     "rsync",

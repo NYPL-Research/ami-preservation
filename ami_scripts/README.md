@@ -90,7 +90,9 @@ The script performs the following steps:
 
 This script facilitates the synchronization of files based on AMI IDs from a given CSV file. It supports two main operations: checking for the presence of AMI IDs in specified file paths and rsyncing the files to a designated destination. The script is designed to work with two CSV files: one containing SPEC AMI Export data (including AMI IDs and migration status) and another listing the file paths of interest. It filters AMI IDs marked as 'Migrated' and performs operations based on the mode selected ('check' or 'rsync').
 
-```python3 ami_file_sync.py -s /path/to/spec_ami_export.csv -p /path/to/path_list.csv -d /path/to/destination_directory -m [check|rsync]```
+```python3 ami_file_sync.py -s /path/to/spec_ami_export.csv -p /path/to/path_list.csv -o /path/to/destination_directory -m [check|rsync]```
+
+(Use `--ids /path/to/ami_ids.csv` instead of `-s` to sync from a plain list of AMI IDs.)
 
 The script performs the following steps:
 
@@ -135,7 +137,7 @@ The script requires the following environment variables to be set:
 
 This script is designed to append an introductory PDF (e.g., a cover letter or executive summary) to an existing statistics PDF report, merging the two into a single document. The resulting file is saved to the user's desktop or to a specified output path.
 
-```python3 append_eoy_report_intro.py -i <intro_pdf> -s <stats_pdf> -o <output_pdf>```
+```python3 append_eoy_report_intro.py --intro <intro_pdf> -s <stats_pdf> -o <output_pdf>```
 
 Script Functionality:
 
@@ -311,7 +313,9 @@ Script Functionality:
 
 This script automates the creation of NYPL JSON files by fetching metadata from a FileMaker database and analyzing a user-supplied directory of media files. It aims to streamline the metadata generation process, ensuring that media files are accurately described and ready for integration into NYPL's digital repository.
 
-```python3 create_media_json.py -u <username> -p <password> -m /path/to/media_files -c /path/to/config.json -o /path/to/output_json_files [-d [Media Preserve|NYPL|Memnon]]```
+```python3 create_media_json.py -i /path/to/media_files -c /path/to/config.json -o /path/to/output_json_files [-d [Media Preserve|NYPL|Memnon|DCVideo]] [-u <username> -p <password>]```
+
+The FileMaker username and password default to `SPEC_DATABASE_USERNAME` / `SPEC_DATABASE_PASSWORD`; `-u`/`-p` override them.
 
 This script performs the following steps:
 

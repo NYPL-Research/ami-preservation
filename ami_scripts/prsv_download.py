@@ -312,7 +312,7 @@ def read_ids_from_csv(csv_path: str) -> List[str]:
 def parse_args():
     parser = argparse.ArgumentParser(description="Fetch and download Preservica assets")
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("-i", "--ids", nargs="+")
+    group.add_argument("--ids", nargs="+")
     group.add_argument("-c", "--csv")
     parser.add_argument("--config-file", default=None)
     parser.add_argument("-r", "--representation", choices=["access", "production", "preservation"], default="production")

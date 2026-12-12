@@ -1,6 +1,6 @@
 {
   "args": [
-    "-i",
+    "--intro",
     "<SANDBOX>/intro.pdf",
     "-s",
     "<SANDBOX>/Stats_FY25.pdf"

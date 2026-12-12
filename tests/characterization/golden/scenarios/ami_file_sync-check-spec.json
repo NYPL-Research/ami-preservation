@@ -2,7 +2,7 @@
   "args": [
     "-p",
     "<SANDBOX>/paths.csv",
-    "-d",
+    "-o",
     "<SANDBOX>/dest",
     "-s",
     "<SANDBOX>/spec.csv",

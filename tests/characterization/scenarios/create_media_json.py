@@ -17,7 +17,7 @@ def _media(sb: Path):
 
 
 def _args(sb):
-    return ['-u', 'user', '-p', 'secret', '-m', str(sb / 'media'), '-o', str(sb / 'out'), '-c', CONFIG, '-d', 'NYPL']
+    return ['-u', 'user', '-p', 'secret', '-i', str(sb / 'media'), '-o', str(sb / 'out'), '-c', CONFIG, '-d', 'NYPL']
 
 
 SCENARIOS = [

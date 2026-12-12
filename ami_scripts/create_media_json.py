@@ -23,7 +23,7 @@ def setup_logging():
 def get_args():
     parser = argparse.ArgumentParser(description="Create NYPL JSON Files using media files and FileMaker database")
     filemaker.add_spec_credential_flags(parser)
-    parser.add_argument('-m', '--media', required=True, help='Path to directory of media files')
+    parser.add_argument('-i', '--input', required=True, help='Path to directory of media files')
     parser.add_argument('-d', '--digitizer', choices=['Media Preserve', 'NYPL', 'Memnon', 'DCVideo'], required=False, help='Name of the digitizer')
     parser.add_argument('-o', '--output', required=True, help='Path to destination for JSON files')
     parser.add_argument('-c', '--config', required=True, help='Path to config file')
@@ -53,9 +53,9 @@ valid_extensions = {".mov", ".wav", ".flac", ".mkv", ".dv", ".mp4", ".iso"}
 
 def get_media_files(args):
     media_list = []
-    if args.media:
+    if args.input:
         try:
-            media_dir = os.scandir(args.media)
+            media_dir = os.scandir(args.input)
             for entry in media_dir:
                 if entry.is_file() and entry.name.lower().endswith(tuple(valid_extensions)):
                     media_list.append(entry.path)

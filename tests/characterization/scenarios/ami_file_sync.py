@@ -24,12 +24,12 @@ def _setup(sb: Path):
 
 
 def _args(*extra):
-    return lambda sb: ['-p', str(sb / 'paths.csv'), '-d', str(sb / 'dest'), *[
+    return lambda sb: ['-p', str(sb / 'paths.csv'), '-o', str(sb / 'dest'), *[
         str(sb / x) if x.endswith('.csv') else x for x in extra]]
 
 
 SCENARIOS = [
     {'name': f'{M}-check-spec', 'module': M, 'setup': _setup, 'args': _args('-s', 'spec.csv', '-m', 'check')},
     {'name': f'{M}-rsync-input', 'module': M, 'setup': _setup,
-     'args': _args('-i', 'ids.csv', '-m', 'rsync', '-f', 'flac', 'mp4')},
+     'args': _args('--ids', 'ids.csv', '-m', 'rsync', '-f', 'flac', 'mp4')},
 ]

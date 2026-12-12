@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: append_eoy_report_intro.py [-h] -i INTRO -s STATS [-o OUTPUT]\n\nAppend an introductory PDF to an existing PDF report.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INTRO, --intro INTRO\n                        Path to the introductory PDF file\n  -s STATS, --stats STATS\n                        Path to the statistics PDF file\n  -o OUTPUT, --output OUTPUT\n                        Output PDF file path\n"
+  "stdout": "usage: append_eoy_report_intro.py [-h] --intro INTRO -s STATS [-o OUTPUT]\n\nAppend an introductory PDF to an existing PDF report.\n\noptions:\n  -h, --help            show this help message and exit\n  --intro INTRO         Path to the introductory PDF file\n  -s STATS, --stats STATS\n                        Path to the statistics PDF file\n  -o OUTPUT, --output OUTPUT\n                        Output PDF file path\n"
 }

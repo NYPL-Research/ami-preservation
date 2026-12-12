@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: prsv_download.py [-h] (-i IDS [IDS ...] | -c CSV)\n                        [--config-file CONFIG_FILE]\n                        [-r {access,production,preservation}] [-o OUTPUT] [-v]\n\nFetch and download Preservica assets\n\noptions:\n  -h, --help            show this help message and exit\n  -i IDS [IDS ...], --ids IDS [IDS ...]\n  -c CSV, --csv CSV\n  --config-file CONFIG_FILE\n  -r {access,production,preservation}, --representation {access,production,preservation}\n  -o OUTPUT, --output OUTPUT\n  -v, --verbose\n"
+  "stdout": "usage: prsv_download.py [-h] (--ids IDS [IDS ...] | -c CSV)\n                        [--config-file CONFIG_FILE]\n                        [-r {access,production,preservation}] [-o OUTPUT] [-v]\n\nFetch and download Preservica assets\n\noptions:\n  -h, --help            show this help message and exit\n  --ids IDS [IDS ...]\n  -c CSV, --csv CSV\n  --config-file CONFIG_FILE\n  -r {access,production,preservation}, --representation {access,production,preservation}\n  -o OUTPUT, --output OUTPUT\n  -v, --verbose\n"
 }

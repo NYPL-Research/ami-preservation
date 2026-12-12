@@ -87,14 +87,14 @@ def _setup_resume(sb):
 M = 'prsv_download'
 SCENARIOS = [
     {'name': f'{M}-ids-production', 'module': M, 'setup': _setup, 'env': PRESERVICA_ENV,
-     'services': {'http': make_http(expire_once=True)}, 'args': lambda sb: ['-i', '100001', '100002', '12345x', '100009', '-o', str(sb / 'dl')]},
+     'services': {'http': make_http(expire_once=True)}, 'args': lambda sb: ['--ids', '100001', '100002', '12345x', '100009', '-o', str(sb / 'dl')]},
     {'name': f'{M}-csv-access-config-file', 'module': M, 'setup': _setup,
      'services': {'http': make_http()}, 'args': lambda sb: ['-c', str(sb / 'ids.csv'), '-r', 'access', '-o', str(sb / 'dl'),
                                                              '--config-file', str(sb / 'creds.ini'), '-v']},
     {'name': f'{M}-resume-partial', 'module': M, 'setup': _setup_resume, 'env': PRESERVICA_ENV,
-     'services': {'http': _resume_http()}, 'args': lambda sb: ['-i', '100001', '-r', 'preservation', '-o', str(sb / 'dl')]},
+     'services': {'http': _resume_http()}, 'args': lambda sb: ['--ids', '100001', '-r', 'preservation', '-o', str(sb / 'dl')]},
     {'name': f'{M}-login-fails', 'module': M, 'setup': _setup, 'env': PRESERVICA_ENV,
-     'services': {'http': make_http(login_ok=False)}, 'args': ['-i', '100001']},
+     'services': {'http': make_http(login_ok=False)}, 'args': ['--ids', '100001']},
     # No env credentials and no readable ~/.preservica_credentials.ini (HOME is the sandbox).
-    {'name': f'{M}-no-credentials', 'module': M, 'setup': _setup, 'args': ['-i', '100001']},
+    {'name': f'{M}-no-credentials', 'module': M, 'setup': _setup, 'args': ['--ids', '100001']},
 ]

@@ -62,7 +62,7 @@ def main():
                     "./mediaconch_policy_rule_updater.py -i /path/to/xml/files \\\n"
                     "-r \"Video/extra[1]/MaxSlicesCount is 24 or greater\" \\\n"
                     "-n \"Video/extra[1]/MaxSlicesCount is 48 or greater\" \\\n"
-                    "-o \"=\" -v \"48\""
+                    "--operator \"=\" -v \"48\""
     )
     parser.add_argument(
         "-i", "--input", required=True, help="Directory containing XML files"
@@ -76,7 +76,7 @@ def main():
         help="New rule name (optional, use quotes if it contains spaces or special characters)"
     )
     parser.add_argument(
-        "-o", "--operator", 
+        "--operator", 
         help="New operator (optional, use quotes if it contains special characters)"
     )
     parser.add_argument(

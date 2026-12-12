@@ -24,7 +24,7 @@ def append_intro_to_pdf(intro_pdf, stats_pdf, output_pdf):
 
 def main():
     parser = argparse.ArgumentParser(description="Append an introductory PDF to an existing PDF report.")
-    parser.add_argument("-i", "--intro", required=True, help="Path to the introductory PDF file")
+    parser.add_argument("--intro", required=True, help="Path to the introductory PDF file")
     parser.add_argument("-s", "--stats", required=True, help="Path to the statistics PDF file")
     parser.add_argument("-o", "--output", help="Output PDF file path", default=None)
 
