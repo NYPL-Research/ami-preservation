@@ -9,7 +9,7 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description='Manage files from an AWS S3 bucket.')
     parser.add_argument('-n', '--numbers', required=True, help='CSV file with numbers.')
     parser.add_argument('-i', '--input', required=True, help='Input CSV file to search in.')
-    parser.add_argument('-d', '--destination', required=True, help='Local destination path.')
+    parser.add_argument('-o', '--output', required=True, help='Local destination path.')
     parser.add_argument('-b', '--bucket', required=True, help='AWS S3 bucket name.')
     # Added Profile Argument
     parser.add_argument('-p', '--profile', required=True, help='The AWS SSO profile name to use.')
@@ -110,7 +110,7 @@ def main():
     if args.mode == 'restore':
         initiate_restores(files_to_copy, args.bucket, args.profile)
     elif args.mode == 'copy':
-        copy_files(files_to_copy, args.destination, args.bucket, args.profile)
+        copy_files(files_to_copy, args.output, args.bucket, args.profile)
     elif args.mode == 'status':
         check_restore_status(files_to_copy, args.bucket, args.profile)
 

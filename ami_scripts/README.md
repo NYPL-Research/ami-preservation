@@ -248,7 +248,7 @@ Key Features:
 
 This script is designed for managing file operations with an AWS S3 bucket, specifically focusing on copying files to a local destination or initiating a Glacier restore process for them. It uses a CSV file containing specific numbers to identify and filter files by extension within an AWS S3 bucket for either copying or restoration.
 
-```python3 copy_from_s3.py -n /path/to/numbers.csv -i /path/to/input.csv -d /path/to/destination -b S3_BUCKET_NAME -e FILE_EXTENSION -m [copy|restore]```
+```python3 copy_from_s3.py -n /path/to/numbers.csv -i /path/to/input.csv -o /path/to/destination -b S3_BUCKET_NAME -e FILE_EXTENSION -m [copy|restore]```
 
 This script performs the following steps:
 
@@ -344,7 +344,7 @@ This script performs the following steps:
 
 This script generates production statistics and visualizations from the AMIDB. It fetches data, processes it, and creates various plots to summarize the digitization performance, compiling all results into a comprehensive PDF report.
 
-```python3 digitization_performance_tracker.py -s <source_directory> [-f] [-e <engineer_names>] [-H]```
+```python3 digitization_performance_tracker.py [-f] [-e <engineer_names>] [-H] [-o <fetched_data.csv>]```
 
 Options:
 
@@ -411,7 +411,7 @@ This script exports the contents of an Amazon S3 bucket to a CSV file, listing e
 
 Arguments:
 * -b, --bucket: (Required) Name of the S3 bucket to export.
-* -o, --out: (Required) Path and filename for the output CSV file.
+* -o, --output: (Required) Path and filename for the output CSV file.
 
 This script performs the following steps:
 
@@ -474,7 +474,7 @@ Note: Make sure you have RAWcooked, FFmpeg, and the FLAC command-line tool insta
 
 This utility script is crafted to facilitate the generation of test media files in a specified directory. These test files cover a range of formats and codecs for both video and audio, allowing for comprehensive testing of media processing workflows.
 
-```python3 generate_test_media.py -d /path/to/destination [-r ntsc|pal]```
+```python3 generate_test_media.py -o /path/to/destination [-r ntsc|pal]```
 
 This script performs the following steps:
 

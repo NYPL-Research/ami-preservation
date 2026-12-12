@@ -12,7 +12,7 @@ def _csv(sb):
 
 SCENARIOS = [
     {'name': f'{M}-jdbc-all-data-output-csv', 'module': M, 'env': FM_ENV, 'services': {'jdbc': JDBC},
-     'args': lambda sb: ['--output_csv', str(sb / 'fetched.csv')]},
+     'args': lambda sb: ['-o', str(sb / 'fetched.csv')]},
     {'name': f'{M}-division-audio-6-months', 'module': M, 'env': FM_ENV, 'services': {'jdbc': JDBC},
      'args': ['-d', 'MUS + RHA', '--media_type', 'audio', '--overall_months', '6', '--recent_months', '2']},
     {'name': f'{M}-all-divisions', 'module': M, 'env': FM_ENV, 'services': {'jdbc': JDBC}, 'args': ['--all']},

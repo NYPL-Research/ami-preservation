@@ -1,8 +1,8 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/latin1.csv",
-    "-d",
+    "-o",
     "<SANDBOX>/out.xlsx"
   ],
   "calls": [],

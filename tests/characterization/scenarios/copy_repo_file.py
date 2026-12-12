@@ -40,13 +40,13 @@ def _setup(sb: Path):
 
 
 def _args(*extra):
-    return lambda sb: ['-a', str(sb / 'assets.csv'), '-r', str(sb / 'repo'), '-d', str(sb / 'dest'), *extra]
+    return lambda sb: ['-a', str(sb / 'assets.csv'), '-r', str(sb / 'repo'), '-o', str(sb / 'dest'), *extra]
 
 
 SCENARIOS = [
-    {'name': f'{M}-object-rsync', 'module': M, 'setup': _setup, 'args': _args('-i', '123456', '-i', '1126_7993', '-i', '999999')},
+    {'name': f'{M}-object-rsync', 'module': M, 'setup': _setup, 'args': _args('--object', '123456', '--object', '1126_7993', '--object', '999999')},
     {'name': f'{M}-uuid', 'module': M, 'setup': _setup, 'args': _args('--uuid', U_MAO, '--uuid', 'not-a-known-uuid')},
-    {'name': f'{M}-servicecopies-s3', 'module': M, 'setup': _setup, 'args': _args('-i', '123456', '-s')},
+    {'name': f'{M}-servicecopies-s3', 'module': M, 'setup': _setup, 'args': _args('--object', '123456', '-s')},
     {'name': f'{M}-no-ids', 'module': M, 'setup': _setup, 'args': _args()},
-    {'name': f'{M}-bad-object-id', 'module': M, 'setup': _setup, 'args': _args('-i', 'ncow 421')},
+    {'name': f'{M}-bad-object-id', 'module': M, 'setup': _setup, 'args': _args('--object', 'ncow 421')},
 ]

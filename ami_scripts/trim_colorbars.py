@@ -18,10 +18,10 @@ Dependencies:
 - numpy
 
 Usage:
-    python trim_heads.py -i input.mp4
-    python trim_heads.py -i /path/to/video/directory
-    python trim_heads.py -i input.mp4 --output-dir /path/to/output
-    python trim_heads.py -i input.mp4 --dry-run
+    python trim_colorbars.py -i input.mp4
+    python trim_colorbars.py -i /path/to/video/directory
+    python trim_colorbars.py -i input.mp4 -o /path/to/output
+    python trim_colorbars.py -i input.mp4 --dry-run
 """
 
 from __future__ import annotations
@@ -374,7 +374,7 @@ def main() -> None:
         epilog=__doc__,
     )
     parser.add_argument("-i", "--input", type=Path, required=True, help="Input video file or directory of video files")
-    parser.add_argument("--output-dir", "-o", type=Path, default=None, help="Directory to write trimmed files")
+    parser.add_argument("--output", "-o", type=Path, default=None, help="Directory to write trimmed files")
     parser.add_argument("--exact-trim", action="store_true", help="Decode/re-encode video for an exact cut instead of stream-copying")
     parser.add_argument("--dry-run", "-n", action="store_true", help="Detect bars and report trims without writing files")
     parser.add_argument("--verbose", "-v", action="store_true", help="Enable debug logging")
@@ -410,7 +410,7 @@ def main() -> None:
 
     results: list[tuple[Path, bool]] = []
     for vf in video_files:
-        ok = process_file(vf, args.output_dir, args.exact_trim, args.dry_run)
+        ok = process_file(vf, args.output, args.exact_trim, args.dry_run)
         results.append((vf, ok))
 
     log.info(f"\n{'=' * 60}")

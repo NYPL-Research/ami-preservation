@@ -4,9 +4,9 @@
     "<SANDBOX>/assets.csv",
     "-r",
     "<SANDBOX>/repo",
-    "-d",
+    "-o",
     "<SANDBOX>/dest",
-    "-i",
+    "--object",
     "123456",
     "-s"
   ],

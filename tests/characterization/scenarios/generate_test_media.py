@@ -25,7 +25,7 @@ SCENARIOS = []
 
 DISABLED_SCENARIOS = [
     {'name': 'generate_test_media-ntsc', 'module': 'generate_test_media', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'dest')], 'env': fxe.RAWCOOKED_ENV, 'timeout': 900},
+     'args': lambda sb: ['-o', str(sb / 'dest')], 'env': fxe.RAWCOOKED_ENV, 'timeout': 900},
     {'name': 'generate_test_media-pal', 'module': 'generate_test_media', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'dest'), '-r', 'pal'], 'env': fxe.RAWCOOKED_ENV, 'timeout': 900},
+     'args': lambda sb: ['-o', str(sb / 'dest'), '-r', 'pal'], 'env': fxe.RAWCOOKED_ENV, 'timeout': 900},
 ]

@@ -1,6 +1,6 @@
 {
   "args": [
-    "--output_csv",
+    "-o",
     "<SANDBOX>/fetched.csv"
   ],
   "calls": [

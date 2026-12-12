@@ -31,7 +31,7 @@ def _proc(cmd, kwargs):
 
 
 def _args(ext, mode):
-    return lambda sb: ['-n', str(sb / 'numbers.csv'), '-i', str(sb / 'bucket.txt'), '-d', str(sb / 'dest'),
+    return lambda sb: ['-n', str(sb / 'numbers.csv'), '-i', str(sb / 'bucket.txt'), '-o', str(sb / 'dest'),
                        '-b', 'fake-bucket', '-p', 'fake-profile', '-e', ext, '-m', mode]
 
 

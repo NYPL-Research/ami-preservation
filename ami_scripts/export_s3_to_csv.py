@@ -44,11 +44,11 @@ def main():
     # Set up argument parser
     parser = argparse.ArgumentParser(description="Export contents of an S3 bucket to a CSV file.")
     parser.add_argument('-b', '--bucket', required=True, help="Name of the S3 bucket")
-    parser.add_argument('-o', '--out', required=True, help="Output CSV file location and name")
+    parser.add_argument('-o', '--output', required=True, help="Output CSV file location and name")
     args = parser.parse_args()
 
     # Call the function to list S3 objects
-    list_s3_objects(args.bucket, args.out)
+    list_s3_objects(args.bucket, args.output)
 
 if __name__ == '__main__':
     main()

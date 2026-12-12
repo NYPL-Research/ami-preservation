@@ -1,10 +1,10 @@
 {
   "args": [
-    "-s",
+    "-i",
     "<SANDBOX>/spec_export.csv",
     "-p",
     "PRJ-9",
-    "-d",
+    "-o",
     "<SANDBOX>/out",
     "-v"
   ],

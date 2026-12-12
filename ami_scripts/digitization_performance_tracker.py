@@ -40,7 +40,7 @@ def get_args():
     parser.add_argument('--input_csv',
                         help='Path to a CSV file to use as input instead of fetching from the database.',
                         type=str, default=None)
-    parser.add_argument('--output_csv',
+    parser.add_argument('-o', '--output',
                         help='Path to output the fetched database data as CSV.',
                         type=str, default=None)
     return parser.parse_args()
@@ -976,9 +976,9 @@ def main():
         df['technical.durationMilli.measure'] = pd.to_numeric(df['technical.durationMilli.measure'], errors='coerce')
     else:
         df = fetch_data_from_jdbc(args)
-        if not df.empty and args.output_csv:
-            df.to_csv(args.output_csv, index=False)
-            print(f"CSV output written to: {args.output_csv}")
+        if not df.empty and args.output:
+            df.to_csv(args.output, index=False)
+            print(f"CSV output written to: {args.output}")
     
     if df.empty:
         print("No data retrieved from the FileMaker database. Please check your network connection or host settings.")

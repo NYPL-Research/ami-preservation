@@ -5,7 +5,7 @@ import os
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Generate test media files")
-    parser.add_argument('-d', '--destination', type=str, help='Destination for the test media files', required=True)
+    parser.add_argument('-o', '--output', type=str, help='Destination for the test media files', required=True)
     parser.add_argument('-r', '--region', type=str, help='Region for the video files (ntsc or pal)', default='ntsc', choices=['ntsc', 'pal'])
     return parser.parse_args()
 
@@ -271,7 +271,7 @@ def generate_test_files(destination_dir, test_files):
 
 def main():
     args = parse_arguments()
-    destination_dir = os.path.join(args.destination, "test_media")
+    destination_dir = os.path.join(args.output, "test_media")
     os.makedirs(destination_dir, exist_ok=True)
     test_files = prepare_test_files(args)
     generate_test_files(destination_dir, test_files)

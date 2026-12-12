@@ -447,7 +447,7 @@ def main():
     )
     # Option to output the fetched data as CSV for future testing.
     parser.add_argument(
-        '--output_csv',
+        '-o', '--output',
         help='Path to output the fetched database data as CSV (only applicable if --input_csv is not used).',
         type=str,
         default=None
@@ -466,10 +466,10 @@ def main():
         df = pd.read_csv(args.input_csv)
     else:
         df = fetch_data_from_jdbc()
-        # If output_csv is specified and we fetched from the database, write the DataFrame to CSV.
-        if not df.empty and args.output_csv:
-            df.to_csv(args.output_csv, index=False)
-            print(f"CSV output written to: {args.output_csv}")
+        # If --output is specified and we fetched from the database, write the DataFrame to CSV.
+        if not df.empty and args.output:
+            df.to_csv(args.output, index=False)
+            print(f"CSV output written to: {args.output}")
 
     if df.empty:
         print("No data returned. Exiting.")

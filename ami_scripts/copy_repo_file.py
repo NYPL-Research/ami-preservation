@@ -62,7 +62,7 @@ def _make_parser():
     parser = argparse.ArgumentParser()
     parser.description = 'rsync a file from repo'
     parser.add_argument(
-        '-i', '--object',
+        '--object',
         action='append',
         type=validate_object,
         help='cms id of the object to retrieve files for',
@@ -86,7 +86,7 @@ def _make_parser():
         action='store_true',
         default=False)
     parser.add_argument(
-        '-d', '--destination',
+        '-o', '--output',
         help='path to destination',
         type=validate_dir,
         default='/Volumes/video_repository/Working_Storage/')
@@ -218,7 +218,7 @@ def main():
     args = parser.parse_args()
 
     if not args.object and not args.uuid:
-        print("Error: You must provide either an Object ID (-i) or a UUID (--uuid).")
+        print("Error: You must provide either an Object ID (--object) or a UUID (--uuid).")
         parser.print_help()
         sys.exit(1)
 
@@ -251,7 +251,7 @@ def main():
                 print(f'Could not find file listed in CSV for UUID: {uuid}')
 
     for file in in_repo:
-        dest = pathlib.Path(args.destination).joinpath(file['filename'])
+        dest = pathlib.Path(args.output).joinpath(file['filename'])
 
         if args.servicecopies:
             capture_name = (

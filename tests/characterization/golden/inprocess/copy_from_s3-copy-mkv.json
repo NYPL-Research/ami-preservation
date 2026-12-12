@@ -4,7 +4,7 @@
     "<SANDBOX>/numbers.csv",
     "-i",
     "<SANDBOX>/bucket.txt",
-    "-d",
+    "-o",
     "<SANDBOX>/dest",
     "-b",
     "fake-bucket",

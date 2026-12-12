@@ -4,13 +4,13 @@
     "<SANDBOX>/assets.csv",
     "-r",
     "<SANDBOX>/repo",
-    "-d",
+    "-o",
     "<SANDBOX>/dest",
-    "-i",
+    "--object",
     "123456",
-    "-i",
+    "--object",
     "1126_7993",
-    "-i",
+    "--object",
     "999999"
   ],
   "commands": [

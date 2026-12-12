@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: generate_test_media.py [-h] -d DESTINATION [-r {ntsc,pal}]\n\nGenerate test media files\n\noptions:\n  -h, --help            show this help message and exit\n  -d DESTINATION, --destination DESTINATION\n                        Destination for the test media files\n  -r {ntsc,pal}, --region {ntsc,pal}\n                        Region for the video files (ntsc or pal)\n"
+  "stdout": "usage: generate_test_media.py [-h] -o OUTPUT [-r {ntsc,pal}]\n\nGenerate test media files\n\noptions:\n  -h, --help            show this help message and exit\n  -o OUTPUT, --output OUTPUT\n                        Destination for the test media files\n  -r {ntsc,pal}, --region {ntsc,pal}\n                        Region for the video files (ntsc or pal)\n"
 }

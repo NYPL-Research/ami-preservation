@@ -18,7 +18,7 @@ def _csv(sb):
 
 
 SCENARIOS = [
-    _s('calendar-year-output-csv', lambda sb: ['--output_csv', str(sb / 'fetched.csv')]),
+    _s('calendar-year-output-csv', lambda sb: ['-o', str(sb / 'fetched.csv')]),
     _s('fiscal', ['-f']),
     _s('previous-fiscal-auto', ['-p']),
     _s('previous-fiscal-FY24-engineer', ['-p', 'FY24', '-e', 'Smith', 'Jones']),
