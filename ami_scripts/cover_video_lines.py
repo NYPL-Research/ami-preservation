@@ -4,6 +4,12 @@ import argparse
 import os
 import subprocess
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 def process_video(input_file, top_lines, bottom_lines, preview, save):
     file_dir, file_name = os.path.split(input_file)
     file_base, _ = os.path.splitext(file_name)
@@ -29,13 +35,10 @@ def process_video(input_file, top_lines, bottom_lines, preview, save):
     else:
         command = [
             "ffmpeg", "-i", input_file,
-            "-map", "0:a", "-map", "0:v",
-            "-c:v", "libx264", "-movflags", "faststart",
-            "-pix_fmt", "yuv420p", "-b:v", "3500000",
-            "-bufsize", "1750000", "-maxrate", "3500000",
-            "-vf", f"{vf_filter_str},yadif" if vf_filter_str else "yadif",
-            "-c:a", "aac", "-strict", "-2",
-            "-b:a", "320000", "-ar", "48000",
+            "-map", "0:v", "-map", "0:a",
+            *ffmpeg.H264_VIDEO_ARGS,
+            "-vf", ffmpeg.video_filter(*vf_filter),
+            *ffmpeg.AAC_AUDIO_ARGS,
             output_file
         ]
     

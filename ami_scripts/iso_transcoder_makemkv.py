@@ -57,6 +57,12 @@ import re
 from pymediainfo import MediaInfo
 from collections import defaultdict
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 CATEGORIES = {
     "NTSC DVD SD (D1 Resolution)": {
         "Width": 720,
@@ -280,14 +286,9 @@ def build_ffmpeg_command(input_file, output_file, srt_files=None, dar=None):
 
     ffmpeg_command = ["ffmpeg", "-i", str(input_file)]
     ffmpeg_command.extend([
-        "-c:v", "libx264",
-        "-movflags", "faststart",
-        "-pix_fmt", "yuv420p",
-        "-crf", "21",
-        "-vf", "idet,bwdif=1",
-        "-c:a", "aac",
-        "-b:a", "320000",
-        "-ar", "48000"
+        *ffmpeg.H264_VIDEO_ARGS,
+        "-vf", ffmpeg.video_filter(),
+        *ffmpeg.AAC_AUDIO_ARGS,
     ])
     if dar:
         ffmpeg_command.extend(["-aspect", str(dar)])

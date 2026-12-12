@@ -89,7 +89,7 @@
         "-c:a",
         "aac",
         "-b:a",
-        "320000",
+        "320k",
         "-ar",
         "48000",
         "<SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4"

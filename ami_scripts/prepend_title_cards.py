@@ -7,6 +7,12 @@ import json
 import re
 from fractions import Fraction
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 def get_title_cards_for_group(prefix):
     """
     Return a list of title card image paths based on the given prefix.
@@ -217,8 +223,8 @@ def process_video(video_path, asset_flag=False):
         ])
     else:
         ffmpeg_cmd.extend([
-            "-c:v", "libx264", "-crf", "21", "-pix_fmt", "yuv420p",
-            "-c:a", "aac", "-ar", "48000", "-b:a", "320k",
+            *ffmpeg.H264_VIDEO_ARGS,
+            *ffmpeg.AAC_AUDIO_ARGS,
             output_file
         ])
 

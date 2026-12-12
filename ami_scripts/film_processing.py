@@ -12,6 +12,12 @@ from pymediainfo import MediaInfo
 import multiprocessing
 from functools import partial
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 LOGGER = logging.getLogger(__name__)
 
 video_extensions = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
@@ -24,11 +30,8 @@ def convert_to_mp4(input_file, input_directory):
         "ffmpeg",
         "-i", str(input_file),
         "-map", "0:v", "-map", "0:a?",
-        "-c:v", "libx264",
-        "-movflags", "faststart",
-        "-pix_fmt", "yuv420p",
-        "-crf", "21",
-        "-c:a", "aac", "-b:a", "320000", "-ar", "48000", str(output_file)
+        *ffmpeg.H264_VIDEO_ARGS,  # film is progressive: no deinterlace filter
+        *ffmpeg.AAC_AUDIO_ARGS, str(output_file)
     ]
     LOGGER.info("Converting %s to MP4 as %s", input_file, output_file)
     subprocess.run(command)
@@ -101,10 +104,8 @@ def generate_audio_service_copy(flac_file, film_folder):
         "ffmpeg",
         "-y",
         "-i", str(flac_file),
-        "-c:a", "aac",
-        "-b:a", "320k",
+        *ffmpeg.AAC_AUDIO_ARGS,
         "-movflags", "+faststart",
-        "-ar", "48000",
         str(output_file)
     ]
     LOGGER.info("Generating audio Service Copy %s from %s", output_file, flac_file)

@@ -10,6 +10,12 @@ from pymediainfo import MediaInfo
 import re
 import logging
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 
 def is_bag(directory):
     return all(os.path.exists(os.path.join(directory, fname)) for fname in ['bag-info.txt', 'bagit.txt', 'manifest-md5.txt', 'tagmanifest-md5.txt'])
@@ -42,13 +48,8 @@ def hflip_videos(directory):
                 command = [
                     "ffmpeg",
                     "-i", filepath,
-                    "-vf", "hflip",
-                    "-c:v", "libx264",
-                    "-movflags", "faststart",
-                    "-pix_fmt", "yuv420p",
-                    "-b:v", "8000000",
-                    "-bufsize", "5000000",
-                    "-maxrate", "8000000",
+                    "-vf", ffmpeg.video_filter("hflip", interlaced=False),  # film: progressive
+                    *ffmpeg.H264_VIDEO_ARGS,
                     "-c:a", "copy",
                     temp_filepath
                 ]

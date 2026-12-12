@@ -28,10 +28,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "48000",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/root/mym_222222_s01/ServiceCopies/mym_222222_s01_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
@@ -46,10 +46,10 @@
         "aac",
         "-b:a",
         "320k",
-        "-movflags",
-        "+faststart",
         "-ar",
         "48000",
+        "-movflags",
+        "+faststart",
         "<SANDBOX>/root/mym_333333_s01/ServiceCopies/mym_333333_s01_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
@@ -74,7 +74,7 @@
         "-c:a",
         "aac",
         "-b:a",
-        "320000",
+        "320k",
         "-ar",
         "48000",
         "<SANDBOX>/root/mym_444444_v01f01/ServiceCopies/mym_444444_v01f01_sc.mp4"

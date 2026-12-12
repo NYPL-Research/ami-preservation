@@ -9,6 +9,12 @@ import logging
 import tempfile
 import sys
 import time
+
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
 # Check for colorama installation
 try:
     from colorama import Fore, Style
@@ -298,14 +304,9 @@ def get_resolution(vob_file):
 def build_ffmpeg_command(input_file, output_file, channel_layout):
     ffmpeg_command = [
         "ffmpeg", "-i", str(input_file),
-        "-c:v", "libx264",
-        "-movflags", "faststart",
-        "-pix_fmt", "yuv420p",
-        "-crf", "21", 
-        "-vf", "idet,bwdif=1",
-        "-c:a", "aac",
-        "-b:a", "320000",
-        "-ar", "48000"
+        *ffmpeg.H264_VIDEO_ARGS,
+        "-vf", ffmpeg.video_filter(),
+        *ffmpeg.AAC_AUDIO_ARGS,
     ]
 
     # Add the channelmap filter if needed

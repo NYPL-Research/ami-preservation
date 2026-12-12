@@ -3,6 +3,12 @@ import argparse
 import subprocess
 import os
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 def transcode_file(input_file, output_dir, start_time, end_time, hd, prores, mp4):
     # Ensure output directory exists
     os.makedirs(output_dir, exist_ok=True)
@@ -51,7 +57,7 @@ def transcode_file(input_file, output_dir, start_time, end_time, hd, prores, mp4
         ]
 
     else:  # mp4
-        # MP4 branch: H.264 with specific bitrate settings, yadif, faststart, AAC audio
+        # MP4 branch: the standard service-copy recipe (deinterlace first, then HD up-res and fades)
         vf_chain = []
         if hd:
             vf_chain += [
@@ -59,26 +65,16 @@ def transcode_file(input_file, output_dir, start_time, end_time, hd, prores, mp4
                 "scale=1440:1080:flags=lanczos",
                 "pad=1920:1080:240:0"
             ]
-        vf_chain += [
-            "yadif",
-            fade_v_in,
-            fade_v_out
-        ]
-        vf = ",".join(vf_chain)
+        vf = ffmpeg.video_filter(*vf_chain, fade_v_in, fade_v_out)
 
         cmd = [
             "ffmpeg", "-y",
             "-ss", str(start_time), "-to", str(end_time),
             "-i", input_file,
             "-map", "0:v", "-map", "0:a",
-            "-c:v", "libx264",
-            "-movflags", "faststart",
-            "-pix_fmt", "yuv420p",
-            "-crf", "21",
+            *ffmpeg.H264_VIDEO_ARGS,
             "-vf", vf,
-            "-c:a", "aac",
-            "-b:a", "320000",
-            "-ar", "48000",
+            *ffmpeg.AAC_AUDIO_ARGS,
             "-af", fade_a,
             output_file
         ]

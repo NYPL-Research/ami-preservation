@@ -11,6 +11,12 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 try:
     from pymediainfo import MediaInfo
 except ImportError:
@@ -309,12 +315,12 @@ def get_video_filter(width: int, height: int) -> str:
         FFmpeg video filter string
     """
     if (width, height) == (720, 486):
-        return "idet,bwdif=1,crop=720:480:0:4,setdar=4/3"
+        return ffmpeg.video_filter("crop=720:480:0:4", "setdar=4/3")
     elif (width, height) == (720, 576):
-        return "idet,bwdif=1"
+        return ffmpeg.video_filter()
     else:
         logger.warning(f"Unknown resolution {width}×{height}; using deinterlace only")
-        return "idet,bwdif=1"
+        return ffmpeg.video_filter()
 
 
 def remake_scs_from_pm(bag_path: Path, audio_pan: str = "none") -> List[str]:
@@ -367,8 +373,7 @@ def remake_scs_from_pm(bag_path: Path, audio_pan: str = "none") -> List[str]:
                 "ffmpeg", "-i", str(pm_file),
                 "-filter_complex", filter_complex,
                 "-map", "[v]",
-                "-c:v", "libx264", "-movflags", "faststart", 
-                "-pix_fmt", "yuv420p", "-crf", "21",
+                *ffmpeg.H264_VIDEO_ARGS,
             ]
 
             # Add audio mapping
@@ -376,12 +381,12 @@ def remake_scs_from_pm(bag_path: Path, audio_pan: str = "none") -> List[str]:
                 for idx in range(len(pan_filters)):
                     cmd.extend([
                         "-map", f"[outa{idx}]",
-                        "-c:a", "aac", "-b:a", "320k", "-ar", "48000"
+                        *ffmpeg.AAC_AUDIO_ARGS
                     ])
             else:
                 cmd.extend([
                     "-map", "0:a:0",
-                    "-c:a", "aac", "-b:a", "320k", "-ar", "48000"
+                    *ffmpeg.AAC_AUDIO_ARGS
                 ])
 
             cmd.append(str(temp_file))
@@ -436,9 +441,9 @@ def remake_scs_from_sc(bag_path: Path, audio_pan: str = "none") -> List[str]:
             cmd = [
                 "ffmpeg", "-i", str(sc_file),
                 "-map", "0:v",
-                "-c:v", "libx264", "-movflags", "faststart",
-                "-pix_fmt", "yuv420p", "-crf", "21",
-                "-vf", "setdar=16/9"
+                *ffmpeg.H264_VIDEO_ARGS,
+                # already-deinterlaced service copy: only the aspect ratio changes
+                "-vf", ffmpeg.video_filter("setdar=16/9", interlaced=False)
             ]
 
             # Add audio processing
@@ -447,12 +452,12 @@ def remake_scs_from_sc(bag_path: Path, audio_pan: str = "none") -> List[str]:
                 for idx in range(len(pan_filters)):
                     cmd.extend([
                         "-map", f"[outa{idx}]", 
-                        "-c:a", "aac", "-b:a", "320k", "-ar", "48000"
+                        *ffmpeg.AAC_AUDIO_ARGS
                     ])
             else:
                 cmd.extend([
                     "-map", "0:a", 
-                    "-c:a", "aac", "-b:a", "320k", "-ar", "48000"
+                    *ffmpeg.AAC_AUDIO_ARGS
                 ])
 
             cmd.append(str(temp_file))

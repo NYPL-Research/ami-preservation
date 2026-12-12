@@ -27,6 +27,7 @@ from ami_scripts.common.colorbars import (
     detect_head_colorbars,
     get_video_info,
 )
+from ami_scripts.common import ffmpeg
 
 LOGGER = logging.getLogger(__name__)
 video_extensions = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
@@ -437,20 +438,19 @@ def convert_to_mp4(input_file, input_directory, audio_pan, force_16x9=False, tri
         pan_filters = detect_audio_pan(input_file, audio_pan, start_time=content_start)
 
     if (width, height) == (720, 486):
-        if force_16x9 or sar == "40:33": video_filter = "idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=16/9"
-        else: video_filter = "idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=4/3"
+        if force_16x9 or sar == "40:33": video_filter = ffmpeg.video_filter("crop=w=720:h=480:x=0:y=4", "setdar=16/9")
+        else: video_filter = ffmpeg.video_filter("crop=w=720:h=480:x=0:y=4", "setdar=4/3")
     elif (width, height) == (720, 576):
-        if force_16x9 or sar == "16:11": video_filter = "idet,bwdif=1,setdar=16/9"
-        else: video_filter = "idet,bwdif=1"
+        if force_16x9 or sar == "16:11": video_filter = ffmpeg.video_filter("setdar=16/9")
+        else: video_filter = ffmpeg.video_filter()
     elif (width, height) == (1440, 1080):
-        video_filter = "idet,bwdif=1"
+        video_filter = ffmpeg.video_filter()
     else:
         LOGGER.info(f"Unknown resolution {width}×{height}, using default filter.")
-        video_filter = "idet,bwdif=1"
+        video_filter = ffmpeg.video_filter()
 
     command = ["ffmpeg"] + trim_args + [
-        "-i", str(input_file), "-map", "0:v", "-c:v", "libx264", "-movflags", "faststart",
-        "-pix_fmt", "yuv420p", "-crf", "21", "-vf", video_filter,
+        "-i", str(input_file), "-map", "0:v", *ffmpeg.H264_VIDEO_ARGS, "-vf", video_filter,
     ]
 
     if audio_pan != "none":
@@ -466,7 +466,7 @@ def convert_to_mp4(input_file, input_directory, audio_pan, force_16x9=False, tri
             command += ["-map", f"0:{idx}"]
 
     if pan_filters or (audio_pan == "none" and audio_streams):
-        command += ["-c:a", "aac", "-b:a", "320k", "-ar", "48000"]
+        command += ffmpeg.AAC_AUDIO_ARGS
 
     command.append(str(output_file))
 

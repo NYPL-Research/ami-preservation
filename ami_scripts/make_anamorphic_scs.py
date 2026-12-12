@@ -4,6 +4,12 @@ import argparse
 import os
 import subprocess
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import ffmpeg
+
 def process_video(input_file, output_dir):
     # Extract the base name and construct the output file path
     base_name = os.path.splitext(os.path.basename(input_file))[0]
@@ -14,11 +20,11 @@ def process_video(input_file, output_dir):
 
     # Build the FFmpeg command
     command = [
-        'ffmpeg', '-i', input_file, '-map', '0:a', '-map', '0:v',
-        '-c:v', 'libx264', '-movflags', 'faststart', '-pix_fmt', 'yuv420p',
-        '-b:v', '3500000', '-bufsize', '1750000', '-maxrate', '3500000',
-        '-vf', 'yadif,setdar=16/9', '-c:a', 'aac', '-b:a', '320000',
-        '-ar', '48000', output_file
+        'ffmpeg', '-i', input_file, '-map', '0:v', '-map', '0:a',
+        *ffmpeg.H264_VIDEO_ARGS,
+        '-vf', ffmpeg.video_filter('setdar=16/9'),
+        *ffmpeg.AAC_AUDIO_ARGS,
+        output_file
     ]
 
     # Execute the FFmpeg command
