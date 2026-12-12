@@ -1,0 +1,7 @@
+{
+  "commands": [],
+  "exit_code": 0,
+  "files_written": {},
+  "stderr": "",
+  "stdout": "usage: extract_ami_metadata.py [-h] -i INPUT -o OUTPUT [-v VERSION]\n\nExtract source.object.type and source.object.format from AMI schema version <VERSION> into an Excel workbook.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Path to the root ami-metadata directory\n  -o OUTPUT, --output OUTPUT\n                        Path for the output .xlsx file (e.g.,\n                        ami_metadata_2.0_summary.xlsx)\n  -v VERSION, --version VERSION\n                        Target schema version folder to process (default: 2.0)\n"
+}

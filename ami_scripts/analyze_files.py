@@ -116,8 +116,12 @@ def analyze_csv(file_path):
         for name in list(mp4_no_json)[:5]:
             print(f"  - {name}.mp4")
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("-i", "--input", required=True, help="Path to input CSV/TXT")
     args = parser.parse_args()
     analyze_csv(args.input)
+
+
+if __name__ == "__main__":
+    main()

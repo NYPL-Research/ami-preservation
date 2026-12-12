@@ -1,4 +1,4 @@
-"""Scenarios for extract_ami_metdata.py (schema digitized_*.json -> type/format Excel workbook).
+"""Scenarios for extract_ami_metadata.py (schema digitized_*.json -> type/format Excel workbook).
 
 The .xlsx output is binary, so the snapshot records its size; stdout records counts.
 """
@@ -40,11 +40,13 @@ def _schema_tree(sb: Path):
 
 
 SCENARIOS = [
-    {'name': 'extract_ami_metdata-v2', 'module': 'extract_ami_metdata', 'setup': _schema_tree, 'env': ENVS[0],
+    {'name': 'extract_ami_metadata-v2', 'module': 'extract_ami_metadata', 'setup': _schema_tree, 'env': ENVS[0],
      'args': lambda sb: ['-i', str(sb / 'ami-metadata'), '-o', str(sb / 'out' / 'summary.xlsx')]},
-    {'name': 'extract_ami_metdata-version-without-digitized', 'module': 'extract_ami_metdata',
+    {'name': 'extract_ami_metadata-version-without-digitized', 'module': 'extract_ami_metadata',
      'setup': _schema_tree, 'env': ENVS[1],
      'args': lambda sb: ['-i', str(sb / 'ami-metadata'), '-o', str(sb / 'summary.xlsx'), '-v', '1.0']},
-    {'name': 'extract_ami_metdata-missing-version', 'module': 'extract_ami_metdata', 'setup': _schema_tree, 'env': ENVS[2],
+    {'name': 'extract_ami_metadata-missing-version', 'module': 'extract_ami_metadata', 'setup': _schema_tree, 'env': ENVS[2],
      'args': lambda sb: ['-i', str(sb / 'ami-metadata'), '-o', str(sb / 'summary.xlsx'), '-v', '9.9']},
+    {'name': 'extract_ami_metdata-old-name', 'module': 'extract_ami_metdata', 'setup': _schema_tree, 'env': ENVS[0],
+     'args': lambda sb: ['-i', str(sb / 'ami-metadata'), '-o', str(sb / 'out' / 'summary.xlsx')]},
 ]

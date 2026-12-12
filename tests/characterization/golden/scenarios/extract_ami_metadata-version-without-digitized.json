@@ -11,7 +11,7 @@
   "exit_code": 0,
   "files_deleted": [],
   "files_written": {},
-  "module": "extract_ami_metdata",
+  "module": "extract_ami_metadata",
   "stderr": "",
   "stdout": "Scanning schema version <VERSION> at: <SANDBOX>/ami-metadata/versions/1.0/schema...\nNo matching schema files or data found in version <VERSION> Exiting.\n"
 }
