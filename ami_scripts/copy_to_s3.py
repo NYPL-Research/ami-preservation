@@ -317,7 +317,10 @@ def process_single_directory(directory, arguments, s3_client, bucket_name):
                     
                     failures = cp_files(s3_client, to_proc, bucket_name, arguments.dry_run)
                     summary['failed_uploads'].extend(failures)
+                    failed = set(failures)
                     for f in to_proc:
+                        if f in failed:
+                            continue  # count only files that actually uploaded
                         for ext in ['mp4', 'wav', 'flac', 'json']:
                             if f.lower().endswith(ext): summary['uploaded_counts'][ext] += 1
         else:
@@ -345,7 +348,10 @@ def print_summary(args, summary):
     if summary['incomplete_in_bucket']: print(f"Needs Upload: {[os.path.basename(b) for b in summary['incomplete_in_bucket']]}")
     if summary['em_sc_issue_bags']: print(f"Empty/Issue Bags: {[os.path.basename(b) for b in summary['em_sc_issue_bags']]}")
     if summary['invalid_fn_ls']: print(f"Invalid Filenames: {summary['invalid_fn_ls']}")
-    if summary['failed_uploads']: print(f"ERRORS: {len(summary['failed_uploads'])} files failed.")
+    if summary['failed_uploads']:
+        print(f"ERRORS: {len(summary['failed_uploads'])} files failed to upload:")
+        for f in summary['failed_uploads']:
+            print(f"  - {os.path.basename(f)}")
 
 def main():
     args = get_args()
@@ -353,10 +359,14 @@ def main():
     
     s3_client, active_bucket = get_s3_client(args)
 
+    any_failed = False
     for directory in args.input:
         print(f"\nProcessing: {directory}")
         summary = process_single_directory(directory, args, s3_client, active_bucket)
         print_summary(args, summary)
+        any_failed = any_failed or bool(summary['failed_uploads'])
+    if any_failed:
+        sys.exit(1)
 
 if __name__ == '__main__':
     main()

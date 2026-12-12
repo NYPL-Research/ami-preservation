@@ -1479,7 +1479,7 @@ copy_to_s3 -i /path/to/bags_folder --check_and_upload -p my-profile
 Notes:
 - `--dry_run` still logs in to AWS (or checks the Orange Logic credentials) and, combined with `-c` or `--check_and_upload`, still lists the bucket.
 - If the AWS login has expired, run `aws sso login --profile <profile>` (or `aws_auth.py`) and try again.
-- Known issue: failed uploads are counted as uploaded in the summary totals. Check for the "ERRORS: … files failed" line and the "Failed …" messages above it.
+- The summary counts only files that actually uploaded and lists any that failed; if any upload failed, the script exits with status 1.
 
 ### copy_from_s3.py
 
