@@ -580,7 +580,6 @@ iso_transcoder_makemkv -i /path/to/isos -o /path/to/output
 | `--srt-only` | Extract and OCR the subtitle tracks only; no MP4. |
 
 Notes:
-- Known issue: `-f`/`--force` crashes currently.
 - `--extract-subs-only` and `--srt-only` cannot be used together.
 - The ISOs are moved into `PreservationMasters` in every mode, including the subtitle-only modes.
 - The `.srt` files are separate sidecar files; subtitles are not embedded in the MP4.

@@ -818,6 +818,7 @@ def transcode_mkv_files(
         concatenated_mkv = concatenate_mkvs(mkv_files)
 
         if concatenated_mkv:
+            concatenated_mkv = Path(concatenated_mkv)  # concatenate_mkvs returns a str path
             final_base_name = f"{iso_basename}_sc"
             output_file = output_directory / f"{final_base_name}.mp4"
 

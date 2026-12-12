@@ -44,25 +44,88 @@
         "<SANDBOX>/tmp/<TMPNAME>.mkv"
       ],
       "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/tmp/<TMPNAME>.mkv",
+        "tracks",
+        "2:<SANDBOX>/out/myd_111111_v01_sc_track2_eng.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/out/myd_111111_v01_sc_track2_eng.idx",
+        "-o",
+        "<SANDBOX>/out/myd_111111_v01_sc_track2_eng.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>.mkv",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "idet,bwdif=1",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "-aspect",
+        "3:2",
+        "-map",
+        "0:v",
+        "-map",
+        "0:a",
+        "<SANDBOX>/out/myd_111111_v01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
     }
   ],
-  "exit_code": 1,
-  "files_deleted": [],
+  "exit_code": 0,
+  "files_deleted": [
+    "isos/myd_111111_v01_pm.iso"
+  ],
   "files_written": {
-    "tmp/<TMPNAME>.mkv": {
-      "size": 1095830,
+    "out/PreservationMasters/myd_111111_v01_pm.iso": {
+      "size": 1435648,
       "status": "created"
     },
-    "tmp/<TMPNAME>/title_t00.mkv": {
-      "size": 765957,
+    "out/ServiceCopies/myd_111111_v01_sc.mp4": {
+      "size": 672039,
       "status": "created"
     },
-    "tmp/<TMPNAME>/title_t01.mkv": {
-      "size": 330464,
+    "out/ServiceCopies/myd_111111_v01_sc_eng.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n\n5\n00:00:02,121 --> 00:00:02,405\nTHE CAT IS ON THE TABLE\n\n6\n00:00:02,521 --> 00:00:02,805\nTHE CAT IS ON THE TABLE\n\n7\n00:00:02,921 --> 00:00:03,205\nWE WERE AT THE PARK TODAY\n\n8\n00:00:03,321 --> 00:00:03,605\nWE WERE AT THE PARK TODAY\n\n9\n00:00:03,721 --> 00:00:03,959\nWE WERE AT THE PARK TODAY\n",
+      "size": 575,
       "status": "created"
     }
   },
   "module": "iso_transcoder_makemkv",
-  "stderr": "<DATETIME> - INFO - Processing ISO <SANDBOX>/isos/myd_111111_v01_pm.iso with MakeMKV\n<DATETIME> - INFO - MKV files created from <SANDBOX>/isos/myd_111111_v01_pm.iso in <SANDBOX>/tmp/<TMPNAME>\n<DATETIME> - INFO - Found 2 MKV files to concatenate\n<DATETIME> - INFO - Attempting concatenation with command: mkvmerge -o <SANDBOX>/tmp/<TMPNAME>.mkv <SANDBOX>/tmp/<TMPNAME>/title_t00.mkv + <SANDBOX>/tmp/<TMPNAME>/title_t01.mkv\n<DATETIME> - INFO - Concatenation successful\nTraceback (most recent call last):\n  File \"ami_scripts/iso_transcoder_makemkv.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/iso_transcoder_makemkv.py\", line <N>, in main\n    transcode_success = transcode_mkv_files(\n  File \"ami_scripts/iso_transcoder_makemkv.py\", line <N>, in transcode_mkv_files\n    _generated_srts = extract_and_ocr(\n  File \"ami_scripts/iso_transcoder_makemkv.py\", line <N>, in extract_and_ocr\n    sub_tracks = get_subtitle_tracks(mkv_file)\n  File \"ami_scripts/iso_transcoder_makemkv.py\", line <N>, in get_subtitle_tracks\n    warn_on_duplicate_sub_languages(sub_tracks, mkv_file.name)\nAttributeError: 'str' object has no attribute 'name'\n",
-  "stdout": ""
+  "stderr": "<DATETIME> - INFO - Processing ISO <SANDBOX>/isos/myd_111111_v01_pm.iso with MakeMKV\n<DATETIME> - INFO - MKV files created from <SANDBOX>/isos/myd_111111_v01_pm.iso in <SANDBOX>/tmp/<TMPNAME>\n<DATETIME> - INFO - Found 2 MKV files to concatenate\n<DATETIME> - INFO - Attempting concatenation with command: mkvmerge -o <SANDBOX>/tmp/<TMPNAME>.mkv <SANDBOX>/tmp/<TMPNAME>/title_t00.mkv + <SANDBOX>/tmp/<TMPNAME>/title_t01.mkv\n<DATETIME> - INFO - Concatenation successful\n<DATETIME> - INFO - [<TMPNAME>.mkv] Subtitle track ID 2 | lang=eng | track_no=3 | frames=10 | bytes=12726 | default=False | forced=False | duplicate_lang=False | source_id=None\n<DATETIME> - INFO - [<TMPNAME>.mkv] Extracting Subtitle Track ID 2 (Lang: eng, Frames: 10, Bytes: 12726)\n<DATETIME> - INFO - Extracted bitmap subtitles: myd_111111_v01_sc_track2_eng.idx and myd_111111_v01_sc_track2_eng.sub\n<DATETIME> - INFO - [Track 2] Using vobsub-to-srt as primary for language 'eng'.\n<DATETIME> - INFO - OCR output for track ID 2 looks plausible (575 bytes).\n<DATETIME> - INFO - Success -> Created SRT: myd_111111_v01_sc_eng.srt\n<DATETIME> - INFO - Transcoding concatenated MKV to <SANDBOX>/out/myd_111111_v01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, matroska,webm, from '<SANDBOX>/tmp/<TMPNAME>.mkv':\n  Metadata:\n    encoder         : libebml v1.4.5 + libmatroska v1.7.1\n    creation_time   : <DATETIME>\n  Duration: <TIME>, start: 0.000000, bitrate: 2174 kb/s\n  Stream #0:0: Video: mpeg2video (Main), yuv420p(tv, progressive), 720x480 [SAR 1:1 DAR 3:2], 29.97 fps, 29.97 tbr, 1k tbn, start 0.005000\n    Metadata:\n      BPS             : 1699810\n      DURATION        : <TIME>\n      NUMBER_OF_FRAMES: 120\n      NUMBER_OF_BYTES : 853730\n      _STATISTICS_WRITING_APP: mkvmerge v97.0 ('You Don't Have A Clue') 64-bit\n      _STATISTICS_WRITING_DATE_UTC: <DATETIME>\n      _STATISTICS_TAGS: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n    Side data:\n      cpb: bitrate max/min/avg: 9000000/0/0 buffer size: 1835008 vbv_delay: N/A\n  Stream #0:1: Audio: ac3, 48000 Hz, mono, fltp, 448 kb/s\n    Metadata:\n      BPS             : 448000\n      DURATION        : <TIME>\n      NUMBER_OF_FRAMES: 126\n      NUMBER_OF_BYTES : 225792\n      _STATISTICS_WRITING_APP: mkvmerge v97.0 ('You Don't Have A Clue') 64-bit\n      _STATISTICS_WRITING_DATE_UTC: <DATETIME>\n      _STATISTICS_TAGS: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n  Stream #0:2(eng): Subtitle: dvd_subtitle (dvdsub), 720x480\n    Metadata:\n      ENCODER         : Lavc dvdsub\n      BPS             : 26334\n      DURATION        : <TIME>\n      NUMBER_OF_FRAMES: 10\n      NUMBER_OF_BYTES : 12726\n      _STATISTICS_WRITING_APP: mkvmerge v97.0 ('You Don't Have A Clue') 64-bit\n      _STATISTICS_WRITING_DATE_UTC: <DATETIME>\n      _STATISTICS_TAGS: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:0 -> #0:0 (mpeg2video (native) -> h264 (libx264))\n  Stream #0:1 -> #0:1 (ac3 (native) -> aac (native))\nPress [q] to stop, [?] for help\n[aac @ <ADDR>] Too many bits 6826.666667 > 6144 per frame requested, clamping to max\n[libx264 @ <ADDR>] using SAR=1/1\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.1, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/out/myd_111111_v01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 720x480 [SAR 1:1 DAR 3:2], q=2-31, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      BPS             : 1699810\n      DURATION        : <TIME>\n      NUMBER_OF_FRAMES: 120\n      NUMBER_OF_BYTES : 853730\n      _STATISTICS_WRITING_APP: mkvmerge v97.0 ('You Don't Have A Clue') 64-bit\n      _STATISTICS_WRITING_DATE_UTC: <DATETIME>\n      _STATISTICS_TAGS: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, mono, fltp, 288 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n      BPS             : 448000\n      DURATION        : <TIME>\n      NUMBER_OF_FRAMES: 126\n      NUMBER_OF_BYTES : 225792\n      _STATISTICS_WRITING_APP: mkvmerge v97.0 ('You Don't Have A Clue') 64-bit\n      _STATISTICS_WRITING_DATE_UTC: <DATETIME>\n      _STATISTICS_TAGS: BPS DURATION NUMBER_OF_FRAMES NUMBER_OF_BYTES\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:   120 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:    41 BFF:     1 Progressive:    21 Undetermined:    57\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:    44 BFF:     0 Progressive:    76 Undetermined:     0\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:572KiB audio:76KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.177170%\n[libx264 @ <ADDR>] frame I:2     Avg QP:15.28  size: 10151\n[libx264 @ <ADDR>] frame P:60    Avg QP:19.37  size:  3686\n[libx264 @ <ADDR>] frame B:178   Avg QP:23.09  size:  1933\n[libx264 @ <ADDR>] consecutive B-frames:  0.8%  0.0%  2.5% 96.7%\n[libx264 @ <ADDR>] mb I  I16..4: 63.5% 29.4%  7.0%\n[libx264 @ <ADDR>] mb P  I16..4:  1.7%  2.2%  0.2%  P16..4: 10.4%  3.8%  1.9%  0.0%  0.0%    skip:79.8%\n[libx264 @ <ADDR>] mb B  I16..4:  0.1%  0.1%  0.0%  B16..8:  9.4%  1.0%  0.2%  direct: 2.1%  skip:87.1%  L0:61.8% L1:32.1% BI: 6.1%\n[libx264 @ <ADDR>] 8x8 transform intra:43.6% inter:56.7%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 9.4% 31.3% 25.2% inter: 2.5% 8.0% 6.5%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 78% 16%  3%  3%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 16%  9% 70%  1%  1%  0%  1%  1%  1%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 31% 28% 25%  2%  2%  4%  3%  3%  2%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 50% 18% 28%  3%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 61.1%  5.7% 22.7% 10.5%\n[libx264 @ <ADDR>] ref B L0: 83.3% 14.5%  2.2%\n[libx264 @ <ADDR>] ref B L1: 95.6%  4.4%\n[libx264 @ <ADDR>] kb/s:1165.03\n[aac @ <ADDR>] Qavg: 64297.773\n<DATETIME> - INFO - 1 MP4 files were created for ISO: <SANDBOX>/isos/myd_111111_v01_pm.iso\n<DATETIME> - INFO - Moved 1 ISO files to PreservationMasters\n<DATETIME> - INFO - Moved 2 service copy files to ServiceCopies\n",
+  "stdout": "\n\u001b[1mFile Creation Summary:\u001b[0m\n\n\u001b[1mProcessing Summary:\u001b[0m\n\u001b[36mTotal ISOs processed: 1\u001b[0m\n\u001b[32mSuccessfully processed: 1\u001b[0m\n\u001b[31mFailed to process: 0\u001b[0m\n\nClassification Summary:\n\nOutliers:\n- <SANDBOX>/out/myd_111111_v01_sc.mp4\n\n\u001b[1mOrganizing Files...\u001b[0m\n"
 }
