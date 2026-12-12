@@ -1,0 +1,61 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/lists/list-qcinbox-fake?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/lists/list-qcqueue-fake/cards?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "PUT",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards/card-1?key=fake-trello-key&token=fake-trello-token&idList=list-qcinbox-fake&idBoard=board-qc-fake",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "PUT",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards/card-2?key=fake-trello-key&token=fake-trello-token&idList=list-qcinbox-fake&idBoard=board-qc-fake",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "PUT",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards/card-3?key=fake-trello-key&token=fake-trello-token&idList=list-qcinbox-fake&idBoard=board-qc-fake",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_qcqueue_mover",
+  "stderr": "",
+  "stdout": "Target list details: {'id': 'list-qcinbox-fake', 'idBoard': 'board-qc-fake', 'name': 'Inbox'}\nMoving 3 cards from the source list to the target list.\nCard card-1 moved successfully to list list-qcinbox-fake on board board-qc-fake.\nFailed to move card card-2 to list list-qcinbox-fake on board board-qc-fake: invalid value for idList\nCard card-3 moved successfully to list list-qcinbox-fake on board board-qc-fake.\n"
+}

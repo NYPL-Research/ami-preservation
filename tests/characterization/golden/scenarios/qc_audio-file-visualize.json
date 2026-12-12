@@ -1,0 +1,111 @@
+{
+  "args": [
+    "<SANDBOX>/one/myd_333333_v01f01_pm.wav",
+    "-o",
+    "<SANDBOX>/reports",
+    "-v"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/one/myd_333333_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/one/myd_333333_v01f01_pm.wav',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/one/myd_333333_v01f01_pm.wav',aphasemeter=video=0",
+        "-show_entries",
+        "frame_tags=lavfi.aphasemeter.phase",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/one/myd_333333_v01f01_pm.wav",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/one/myd_333333_v01f01_pm.wav",
+        "-af",
+        "silencedetect=n=-60.0dB:d=0.5",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/one/myd_333333_v01f01_pm.wav",
+        "-filter_complex",
+        "[0:a]asplit=3[a][b][c];[a]showwavespic=s=1920x540:split_channels=1:colors=<ADDR>|<ADDR>,format=rgba[wave];[b]showspectrumpic=s=1920x540:legend=1:mode=separate,format=rgba,scale=1920:540[spec];[c]avectorscope=s=400x400:rate=25:zoom=1:draw=line:rc=0:gc=200:bc=0,format=rgba,colorchannelmixer=aa=0.7[vec];[wave][spec]vstack=inputs=2[bg];[bg][vec]overlay=x=main_w-overlay_w-20:y=20",
+        "-frames:v",
+        "1",
+        "-y",
+        "<SANDBOX>/reports/<STAMP>_visualizations/myd_333333_v01f01_pm.png"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "reports/<STAMP>_visualizations/myd_333333_v01f01_pm.png": {
+      "size": "<VARIES>",
+      "status": "created"
+    },
+    "reports/audioqc_report_<STAMP>.csv": {
+      "content": "Filepath,Status,Warnings,Duration (s),Channels,Sample Rate,Bit Depth,Peak Level (dB),RMS Level (dB),LUFS Integrated,Crest Factor (dB),Phase Correlation,DC Offset Ch1,DC Offset Ch2,Spectral Centroid (Hz),Comparison File,Duration Diff (s)\n<SANDBOX>/one/myd_333333_v01f01_pm.wav,pass,,1.000,2,48000,24,-18.06,-21.07,-18.8,3.0,1.000,0.0007,0.0007,,,\n",
+      "size": 446,
+      "status": "created"
+    }
+  },
+  "module": "qc_audio",
+  "stderr": "",
+  "stdout": "Found 1 files to analyze\n[1/1] Analyzing: myd_333333_v01f01_pm.wav\n\n======================================================================\nAnalysis complete!\nTotal files analyzed: 1\nFiles with warnings: 0\nFailed analyses: 0\n\nReport saved to: <SANDBOX>/reports/audioqc_report_<STAMP>.csv\n======================================================================\n"
+}

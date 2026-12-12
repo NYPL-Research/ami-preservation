@@ -1,0 +1,37 @@
+{
+  "args": [
+    "-d",
+    "drive",
+    "-o",
+    "out.csv",
+    "--dry-run"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "isolyzer",
+        "drive/MDR000123/PreservationMasters/myd_567890_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "drive/MDR000123/PreservationMasters/mym_678901_a01_pm.aea"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediainfo_extractor",
+  "stderr": "<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/Mezzanines/myf_234567_v01_mz.mov\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/PreservationMasters/myd_123456_v01_pm.mkv\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/PreservationMasters/mya_345678_a01_pm.flac\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/PreservationMasters/myd_456789_v01_pm.iso\n<DATETIME> - INFO - Skipping hidden Mac file: drive/MDR000123/PreservationMasters/._myd_123456_v01_pm.mkv\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/PreservationMasters/myd_567890_v01_pm.iso\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/PreservationMasters/mym_678901_a01_pm.aea\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/EditMasters/mya_345678_a01_em.wav\n<DATETIME> - INFO - Adding file to processing list: drive/MDR000123/ServiceCopies/myd_123456_v01_sc.mp4\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/Mezzanines/myf_234567_v01_mz.mov\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/PreservationMasters/myd_123456_v01_pm.mkv\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/PreservationMasters/mya_345678_a01_pm.flac\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/PreservationMasters/myd_456789_v01_pm.iso\n<DATETIME> - ERROR - FileSystem element not found in Isolyzer output for file: drive/MDR000123/PreservationMasters/myd_567890_v01_pm.iso\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/PreservationMasters/myd_567890_v01_pm.iso\n<DATETIME> - ERROR - ffprobe failed for drive/MDR000123/PreservationMasters/mym_678901_a01_pm.aea: Command '['ffprobe', '-v', 'error', '-print_format', 'json', '-show_format', '-show_streams', 'drive/MDR000123/PreservationMasters/mym_678901_a01_pm.aea']' returned non-zero exit status 1.\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/PreservationMasters/mym_678901_a01_pm.aea\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/EditMasters/mya_345678_a01_em.wav\n<DATETIME> - INFO - Processed file data for: drive/MDR000123/ServiceCopies/myd_123456_v01_sc.mp4\n<DATETIME> - INFO - DRY RUN: Would have written 8 records to CSV at out.csv\n",
+  "stdout": ""
+}

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/empty"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "iso_scanner",
+  "stderr": "",
+  "stdout": "No .iso files found in '<SANDBOX>/empty' or its subdirectories.\n"
+}

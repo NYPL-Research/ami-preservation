@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-b",
+    "<SANDBOX>/bags/123456",
+    "<SANDBOX>/bags/678901",
+    "--metadata"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "validate_ami_bags",
+  "stderr": "<DATETIME> - INFO - Performing the following validations:\n    Checking Oxums,\n    Checking bag completeness,\n    Determining bag type,\n    Checking directory structure,\n    Checking filenames,\n    Validating JSON bag subtypes\n    Validating JSON metadata files\n\n<DATETIME> - INFO - To interpret log messages:\n    - WARNING: bag is valid but might have questionable features.\n    - ERROR: bag is out of spec and cannot be ingested.\n    - CRITICAL: script failure. Bag may be in or out of spec.\n    \n<DATETIME> - INFO - Checking 1 folder(s) in <SANDBOX>/bags/123456\n<DATETIME> - INFO - Checking: <SANDBOX>/bags/123456\n<DATETIME> - INFO - <SANDBOX>/bags/123456 successfully loaded as json video bag\n<DATETIME> - INFO - Checking: myd_123456_v01_pm.json\n<DATETIME> - INFO - Checking: myd_123456_v01_sc.json\n<DATETIME> - INFO - Checking 1 folder(s) in <SANDBOX>/bags/678901\n<DATETIME> - INFO - Checking: <SANDBOX>/bags/678901\n<DATETIME> - INFO - <SANDBOX>/bags/678901 successfully loaded as json video bag\n<DATETIME> - ERROR - Bag root out of spec: Unrecognized files or directories found in bag root: ['notes.txt']\n<DATETIME> - INFO - Checking: myd_678901_v01_pm.json\n<DATETIME> - ERROR - Invalid bag: <SANDBOX>/bags/678901\n<DATETIME> - INFO - Summary for directory: <SANDBOX>/bags/123456\n<DATETIME> - INFO - 1 of 1 bags fully ready\n<DATETIME> - INFO - Bags ready: 123456\n<DATETIME> - INFO - Summary for directory: <SANDBOX>/bags/678901\n<DATETIME> - INFO - 1 of 1 bags NOT ready for ingest\n<DATETIME> - INFO - Bags not ready: 678901\n",
+  "stdout": "Now checking bag: <SANDBOX>/bags/123456\nNow checking bag: <SANDBOX>/bags/678901\n\n\n"
+}

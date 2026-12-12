@@ -1,0 +1,28 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/nope.mkv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-version"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trim_colorbars",
+  "stderr": "<TIME>  ERROR     Path not found: <SANDBOX>/nope.mkv\n",
+  "stdout": ""
+}

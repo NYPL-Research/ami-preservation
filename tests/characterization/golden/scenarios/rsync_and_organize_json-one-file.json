@@ -1,0 +1,31 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rsync",
+        "-av",
+        "<SANDBOX>/src/bag/data/myd_123456_v01_pm.json",
+        "<SANDBOX>/dest/123"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/123/myd_123456_v01_pm.json": {
+      "content": "{\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_pm\"\n    }\n}",
+      "size": 68,
+      "status": "created"
+    }
+  },
+  "module": "rsync_and_organize_json",
+  "stderr": "",
+  "stdout": "sending incremental file list\nmyd_123456_v01_pm.json\n\nsent 194 bytes  received 35 bytes  <RATE>\ntotal size is 68  speedup is 0.30\n"
+}

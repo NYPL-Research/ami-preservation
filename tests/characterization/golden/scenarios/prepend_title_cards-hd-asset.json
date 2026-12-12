@@ -1,0 +1,84 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/in/myd_567890_v01_sc.mp4",
+    "--asset"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "<SANDBOX>/in/myd_567890_v01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-loop",
+        "1",
+        "-t",
+        "5.5",
+        "-i",
+        "<REPO>/title_cards/Title_Card_NYPL.png",
+        "-loop",
+        "1",
+        "-t",
+        "5.5",
+        "-i",
+        "<REPO>/title_cards/Title_Card_LPA.png",
+        "-i",
+        "<SANDBOX>/in/myd_567890_v01_sc.mp4",
+        "-f",
+        "lavfi",
+        "-t",
+        "5.5",
+        "-i",
+        "anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32",
+        "-f",
+        "lavfi",
+        "-t",
+        "5.5",
+        "-i",
+        "anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32",
+        "-filter_complex",
+        "[0:v]fps=29.97,scale=1440:1080,pad=1920:1080:240:0:black,setsar=1/1,fade=t=in:st=0:d=1:alpha=1[tmp0];[1:v]fps=29.97,scale=1440:1080,pad=1920:1080:240:0:black,setsar=1/1[tmp1];[tmp0][tmp1]xfade=transition=fade:duration=1:offset=4.5[tmp1merged];[2:v:0]fade=t=in:st=0:d=0.5,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=25:text='567890':x=10:y=10:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=20:text='%{pts\\:hms}':box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=h-th-10:fontcolor=white[main_processed];[tmp1merged][main_processed]concat=n=2:v=1:a=0[outv];[3:a:0]atrim=duration=5.5,asetpts=PTS-STARTPTS[silent_0_0];[4:a:0]atrim=duration=4.5,asetpts=PTS-STARTPTS[silent_0_1];[silent_0_0][silent_0_1]concat=n=2:v=0:a=1[silent_combined_0];[2:a:0]asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.5[main_audio_0];[silent_combined_0][main_audio_0]concat=n=2:v=0:a=1[outa0]",
+        "-map",
+        "[outv]",
+        "-map",
+        "[outa0]",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "21",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-ar",
+        "48000",
+        "-b:a",
+        "320k",
+        "<SANDBOX>/in/myd_567890_v01_sc_with_title.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "in/myd_567890_v01_sc_with_title.mp4": {
+      "size": 876889,
+      "status": "created"
+    }
+  },
+  "module": "prepend_title_cards",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, png_pipe, from '<REPO>/title_cards/Title_Card_NYPL.png':\n  Duration: N/A, bitrate: N/A\n  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 4096x3112, 25 fps, 25 tbr, 25 tbn\nInput #1, png_pipe, from '<REPO>/title_cards/Title_Card_LPA.png':\n  Duration: N/A, bitrate: N/A\n  Stream #1:0: Video: png, rgb24(pc, gbr/unknown/unknown), 4096x3112, 25 fps, 25 tbr, 25 tbn\nInput #2, mov,mp4,m4a,3gp,3g2,mj2, from '<SANDBOX>/in/myd_567890_v01_sc.mp4':\n  Metadata:\n    major_brand     : isom\n    minor_version   : 512\n    compatible_brands: isomiso2avc1mp41\n  Duration: <TIME>, start: 0.000000, bitrate: 6271 kb/s\n  Stream #2:0[0x1](und): Video: h264 (High) (avc1 / <ADDR>), yuv420p(progressive), 1920x1080 [SAR 1:1 DAR 16:9], 6121 kb/s, 29.97 fps, 29.97 tbr, 30k tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      vendor_id       : [0][0][0][0]\n      encoder         : Lavc libx264\n  Stream #2:1[0x2](und): Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 128 kb/s (default)\n    Metadata:\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\nInput #3, lavfi, from 'anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32':\n  Duration: N/A, start: 0.000000, bitrate: 3072 kb/s\n  Stream #3:0: Audio: pcm_s32le, 48000 Hz, stereo, s32, 3072 kb/s\nInput #4, lavfi, from 'anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32':\n  Duration: N/A, start: 0.000000, bitrate: 3072 kb/s\n  Stream #4:0: Audio: pcm_s32le, 48000 Hz, stereo, s32, 3072 kb/s\nStream mapping:\n  Stream #0:0 (png) -> fps:default\n  Stream #1:0 (png) -> fps:default\n  Stream #2:0 (h264) -> fade:default\n  Stream #2:1 (aac) -> asetpts:default\n  Stream #3:0 (pcm_s32le) -> atrim:default\n  Stream #4:0 (pcm_s32le) -> atrim:default\n  concat:out:v0 -> Stream #0:0 (libx264)\n  concat:out:a0 -> Stream #0:1 (aac)\nPress [q] to stop, [?] for help\n[swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv420p to gbrap.\n[libx264 @ <ADDR>] using SAR=1/1\n[libx264 @ <ADDR>] MB rate (8160000000) > level limit (16711680)\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 6.2, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/in/myd_567890_v01_sc_with_title.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 1920x1080 [SAR 1:1 DAR 16:9], q=2-31, 1000k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[out#0/mp4 @ <ADDR>] video:810KiB audio:32KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.750988%\n[libx264 @ <ADDR>] frame I:2     Avg QP:10.92  size: 14566\n[libx264 @ <ADDR>] frame P:99    Avg QP:12.44  size:  4767\n[libx264 @ <ADDR>] frame B:229   Avg QP:12.53  size:  1431\n[libx264 @ <ADDR>] consecutive B-frames:  6.4%  1.2%  6.4% 86.1%\n[libx264 @ <ADDR>] mb I  I16..4: 66.9% 29.4%  3.7%\n[libx264 @ <ADDR>] mb P  I16..4:  1.2%  5.7%  0.3%  P16..4:  1.3%  0.5%  0.4%  0.0%  0.0%    skip:90.5%\n[libx264 @ <ADDR>] mb B  I16..4:  0.3%  0.2%  0.0%  B16..8:  0.6%  0.1%  0.0%  direct: 1.0%  skip:97.7%  L0:50.0% L1:36.9% BI:13.1%\n[libx264 @ <ADDR>] 8x8 transform intra:63.9% inter:36.0%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 3.7% 5.6% 5.1% inter: 0.5% 1.1% 0.5%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 95%  3%  3%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 24% 35% 40%  0%  0%  0%  0%  0%  0%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 23% 20%  4%  4%  4%  5%  4%  3%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 91%  3%  6%  0%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:24.2% UV:7.1%\n[libx264 @ <ADDR>] ref P L0: 65.4% 11.2% 19.8%  3.3%  0.2%\n[libx264 @ <ADDR>] ref B L0: 68.0% 29.8%  2.2%\n[libx264 @ <ADDR>] ref B L1: 98.5%  1.5%\n[libx264 @ <ADDR>] kb/s:602.10\n[aac @ <ADDR>] Qavg: 65478.816\n",
+  "stdout": "Processing: <SANDBOX>/in/myd_567890_v01_sc.mp4\nVideo: 1920x1080 at 29.97 fps, SAR: 1:1, audio streams: 1\nRunning command:\nffmpeg -y -loop 1 -t 5.5 -i <REPO>/title_cards/Title_Card_NYPL.png -loop 1 -t 5.5 -i <REPO>/title_cards/Title_Card_LPA.png -i <SANDBOX>/in/myd_567890_v01_sc.mp4 -f lavfi -t 5.5 -i anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32 -f lavfi -t 5.5 -i anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32 -filter_complex [0:v]fps=<N>,scale=1440:1080,pad=1920:1080:240:0:black,setsar=1/1,fade=t=in:st=0:d=1:alpha=1[tmp0];[1:v]fps=<N>,scale=1440:1080,pad=1920:1080:240:0:black,setsar=1/1[tmp1];[tmp0][tmp1]xfade=transition=fade:duration=1:offset=4.5[tmp1merged];[2:v:0]fade=t=in:st=0:d=0.5,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=25:text='567890':x=10:y=10:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=20:text='%{pts\\:hms}':box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=h-th-10:fontcolor=white[main_processed];[tmp1merged][main_processed]concat=n=2:v=1:a=0[outv];[3:a:0]atrim=duration=5.5,asetpts=PTS-STARTPTS[silent_0_0];[4:a:0]atrim=duration=4.5,asetpts=PTS-STARTPTS[silent_0_1];[silent_0_0][silent_0_1]concat=n=2:v=0:a=1[silent_combined_0];[2:a:0]asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.5[main_audio_0];[silent_combined_0][main_audio_0]concat=n=2:v=0:a=1[outa0] -map [outv] -map [outa0] -c:v libx264 -crf 21 -pix_fmt yuv420p -c:a aac -ar 48000 -b:a 320k <SANDBOX>/in/myd_567890_v01_sc_with_title.mp4\nProcessed video file: <SANDBOX>/in/myd_567890_v01_sc_with_title.mp4\n"
+}

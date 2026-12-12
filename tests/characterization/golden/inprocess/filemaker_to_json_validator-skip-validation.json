@@ -1,0 +1,242 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch",
+    "-o",
+    "<SANDBOX>/json",
+    "--skip-json-validation",
+    "-v"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myh_300003_v01_pm.iso"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_pm.flac"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_pm.wav"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "axv_400004_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "scb_500005_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_pm.srt, myd_100001_v01_pm_es.vtt",
+        "myd_100001_v01_pm.mkv"
+      ],
+      "sql": "UPDATE tbl_metadata SET \"technical.timedTextFiles\" = ? WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_em.wav"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_sc.mp4"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "json/EditMasters/mym_200002_v01f01_em.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"mym_200002_v01f01_em.wav\",\n        \"fileRole\": \"em\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for mym_200002_v01f01_em.wav\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio optical disc\",\n            \"format\": \"CD-R\"\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\"\n        }\n    }\n}",
+      "size": 706,
+      "status": "created"
+    },
+    "json/PreservationMasters/myd_100001_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_100001_v01_pm.mkv\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for myd_100001_v01_pm.mkv\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\"\n        },\n        \"audioRecording\": {\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        },\n        \"timedTextFiles\": [\n            \"myd_100001_v01_pm.srt\",\n            \"myd_100001_v01_pm_es.vtt\"\n        ]\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\"\n        }\n    }\n}",
+      "size": 893,
+      "status": "created"
+    },
+    "json/PreservationMasters/myh_300003_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myh_300003_v01_pm.iso\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for myh_300003_v01_pm.iso\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video optical disc\",\n            \"format\": \"DVD\"\n        },\n        \"audioRecording\": {\n            \"numberOfAudioTracks\": 2\n        },\n        \"physicalDescription\": {\n            \"dataCapacity\": {\n                \"measure\": \"unknown\"\n            }\n        },\n        \"contentSpecifications\": {\n            \"regionCode\": 1\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\"\n        }\n    }\n}",
+      "size": 974,
+      "status": "created"
+    },
+    "json/PreservationMasters/mym_200002_v01f01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"mym_200002_v01f01_pm.wav\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for mym_200002_v01f01_pm.wav\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio grooved disc\",\n            \"format\": \"Lacquer disc\"\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\",\n            \"phonoCartridge\": {\n                \"stylusSize\": {\n                    \"measure\": \"2.5\"\n                }\n            }\n        },\n        \"phonoPreamp\": {\n            \"eqTurnover\": {\n                \"measure\": 0,\n                \"unit\": \"Hz\"\n            }\n        }\n    }\n}",
+      "size": 985,
+      "status": "created"
+    },
+    "json/PreservationMasters/scb_500005_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"scb_500005_v01_pm.mkv\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for scb_500005_v01_pm.mkv\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"mystery object\",\n            \"format\": \"unknown format\"\n        },\n        \"audioRecording\": {\n            \"numberOfAudioTracks\": 1\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\"\n        }\n    }\n}",
+      "size": 782,
+      "status": "created"
+    },
+    "json/ServiceCopies/myd_100001_v01_sc.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_100001_v01_sc.mp4\",\n        \"fileRole\": \"sc\",\n        \"schemaVersion\": \"2\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": 100001,\n        \"barcode\": \"33433000000001\",\n        \"title\": \"Title for myd_100001_v01_sc.mp4\",\n        \"divisionCode\": \"myd\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\"\n        },\n        \"audioRecording\": {\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"technical\": {\n        \"fileSize\": {\n            \"measure\": 1234567\n        },\n        \"durationMilli\": {\n            \"measure\": 3600000\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"model\": \"Fake Deck\"\n        }\n    }\n}",
+      "size": 778,
+      "status": "created"
+    }
+  },
+  "module": "filemaker_to_json_validator",
+  "stderr": "<DATETIME> - INFO - Connected to FileMaker at fm-prod.fake.invalid\n<DATETIME> - INFO - Found 8 media files to process\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = myh_300003_v01_pm.iso\n<DATETIME> - INFO - Wrote JSON for myh_300003_v01_pm.iso → <SANDBOX>/json/PreservationMasters/myh_300003_v01_pm.json\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = mym_200002_v01f01_pm.flac\n<DATETIME> - WARNING - No record found for mym_200002_v01f01_pm.flac\n<DATETIME> - INFO - No FM record for mym_200002_v01f01_pm.flac; retrying with mym_200002_v01f01_pm.wav\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = mym_200002_v01f01_pm.wav\n<DATETIME> - INFO - Wrote JSON for mym_200002_v01f01_pm.flac → <SANDBOX>/json/PreservationMasters/mym_200002_v01f01_pm.json\n<DATETIME> - WARNING - Could not parse random.mkv; skipping\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = axv_400004_v01_pm.mkv\n<DATETIME> - WARNING - No record found for axv_400004_v01_pm.mkv\n<DATETIME> - ERROR - No FileMaker record for axv_400004_v01_pm.mkv; skipping\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = scb_500005_v01_pm.mkv\n<DATETIME> - INFO - Wrote JSON for scb_500005_v01_pm.mkv → <SANDBOX>/json/PreservationMasters/scb_500005_v01_pm.json\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = myd_100001_v01_pm.mkv\n<DATETIME> - INFO - Wrote JSON for myd_100001_v01_pm.mkv → <SANDBOX>/json/PreservationMasters/myd_100001_v01_pm.json\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = mym_200002_v01f01_em.wav\n<DATETIME> - INFO - Wrote JSON for mym_200002_v01f01_em.wav → <SANDBOX>/json/EditMasters/mym_200002_v01f01_em.json\n<DATETIME> - DEBUG - Fetching record with asset.referenceFilename = myd_100001_v01_sc.mp4\n<DATETIME> - INFO - Wrote JSON for myd_100001_v01_sc.mp4 → <SANDBOX>/json/ServiceCopies/myd_100001_v01_sc.json\n<DATETIME> - INFO - Successfully exported 6/8 JSON files\n",
+  "stdout": ""
+}

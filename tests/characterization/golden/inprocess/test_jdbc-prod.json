@@ -1,0 +1,27 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "test_jdbc",
+  "stderr": "",
+  "stdout": "Connecting to production server:\nServer IP: fm-prod.fake.invalid\nDatabase Name: FAKE_AMIDB\nUsername: fake_jdbc_user\nPassword: <hidden>\nJDBC Path: <SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar\nConnection to production server successful!\n"
+}

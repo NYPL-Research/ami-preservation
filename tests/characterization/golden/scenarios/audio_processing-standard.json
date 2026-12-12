@@ -1,0 +1,191 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_123456",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_123456/myd_123456_v01f01_em.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_123456/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_123456/myd_123456_v01f01_pm.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_123456/myd_123456_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_123456/sub/myd_123456_v01f02_em.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_123456/myd_123456_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_123456/sub/myd_123456_v01f02_pm.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_123456/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "48000",
+        "<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "48000",
+        "<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac": {
+      "size": 52505,
+      "status": "created"
+    },
+    "dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac": {
+      "size": 23018,
+      "status": "created"
+    },
+    "dest/myd_123456/PreservationMasters/myd_123456_v01f01.csv": {
+      "content": "track,title\n1,one\n",
+      "size": 18,
+      "status": "created"
+    },
+    "dest/myd_123456/PreservationMasters/myd_123456_v01f01.cue": {
+      "content": "FILE \"x.wav\" WAVE\n  TRACK 01 AUDIO\n",
+      "size": 35,
+      "status": "created"
+    },
+    "dest/myd_123456/PreservationMasters/myd_123456_v01f01_pm.flac": {
+      "size": 51194,
+      "status": "created"
+    },
+    "dest/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac": {
+      "size": 23018,
+      "status": "created"
+    },
+    "dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.mp4": {
+      "size": 45466,
+      "status": "created"
+    },
+    "dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.mp4": {
+      "size": 20804,
+      "status": "created"
+    }
+  },
+  "module": "audio_processing",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_123456\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 3, EM WAV: 2, PM FLAC: 0, EM FLAC: 0, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f01_pm.flac\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f02_pm.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f01_em.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f02_em.flac\n<DATETIME> - INFO - Copied CUE file: myd_123456_v01f01.cue\n<DATETIME> - INFO - Copied CSV file: myd_123456_v01f01.csv\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 2, EM FLAC: 2, Service Copies: 2\n<DATETIME> - INFO - Processing completed successfully!\n",
+  "stdout": ""
+}

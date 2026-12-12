@@ -1,0 +1,90 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos",
+    "-o",
+    "<SANDBOX>/out",
+    "-s"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mkvmerge",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "hdiutil",
+        "attach",
+        "<SANDBOX>/isos/myd_111111_v01_pm.iso",
+        "-mountpoint",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a",
+        "-show_entries",
+        "stream=channel_layout",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_1.VOB"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VIDEO_TS.BUP": {
+      "size": 6144,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VIDEO_TS.IFO": {
+      "size": 6144,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_0.BUP": {
+      "size": 12288,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_0.IFO": {
+      "size": 12288,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_1.VOB": {
+      "size": 149504,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_2.VOB": {
+      "size": 149504,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_0.BUP": {
+      "size": 12288,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_0.IFO": {
+      "size": 12288,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_1.VOB": {
+      "size": 149504,
+      "status": "created"
+    },
+    "home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_2.VOB": {
+      "size": 149504,
+      "status": "created"
+    }
+  },
+  "module": "iso_transcoder_cat_mkvmerge",
+  "stderr": "INFO: Transcoding VOB files from <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounting ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounted ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso at <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Transcoding VOB file <SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_1.VOB to <SANDBOX>/out/myd_111111_v01f01r01_sc.mp4\nERROR: local variable 'tmp_vob_file' referenced before assignment\nERROR: No MP4 files were created for ISO: <SANDBOX>/isos/myd_111111_v01_pm.iso\n",
+  "stdout": "\n\u001b[1mProcessing Summary:\u001b[0m\n\u001b[36mTotal ISOs processed: 1\u001b[0m\n\u001b[32mSuccessfully processed: 0\u001b[0m\n\u001b[31mFailed to process (try again with sudo): 1\u001b[0m\n\n\u001b[31mList of failed ISOs:\u001b[0m\n - <SANDBOX>/isos/myd_111111_v01_pm.iso\n"
+}

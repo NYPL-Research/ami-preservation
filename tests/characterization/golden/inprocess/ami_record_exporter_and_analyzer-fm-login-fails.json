@@ -1,0 +1,40 @@
+{
+  "args": [
+    "-u",
+    "fake_fm_user",
+    "-p",
+    "fake_fm_password",
+    "-i",
+    "<SANDBOX>/ids.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_FMDB",
+      "kwargs": {},
+      "layout": "fake_layout",
+      "op": "Server",
+      "password": "fake_fm_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_fm_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "op": "logout",
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_record_exporter_and_analyzer",
+  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - ERROR - Failed to connect to Filemaker server: FileMaker Server returned error 212, Invalid user account and/or password; please try again\n<DATETIME> - __main__ - ERROR - Failed to connect to FileMaker database\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stdout": ""
+}

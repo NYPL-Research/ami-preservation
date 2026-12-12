@@ -1,0 +1,26 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        null
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "duplicate_filemaker_records",
+  "stderr": "Connecting to the production server.\nFailed to connect to the database: fake: login failed\n",
+  "stdout": ""
+}

@@ -1,0 +1,45 @@
+{
+  "args": [
+    "-b",
+    "fake-bucket",
+    "-o",
+    "<SANDBOX>/objects.csv"
+  ],
+  "calls": [
+    {
+      "kwargs": {},
+      "op": "boto3.client",
+      "service": "s3",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {
+        "Bucket": "fake-bucket"
+      },
+      "op": "s3.list_objects_v2",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {
+        "Bucket": "fake-bucket",
+        "ContinuationToken": "tok-2"
+      },
+      "op": "s3.list_objects_v2",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "objects.csv": {
+      "content": "Key,LastModified,Size\na_100001_v01_sc.mp4,<DATETIME>,10\na_100001_v01_sc.json,<DATETIME>,2\n\"b,with,commas.mp4\",<DATETIME>,3\n",
+      "size": 172,
+      "status": "created"
+    }
+  },
+  "module": "export_s3_to_csv",
+  "stderr": "",
+  "stdout": "Export complete! 3 files written to <SANDBOX>/objects.csv\n"
+}

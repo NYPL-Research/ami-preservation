@@ -1,0 +1,23 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "digitization_performance_tracker",
+  "stderr": "",
+  "stdout": "Failed to connect or execute query: fake: connection refused\nNo data retrieved from the FileMaker database. Please check your network connection or host settings.\n"
+}

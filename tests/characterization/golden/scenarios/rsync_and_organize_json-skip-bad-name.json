@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "rsync_and_organize_json",
+  "stderr": "",
+  "stdout": "Skipping file <SANDBOX>/src/notes.json as it does not meet the expected format.\n"
+}

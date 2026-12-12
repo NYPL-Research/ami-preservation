@@ -1,0 +1,10 @@
+{
+  "args": [],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "prepend_title_cards",
+  "stderr": "",
+  "stdout": "usage: prepend_title_cards.py [-h] [-f FILE] [-d DIRECTORY] [-a]\n\nPrepend title card(s) to a video file.\n\noptions:\n  -h, --help            show this help message and exit\n  -f FILE, --file FILE  Path to the video file.\n  -d DIRECTORY, --directory DIRECTORY\n                        Path to a directory containing video files.\n  -a, --asset           Extract asset ID from the filename and overlay\n                        drawtext (asset ID and timecode).\n"
+}

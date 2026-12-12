@@ -2,6 +2,6 @@
   "commands": [],
   "exit_code": 1,
   "files_written": {},
-  "stderr": "Traceback (most recent call last):\n  File \"<HOME>/.pyenv/versions/3.10.3/lib/python3.10/runpy.py\", line 196, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"<HOME>/.pyenv/versions/3.10.3/lib/python3.10/runpy.py\", line 86, in _run_code\n    exec(code, run_globals)\n  File \"ami_scripts/prsv_list_ids.py\", line <N>, in <module>\n    from prsv_download import PreservicaClient, load_credentials, PreservicaError\nModuleNotFoundError: No module named 'prsv_download'\n",
+  "stderr": "Traceback (most recent call last):\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_code\n    exec(code, run_globals)\n  File \"ami_scripts/prsv_list_ids.py\", line <N>, in <module>\n    from prsv_download import PreservicaClient, load_credentials, PreservicaError\nModuleNotFoundError: No module named 'prsv_download'\n",
   "stdout": ""
 }

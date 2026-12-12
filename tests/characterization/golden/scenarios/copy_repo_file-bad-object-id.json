@@ -1,0 +1,19 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/assets.csv",
+    "-r",
+    "<SANDBOX>/repo",
+    "-d",
+    "<SANDBOX>/dest",
+    "-i",
+    "ncow 421"
+  ],
+  "commands": [],
+  "exit_code": 2,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_repo_file",
+  "stderr": "usage: copy_repo_file.py [-h] [-i OBJECT] [-a ASSETS] [--uuid UUID] [-r REPO]\n                         [-s] [-d DESTINATION]\ncopy_repo_file.py: error: argument -i/--object: Object ID must have no spaces e.g. ncow 421: ncow 421\n",
+  "stdout": ""
+}

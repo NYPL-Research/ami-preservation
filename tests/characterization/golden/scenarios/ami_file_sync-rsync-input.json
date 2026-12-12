@@ -1,0 +1,52 @@
+{
+  "args": [
+    "-p",
+    "<SANDBOX>/paths.csv",
+    "-d",
+    "<SANDBOX>/dest",
+    "-i",
+    "<SANDBOX>/ids.csv",
+    "-m",
+    "rsync",
+    "-f",
+    "flac",
+    "mp4"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rsync",
+        "-rtv",
+        "--progress",
+        "<SANDBOX>/repo/123456/data/PreservationMasters/myd_123456_v01_pm.flac",
+        "<SANDBOX>/dest"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "rsync",
+        "-rtv",
+        "--progress",
+        "<SANDBOX>/repo/234567/data/ServiceCopies/myd_234567_v01_sc.mp4",
+        "<SANDBOX>/dest"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_123456_v01_pm.flac": {
+      "size": 35,
+      "status": "created"
+    },
+    "dest/myd_234567_v01_sc.mp4": {
+      "size": 34,
+      "status": "created"
+    }
+  },
+  "module": "ami_file_sync",
+  "stderr": "",
+  "stdout": "sending incremental file list\nmyd_123456_v01_pm.flac\n\n             35 100%    <RATE>    <TIME>  \n             35 100%    <RATE>    <TIME> (xfr#1, to-chk=0/1)\n\nsent 136 bytes  received 35 bytes  <RATE>\ntotal size is 35  speedup is 0.20\nsending incremental file list\nmyd_234567_v01_sc.mp4\n\n             34 100%    <RATE>    <TIME>  \n             34 100%    <RATE>    <TIME> (xfr#1, to-chk=0/1)\n\nsent 134 bytes  received 35 bytes  <RATE>\ntotal size is 34  speedup is 0.20\n"
+}

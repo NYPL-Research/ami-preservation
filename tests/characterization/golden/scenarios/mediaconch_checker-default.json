@@ -1,0 +1,56 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/bags",
+    "-p",
+    "<REPO>/ami_scripts/MediaconchPolicies"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_PM.xml",
+        "<SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_SC.xml",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_checker",
+  "stderr": "ERROR - \u001b[1mJSON invalid\u001b[0m: <SANDBOX>/bags/456789/data/EditMasters/myd_456789_v01_em.flac\nERROR - \u001b[1mJSON not found\u001b[0m: <SANDBOX>/bags/456789/data/PreservationMasters/myd_456789_v01_pm.flac\n",
+  "stdout": "\nSearching for AMI assets...\n\nAnalyzing JSONs...\n\nAssigning MediaConch policies for eligible assets...\nINFO - \u001b[1mineligible assets will be skipped\u001b[0m (no policy for the following type/format/role combos):\n\n\u001b[1mdata optical disc -- CD-ROM -- pm (policy = None)\u001b[0m:\n<SANDBOX>/bags/345678/data/PreservationMasters/myd_345678_v01_pm.mkv\n\nRunning MediaConch commands in subprocess...\nResults:\n\n\u001b[1maudio reel analog -- quarter-inch open-reel audio -- em (policy = 2024_audio_analog.xml)\u001b[0m:\nfail! <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac\n   --  fail: [and] 2024_audio_analog\n   --    fail: Audio/BitDepth is 24 [actual = 16]\n   --    fail: Audio/SamplingRate is 96000 [actual = 48000]\n\n\u001b[1maudio reel analog -- quarter-inch open-reel audio -- pm (policy = 2024_audio_analog.xml)\u001b[0m:\nfail! <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac\n   --  fail: [and] 2024_audio_analog\n   --    fail: Audio/BitDepth is 24 [actual = 16]\n\n\u001b[1mvideo cassette analog -- VHS -- pm (policy = 2024_video_PM.xml)\u001b[0m:\nfail! <SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv\n   --  fail: [and] 2024_video_PM\n   --    fail: Audio/Format is FLAC [actual = PCM]\n   --    fail: general unique id exists\n   --    fail: mmt: SegmentUID is present?\n   --    fail: Video/Format_Settings_SliceCount is 24 [actual = 4]\n   --    fail: Video/transfer_characteristics is BT.709\n   --    fail: [or] NTSC or PAL specs\n   --      fail: [and] NTSC specs\n   --        fail: Video/colour_primaries is BT.601 NTSC\n   --        fail: Video/matrix_coefficients is BT.601\n   --      fail: [and] PAL specs\n   --        fail: Video/colour_primaries is BT.601 PAL\n   --        fail: Video/FrameRate is 25.000 [actual = 29.970]\n   --        fail: Video/Height is 576 [actual = 486]\n   --        fail: Video/matrix_coefficients is BT.470 System B/G\n   --        fail: Video/ScanOrder is TFF [actual = BFF]\n   --        fail: Video/Standard is PAL [actual = NTSC]\n   --        fail: [or] PAL DAR + PAR (various settings)\n   --          fail: [and] PAL DAR + PAR: old 4:3 settings\n   --            fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.067 [actual = 0.909]\n   --          fail: [and] PAL DAR + PAR: new 4:3 settings\n   --            fail: Video/DisplayAspectRatio is 1.364 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.091 [actual = 0.909]\n   --          fail: [and] PAL DAR + PAR: new 16:9 settings\n   --            fail: Video/DisplayAspectRatio is 1.818 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.455 [actual = 0.909]\n\n\u001b[1mvideo cassette analog -- VHS -- sc (policy = 2024_video_SC.xml)\u001b[0m:\nfail! <SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4\n   --  fail: [and] 2024_video_SC\n   --    fail: Video/colour_range is Limited\n\n\nSummary for <SANDBOX>/bags:\n\n7 AMI assets found and sorted for MediaConch eligibility:\n\t4 eligible\n\t1 ineligible\n\t2 problems encountered during sorting: see ERRORs logged above\n\n4 MediaConch checks run for eligible assets:\n\t0 pass\n\t0 info\n\t0 warn\n\t4 fail\n\n"
+}

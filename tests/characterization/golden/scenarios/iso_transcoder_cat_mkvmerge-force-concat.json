@@ -1,0 +1,116 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos",
+    "-o",
+    "<SANDBOX>/out",
+    "-f"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mkvmerge",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "hdiutil",
+        "attach",
+        "<SANDBOX>/isos/myd_111111_v01_pm.iso",
+        "-mountpoint",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "cat",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_1.VOB",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_01_2.VOB",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_1.VOB",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0/VIDEO_TS/VTS_02_2.VOB"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a",
+        "-show_entries",
+        "stream=channel_layout",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/tmp/<TMPNAME>.vob"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height",
+        "-of",
+        "csv=s=x:p=0",
+        "<SANDBOX>/tmp/<TMPNAME>.vob"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>.vob",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "idet,bwdif=1",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320000",
+        "-ar",
+        "48000",
+        "<SANDBOX>/out/myd_111111_v01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "hdiutil",
+        "detach",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/myd_111111_v01_sc.mp4": {
+      "size": 284323,
+      "status": "created"
+    },
+    "tmp/<TMPNAME>.vob": {
+      "size": 598016,
+      "status": "created"
+    }
+  },
+  "module": "iso_transcoder_cat_mkvmerge",
+  "stderr": "INFO: Transcoding VOB files from <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounting ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounted ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso at <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Concatenating VOB files to <SANDBOX>/tmp/<TMPNAME>.vob\nINFO: Transcoding concatenated VOB file to <SANDBOX>/out/myd_111111_v01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, mpeg, from '<SANDBOX>/tmp/<TMPNAME>.vob':\n  Duration: <TIME>, start: 0.528033, bitrate: 9344 kb/s\n  Stream #0:0[0x1bf]: Data: dvd_nav_packet, start 0.533367\n  Stream #0:1[0x1e0]: Video: mpeg2video (Main), yuv420p(tv, progressive), 720x480 [SAR 32:27 DAR 16:9], 29.97 fps, 29.97 tbr, 90k tbn, start 0.533367\n    Side data:\n      cpb: bitrate max/min/avg: 9000000/0/0 buffer size: 1835008 vbv_delay: N/A\n  Stream #0:2[0x80]: Audio: ac3, 48000 Hz, mono, fltp, 448 kb/s, start 0.528033\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:1 -> #0:0 (mpeg2video (native) -> h264 (libx264))\n  Stream #0:2 -> #0:1 (ac3 (native) -> aac (native))\nPress [q] to stop, [?] for help\n[aac @ <ADDR>] Too many bits 6826.666667 > 6144 per frame requested, clamping to max\n[aist#0:2/ac3 @ <ADDR>] timestamp discontinuity (stream id=128): -480000, new offset= 480000\n[libx264 @ <ADDR>] using SAR=32/27\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.1, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/out/myd_111111_v01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 720x480 [SAR 32:27 DAR 16:9], q=2-31, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, mono, fltp, 288 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[aac @ <ADDR>] Queue input is backward in time\n[aost#0:1/aac @ <ADDR>] Non-monotonic DTS; previous: 23552, current: 23040; changing to 23553. This may result in incorrect timestamps in the output file.\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:    30 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:    28 BFF:     0 Progressive:     2 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:    30 BFF:     0 Progressive:     0 Undetermined:     0\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:255KiB audio:20KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.087590%\n[libx264 @ <ADDR>] frame I:1     Avg QP:18.34  size: 11608\n[libx264 @ <ADDR>] frame P:15    Avg QP:22.09  size:  5970\n[libx264 @ <ADDR>] frame B:44    Avg QP:29.26  size:  3618\n[libx264 @ <ADDR>] consecutive B-frames:  1.7%  0.0%  5.0% 93.3%\n[libx264 @ <ADDR>] mb I  I16..4: 21.0% 74.1%  4.9%\n[libx264 @ <ADDR>] mb P  I16..4:  1.7%  3.5%  0.8%  P16..4: 13.0%  5.5%  3.3%  0.0%  0.0%    skip:72.3%\n[libx264 @ <ADDR>] mb B  I16..4:  0.1%  0.2%  0.0%  B16..8: 13.9%  2.2%  0.5%  direct: 3.4%  skip:79.7%  L0:56.8% L1:35.6% BI: 7.5%\n[libx264 @ <ADDR>] 8x8 transform intra:67.3% inter:38.8%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 12.3% 27.8% 25.2% inter: 4.7% 14.0% 12.4%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 65% 32%  3%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 34% 18% 43%  1%  1%  0%  2%  0%  1%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 36% 33% 16%  2%  1%  2%  8%  2%  1%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 62% 19% 18%  1%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 51.9%  6.3% 25.8% 16.0%\n[libx264 @ <ADDR>] ref B L0: 84.4% 12.1%  3.6%\n[libx264 @ <ADDR>] ref B L1: 95.4%  4.6%\n[libx264 @ <ADDR>] kb/s:2080.70\n[aac @ <ADDR>] Qavg: 60734.711\nINFO: Unmounting <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Attempting to unmount <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Unmounted and removed mount point: <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: 1 MP4 files were created for ISO: <SANDBOX>/isos/myd_111111_v01_pm.iso\n",
+  "stdout": "\n\u001b[1mProcessing Summary:\u001b[0m\n\u001b[36mTotal ISOs processed: 1\u001b[0m\n\u001b[32mSuccessfully processed: 1\u001b[0m\n\u001b[31mFailed to process (try again with sudo): 0\u001b[0m\n"
+}

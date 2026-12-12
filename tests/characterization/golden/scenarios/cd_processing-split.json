@@ -1,0 +1,165 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/batch/PreservationMasters",
+    "-s"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "shnsplit",
+        "-f",
+        "<SANDBOX>/batch/PreservationMasters/myd_123456_v01f01_pm.cue",
+        "-o",
+        "wav",
+        "-t",
+        "Track%n",
+        "-d",
+        "<SANDBOX>/batch/Processed_Split/123456",
+        "<SANDBOX>/batch/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "shnsplit",
+        "-f",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.cue",
+        "-o",
+        "flac",
+        "-t",
+        "Track%n",
+        "-d",
+        "<SANDBOX>/batch/Processed_Split/234567",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-c",
+        "-d",
+        "-s",
+        "<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-s",
+        "-o",
+        "<SANDBOX>/batch/Processed_Split/234567/Track01.flac",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "-s",
+        "-o",
+        "<SANDBOX>/batch/Processed_Split/234567/Track02.flac",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "batch/Processed_Split/123456/Track01.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "batch/Processed_Split/123456/Track02.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "batch/Processed_Split/123456/Track03.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "batch/Processed_Split/123456/myd_123456_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"One\"\n    PERFORMER \"A\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Two\"\n    PERFORMER \"A\"\n    INDEX 01 00:01:00\n  TRACK 03 AUDIO\n    TITLE \"Three\"\n    PERFORMER \"A\"\n    INDEX 01 00:02:00\n",
+      "size": 280,
+      "status": "created"
+    },
+    "batch/Processed_Split/234567/Track01.flac": {
+      "size": 21309,
+      "status": "created"
+    },
+    "batch/Processed_Split/234567/Track02.flac": {
+      "size": 21309,
+      "status": "created"
+    },
+    "batch/Processed_Split/234567/myd_234567_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"One\"\n    PERFORMER \"B\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Two\"\n    PERFORMER \"B\"\n    INDEX 01 00:01:00\n",
+      "size": 205,
+      "status": "created"
+    },
+    "batch/Processed_Split/345678/Track01.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "batch/Processed_Split/345678/myd_345678_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Only\"\n    PERFORMER \"C\"\n    INDEX 01 00:00:00\n",
+      "size": 133,
+      "status": "created"
+    }
+  },
+  "module": "cd_processing",
+  "stderr": "shnsplit: warning: discarding initial zero-valued split point\nshnsplit: warning: file 1 will be too short to be burned\nshnsplit: warning: file 2 will be too short to be burned\nshnsplit: warning: file 3 will be too short to be burned\nSplitting [<SANDBOX>/batch/PreservationMasters/myd_123456_v01f01_pm.wav] (0:03.00) --> [<SANDBOX>/batch/Processed_Split/123456/Track01.wav] (0:01.00) :   0% \b\b\b\b\b100% OK\nSplitting [<SANDBOX>/batch/PreservationMasters/myd_123456_v01f01_pm.wav] (0:03.00) --> [<SANDBOX>/batch/Processed_Split/123456/Track02.wav] (0:01.00) :   0% \b\b\b\b\b100% OK\nSplitting [<SANDBOX>/batch/PreservationMasters/myd_123456_v01f01_pm.wav] (0:03.00) --> [<SANDBOX>/batch/Processed_Split/123456/Track03.wav] (0:01.00) :   0% \b\b\b\b\b100% OK\nshnsplit: warning: discarding initial zero-valued split point\nshnsplit: warning: file 1 will be too short to be burned\nshnsplit: warning: file 2 will be too short to be burned\nSplitting [<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac] (0:02.00) --> [<SANDBOX>/batch/Processed_Split/234567/Track01.flac] (0:01.00) :   0% \b\b\b\b\b100% OK\nSplitting [<SANDBOX>/batch/PreservationMasters/myd_234567_v01f01_pm.flac] (0:02.00) --> [<SANDBOX>/batch/Processed_Split/234567/Track02.flac] (0:01.00) :   0% \b\b\b\b\b100% OK\n",
+  "stdout": "Split myd_123456_v01f01_pm.wav → <SANDBOX>/batch/Processed_Split/123456\nSplit myd_234567_v01f01_pm.flac → <SANDBOX>/batch/Processed_Split/234567\nCopied single‑track myd_345678_v01f01_pm.wav → <SANDBOX>/batch/Processed_Split/345678/Track01.wav\nMissing CUE for myd_456789_v01f01_pm.wav, skipping.\nSkipping noid_pm.wav: no 6‑digit ID in filename.\nAll done (split mode).\n"
+}

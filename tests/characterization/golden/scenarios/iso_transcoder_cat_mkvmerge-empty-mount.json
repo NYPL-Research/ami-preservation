@@ -1,0 +1,39 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mkvmerge",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "hdiutil",
+        "attach",
+        "<SANDBOX>/isos/myd_111111_v01_pm.iso",
+        "-mountpoint",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "hdiutil",
+        "detach",
+        "<SANDBOX>/home/iso_mounts/ISO_Volume_0"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "iso_transcoder_cat_mkvmerge",
+  "stderr": "INFO: Transcoding VOB files from <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounting ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso\nINFO: Mounted ISO image <SANDBOX>/isos/myd_111111_v01_pm.iso at <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Unmounting <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Attempting to unmount <SANDBOX>/home/iso_mounts/ISO_Volume_0\nINFO: Unmounted and removed mount point: <SANDBOX>/home/iso_mounts/ISO_Volume_0\nERROR: No MP4 files were created for ISO: <SANDBOX>/isos/myd_111111_v01_pm.iso\n",
+  "stdout": "\n\u001b[1mProcessing Summary:\u001b[0m\n\u001b[36mTotal ISOs processed: 1\u001b[0m\n\u001b[32mSuccessfully processed: 0\u001b[0m\n\u001b[31mFailed to process (try again with sudo): 1\u001b[0m\n\n\u001b[31mList of failed ISOs:\u001b[0m\n - <SANDBOX>/isos/myd_111111_v01_pm.iso\n"
+}

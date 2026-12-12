@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "create_object_bags",
+  "stderr": "<DATETIME> - INFO - Scanning for files in: <SANDBOX>/batch\n<DATETIME> - INFO - Found 0 files to process.\n<DATETIME> - INFO - No files found to process. Exiting.\n",
+  "stdout": ""
+}

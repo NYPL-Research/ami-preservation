@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/a"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mkv_conformance_checker",
+  "stderr": "",
+  "stdout": "\n=== Summary Report ===\nPassed files: 0\n\nFailed files: 0\n"
+}

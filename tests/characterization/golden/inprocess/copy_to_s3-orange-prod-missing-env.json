@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "--orange-prod"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_to_s3",
+  "stderr": "",
+  "stdout": "\n[ERROR] Orange Logic PROD credentials/bucket not found in environment.\nEnsure ORANGE_ACCESS_KEY_PROD, ORANGE_SECRET_KEY_PROD, and ORANGE_BUCKET_PROD are set.\n"
+}

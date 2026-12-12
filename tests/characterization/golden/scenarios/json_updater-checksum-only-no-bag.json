@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/jsons",
+    "-c"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "json_updater",
+  "stderr": "ERROR:root:Manifest file not found.\nERROR:root:Data directory does not exist in the bag.\nERROR:root:Tagmanifest file not found.\n",
+  "stdout": ""
+}

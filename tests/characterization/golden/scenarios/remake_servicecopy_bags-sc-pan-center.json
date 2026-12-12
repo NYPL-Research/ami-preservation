@@ -1,0 +1,119 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "--source",
+    "sc",
+    "-p",
+    "center"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-t",
+        "120",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-t",
+        "120",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4",
+        "-map",
+        "0:v",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "setdar=16/9",
+        "-filter_complex",
+        "[0:1]pan=stereo|c0=c0|c1=c1[outa0]",
+        "-map",
+        "[outa0]",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.temp.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "bags/bag1/bag-info.txt": {
+      "content": "Bag-Software-Agent: fixture\nBagging-Date: <DATE>\nPayload-Oxum: 178304.1\n",
+      "size": 76,
+      "status": "changed"
+    },
+    "bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4": {
+      "size": 178304,
+      "status": "changed"
+    },
+    "bags/bag1/manifest-md5.txt": {
+      "content": "2459386505c922f63619683f4a62ec82 data/ServiceCopies/myh_123456_v01_sc.mp4\n",
+      "size": 74,
+      "status": "changed"
+    },
+    "bags/bag1/tagmanifest-md5.txt": {
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n67d3c9b5d4ba211e2df9f734ff72c2cc  manifest-md5.txt\n",
+      "size": 142,
+      "status": "changed"
+    }
+  },
+  "module": "remake_servicecopy_bags",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Re-transcoding SC file: myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Analyzing audio stream: 1\n<DATETIME> - INFO - Stream 1 - Left: -21.1dB, Right: -21.1dB\n<DATETIME> - INFO - Stream 1: Balanced audio. No panning.\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Calculated Payload-Oxum: 178304.1\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stdout": ""
+}

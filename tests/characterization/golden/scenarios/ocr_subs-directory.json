@@ -1,0 +1,117 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/mkvs"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mkvmerge",
+        "-J",
+        "<SANDBOX>/mkvs/myd_111111_v01f01r01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/mkvs/myd_111111_v01f01r01_pm.mkv",
+        "tracks",
+        "2:<SANDBOX>/tmp/<TMPNAME>/sub_2.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.idx",
+        "-o",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvmerge",
+        "-J",
+        "<SANDBOX>/mkvs/myd_222222_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/mkvs/myd_222222_v01_pm.mkv",
+        "tracks",
+        "2:<SANDBOX>/tmp/<TMPNAME>/sub_2.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.idx",
+        "-o",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/mkvs/myd_222222_v01_pm.mkv",
+        "tracks",
+        "3:<SANDBOX>/tmp/<TMPNAME>/sub_3.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_3.idx",
+        "-o",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_3.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvmerge",
+        "-J",
+        "<SANDBOX>/mkvs/myd_333333_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "mkvs/myd_111111_v01f01r01_eng_1.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    },
+    "mkvs/myd_222222_v01_eng.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    },
+    "mkvs/myd_222222_v01_fre.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    }
+  },
+  "module": "ocr_subs",
+  "stderr": "INFO: Probing: myd_111111_v01f01r01_pm.mkv\nINFO: [myd_111111_v01f01r01_pm.mkv] Extracting Subtitle Track ID 2 (Lang: eng)\nINFO: [myd_111111_v01f01r01_pm.mkv] Running Apple Native OCR on Track 2... (This may take a minute)\nINFO: Success -> Created: myd_111111_v01f01r01_eng_1.srt\nINFO: Probing: myd_222222_v01_pm.mkv\nINFO: [myd_222222_v01_pm.mkv] Extracting Subtitle Track ID 2 (Lang: eng)\nINFO: [myd_222222_v01_pm.mkv] Running Apple Native OCR on Track 2... (This may take a minute)\nINFO: Success -> Created: myd_222222_v01_eng.srt\nINFO: [myd_222222_v01_pm.mkv] Extracting Subtitle Track ID 3 (Lang: fre)\nINFO: [myd_222222_v01_pm.mkv] Running Apple Native OCR on Track 3... (This may take a minute)\nINFO: Success -> Created: myd_222222_v01_fre.srt\nINFO: Probing: myd_333333_v01_pm.mkv\nINFO: No usable VobSub tracks found in myd_333333_v01_pm.mkv. Skipping.\n----------------------------------------\n",
+  "stdout": "----------------------------------------\n----------------------------------------\n"
+}

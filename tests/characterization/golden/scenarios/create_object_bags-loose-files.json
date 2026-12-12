@@ -1,0 +1,141 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [
+    "batch/more/myd_234567_v01_em.flac",
+    "batch/more/myd_234567_v01_em.json",
+    "batch/more/myd_234567_v01_pm.flac",
+    "batch/more/myd_234567_v01_pm.json",
+    "batch/myd_123456_v01_assetfront.jpg",
+    "batch/myd_123456_v01_pm.framemd5",
+    "batch/myd_123456_v01_pm.json",
+    "batch/myd_123456_v01_pm.mkv",
+    "batch/myd_123456_v01_sc.json",
+    "batch/myd_123456_v01_sc.mp4",
+    "batch/myd_123456_v01_sc.srt",
+    "batch/myd_345678_v01_mz.mov"
+  ],
+  "files_written": {
+    "batch/Audio/234567/bag-info.txt": {
+      "content": "Bag-Software-Agent: bagit.py v1.9.0 <https://github.com/LibraryOfCongress/bagit-python>\nBagging-Date: <DATE>\nPayload-Oxum: 59560.4\n",
+      "size": 135,
+      "status": "created"
+    },
+    "batch/Audio/234567/bagit.txt": {
+      "content": "BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n",
+      "size": 55,
+      "status": "created"
+    },
+    "batch/Audio/234567/data/EditMasters/myd_234567_v01_em.flac": {
+      "size": 21485,
+      "status": "created"
+    },
+    "batch/Audio/234567/data/EditMasters/myd_234567_v01_em.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_234567_v01_em.flac\",\n        \"fileRole\": \"em\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"234567\",\n        \"cmsItemID\": \"234567\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_234567_v01_em\",\n        \"extension\": \"flac\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 21485,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1000,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.000\",\n        \"audioCodec\": \"FLAC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio reel analog\",\n            \"format\": \"quarter-inch open-reel audio\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2028,
+      "status": "created"
+    },
+    "batch/Audio/234567/data/PreservationMasters/myd_234567_v01_pm.flac": {
+      "size": 34019,
+      "status": "created"
+    },
+    "batch/Audio/234567/data/PreservationMasters/myd_234567_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_234567_v01_pm.flac\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"234567\",\n        \"cmsItemID\": \"234567\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_234567_v01_pm\",\n        \"extension\": \"flac\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 34019,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1000,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.000\",\n        \"audioCodec\": \"FLAC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio reel analog\",\n            \"format\": \"quarter-inch open-reel audio\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2028,
+      "status": "created"
+    },
+    "batch/Audio/234567/manifest-md5.txt": {
+      "content": "4bd4faf1cf7f19cf43762e4137af028f  data/EditMasters/myd_234567_v01_em.flac\n<DATE-DEPENDENT>  data/EditMasters/myd_234567_v01_em.json\n8eec074e68057b9b3d3c30cce90d0d53  data/PreservationMasters/myd_234567_v01_pm.flac\n<DATE-DEPENDENT>  data/PreservationMasters/myd_234567_v01_pm.json\n",
+      "size": 312,
+      "status": "created"
+    },
+    "batch/Audio/234567/tagmanifest-md5.txt": {
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n6bd935c9266ad04c23ef1670880aec79 manifest-md5.txt\n",
+      "size": 139,
+      "status": "created"
+    },
+    "batch/Film/345678/bag-info.txt": {
+      "content": "Bag-Software-Agent: bagit.py v1.9.0 <https://github.com/LibraryOfCongress/bagit-python>\nBagging-Date: <DATE>\nPayload-Oxum: 3311655.1\n",
+      "size": 137,
+      "status": "created"
+    },
+    "batch/Film/345678/bagit.txt": {
+      "content": "BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n",
+      "size": 55,
+      "status": "created"
+    },
+    "batch/Film/345678/data/Mezzanines/myd_345678_v01_mz.mov": {
+      "size": 3311655,
+      "status": "created"
+    },
+    "batch/Film/345678/manifest-md5.txt": {
+      "content": "f92a5827b0185f934eae253853672f04  data/Mezzanines/myd_345678_v01_mz.mov\n",
+      "size": 72,
+      "status": "created"
+    },
+    "batch/Film/345678/tagmanifest-md5.txt": {
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nf30501d5ec9bfb41ed49d5726efb9a27 manifest-md5.txt\n",
+      "size": 139,
+      "status": "created"
+    },
+    "batch/Video/123456/bag-info.txt": {
+      "content": "Bag-Software-Agent: bagit.py v1.9.0 <https://github.com/LibraryOfCongress/bagit-python>\nBagging-Date: <DATE>\nPayload-Oxum: 1694010.6\n",
+      "size": 137,
+      "status": "created"
+    },
+    "batch/Video/123456/bagit.txt": {
+      "content": "BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n",
+      "size": 55,
+      "status": "created"
+    },
+    "batch/Video/123456/data/Images/myd_123456_v01_assetfront.jpg": {
+      "size": 17,
+      "status": "created"
+    },
+    "batch/Video/123456/data/PreservationMasters/myd_123456_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_pm.mkv\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_pm\",\n        \"extension\": \"mkv\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"Matroska\",\n        \"fileSize\": {\n            \"measure\": 1529851,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"PCM\",\n        \"videoCodec\": \"FFV1\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2597,
+      "status": "created"
+    },
+    "batch/Video/123456/data/PreservationMasters/myd_123456_v01_pm.mkv": {
+      "size": 1529851,
+      "status": "created"
+    },
+    "batch/Video/123456/data/ServiceCopies/myd_123456_v01_sc.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_sc.mp4\",\n        \"fileRole\": \"sc\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_sc\",\n        \"extension\": \"mp4\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"MPEG-4\",\n        \"fileSize\": {\n            \"measure\": 158911,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"AAC LC\",\n        \"videoCodec\": \"AVC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2596,
+      "status": "created"
+    },
+    "batch/Video/123456/data/ServiceCopies/myd_123456_v01_sc.mp4": {
+      "size": 158911,
+      "status": "created"
+    },
+    "batch/Video/123456/data/TimedText/myd_123456_v01_sc.srt": {
+      "content": "1\n00:00:00,000 --> 00:00:01,000\nhello\n",
+      "size": 38,
+      "status": "created"
+    },
+    "batch/Video/123456/manifest-md5.txt": {
+      "content": "08a83d6686281a5a292732435b21f83a  data/Images/myd_123456_v01_assetfront.jpg\n<DATE-DEPENDENT>  data/PreservationMasters/myd_123456_v01_pm.json\nfd3742ac503290fd4492eda4347f2263  data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATE-DEPENDENT>  data/ServiceCopies/myd_123456_v01_sc.json\n74ee449e83b97ff5803ad4b4aebbac77  data/ServiceCopies/myd_123456_v01_sc.mp4\n7e105d75dac4cf50ef145cd9746647e6  data/TimedText/myd_123456_v01_sc.srt\n",
+      "size": 461,
+      "status": "created"
+    },
+    "batch/Video/123456/tagmanifest-md5.txt": {
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n6fa215e973ec770c550ef85bf856cc94 tags/myd_123456_v01_pm.framemd5\nc2475ca4afe8aea97ac3404fdbe996d1 manifest-md5.txt\n",
+      "size": 204,
+      "status": "created"
+    },
+    "batch/Video/123456/tags/myd_123456_v01_pm.framemd5": {
+      "content": "#format: frame checksums\n0, 0, 0, 1, 1049760, 0123456789abcdef\n",
+      "size": 63,
+      "status": "created"
+    }
+  },
+  "module": "create_object_bags",
+  "stderr": "<DATETIME> - INFO - Scanning for files in: <SANDBOX>/batch\n<DATETIME> - INFO - Found 14 files to process.\n<DATETIME> - INFO - Classified AMI ID 345678 as Film\n<DATETIME> - INFO - Classified AMI ID 123456 as Video\n<DATETIME> - INFO - Classified AMI ID 456789 as Video\n<DATETIME> - INFO - Classified AMI ID 234567 as Audio\n<DATETIME> - INFO - Moved: myd_345678_v01_mz.mov -> Film/345678/Mezzanines\n<DATETIME> - INFO - Moved: myd_123456_v01_sc.json -> Video/123456/ServiceCopies\n<DATETIME> - INFO - Moved: myd_123456_v01_pm.mkv -> Video/123456/PreservationMasters\n<DATETIME> - INFO - Moved: myd_123456_v01_sc.mp4 -> Video/123456/ServiceCopies\n<DATETIME> - WARNING - Unrecognized file (no AMI ID): notes.txt\n<DATETIME> - INFO - Moved: myd_123456_v01_assetfront.jpg -> Video/123456/Images\n<DATETIME> - INFO - Moved: myd_123456_v01_pm.json -> Video/123456/PreservationMasters\n<DATETIME> - WARNING - Data file has no role, is not an image, and is not timed text, skipping: myd_456789_v01.mkv\n<DATETIME> - INFO - Moved: myd_123456_v01_sc.srt -> Video/123456/TimedText\n<DATETIME> - INFO - Moved: myd_234567_v01_em.json -> Audio/234567/EditMasters\n<DATETIME> - INFO - Moved: myd_234567_v01_em.flac -> Audio/234567/EditMasters\n<DATETIME> - INFO - Moved: myd_234567_v01_pm.json -> Audio/234567/PreservationMasters\n<DATETIME> - INFO - Moved: myd_234567_v01_pm.flac -> Audio/234567/PreservationMasters\n<DATETIME> - INFO - Starting bagging for: 456789 in Video\n<DATETIME> - INFO - Creating bag for directory <SANDBOX>/batch/Video/456789\n<DATETIME> - ERROR - Bag directory <SANDBOX>/batch/Video/456789 does not exist\n<DATETIME> - ERROR - An unexpected error occurred while bagging 456789: Bag directory <SANDBOX>/batch/Video/456789 does not exist\n<DATETIME> - INFO - Starting bagging for: 345678 in Film\n<DATETIME> - INFO - Creating bag for directory <SANDBOX>/batch/Film/345678\n<DATETIME> - INFO - Creating data directory\n<DATETIME> - INFO - Moving Mezzanines to <SANDBOX>/batch/Film/345678/<TMPNAME>/Mezzanines\n<DATETIME> - INFO - Moving <SANDBOX>/batch/Film/345678/<TMPNAME> to data\n<DATETIME> - INFO - Using 1 processes to generate manifests: md5\n<DATETIME> - INFO - Generating manifest lines for file data/Mezzanines/myd_345678_v01_mz.mov\n<DATETIME> - INFO - Creating bagit.txt\n<DATETIME> - INFO - Creating bag-info.txt\n<DATETIME> - INFO - Creating <SANDBOX>/batch/Film/345678/tagmanifest-md5.txt\n<DATETIME> - INFO - Finished bagging object: 345678\n<DATETIME> - INFO - Starting bagging for: 234567 in Audio\n<DATETIME> - INFO - Creating bag for directory <SANDBOX>/batch/Audio/234567\n<DATETIME> - INFO - Creating data directory\n<DATETIME> - INFO - Moving PreservationMasters to <SANDBOX>/batch/Audio/234567/<TMPNAME>/PreservationMasters\n<DATETIME> - INFO - Moving EditMasters to <SANDBOX>/batch/Audio/234567/<TMPNAME>/EditMasters\n<DATETIME> - INFO - Moving <SANDBOX>/batch/Audio/234567/<TMPNAME> to data\n<DATETIME> - INFO - Using 1 processes to generate manifests: md5\n<DATETIME> - INFO - Generating manifest lines for file data/EditMasters/myd_234567_v01_em.flac\n<DATETIME> - INFO - Generating manifest lines for file data/EditMasters/myd_234567_v01_em.json\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_234567_v01_pm.flac\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_234567_v01_pm.json\n<DATETIME> - INFO - Creating bagit.txt\n<DATETIME> - INFO - Creating bag-info.txt\n<DATETIME> - INFO - Creating <SANDBOX>/batch/Audio/234567/tagmanifest-md5.txt\n<DATETIME> - INFO - Finished bagging object: 234567\n<DATETIME> - INFO - Starting bagging for: 123456 in Video\n<DATETIME> - INFO - Creating bag for directory <SANDBOX>/batch/Video/123456\n<DATETIME> - INFO - Creating data directory\n<DATETIME> - INFO - Moving TimedText to <SANDBOX>/batch/Video/123456/<TMPNAME>/TimedText\n<DATETIME> - INFO - Moving Images to <SANDBOX>/batch/Video/123456/<TMPNAME>/Images\n<DATETIME> - INFO - Moving PreservationMasters to <SANDBOX>/batch/Video/123456/<TMPNAME>/PreservationMasters\n<DATETIME> - INFO - Moving ServiceCopies to <SANDBOX>/batch/Video/123456/<TMPNAME>/ServiceCopies\n<DATETIME> - INFO - Moving <SANDBOX>/batch/Video/123456/<TMPNAME> to data\n<DATETIME> - INFO - Using 1 processes to generate manifests: md5\n<DATETIME> - INFO - Generating manifest lines for file data/Images/myd_123456_v01_assetfront.jpg\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_123456_v01_pm.json\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATETIME> - INFO - Generating manifest lines for file data/ServiceCopies/myd_123456_v01_sc.json\n<DATETIME> - INFO - Generating manifest lines for file data/ServiceCopies/myd_123456_v01_sc.mp4\n<DATETIME> - INFO - Generating manifest lines for file data/TimedText/myd_123456_v01_sc.srt\n<DATETIME> - INFO - Creating bagit.txt\n<DATETIME> - INFO - Creating bag-info.txt\n<DATETIME> - INFO - Creating <SANDBOX>/batch/Video/123456/tagmanifest-md5.txt\n<DATETIME> - INFO - Finished bagging object: 123456\n<DATETIME> - INFO - Using 1 processes to generate manifests: md5\n<DATETIME> - INFO - Generating manifest lines for file data/Images/myd_123456_v01_assetfront.jpg\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_123456_v01_pm.json\n<DATETIME> - INFO - Generating manifest lines for file data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATETIME> - INFO - Generating manifest lines for file data/ServiceCopies/myd_123456_v01_sc.json\n<DATETIME> - INFO - Generating manifest lines for file data/ServiceCopies/myd_123456_v01_sc.mp4\n<DATETIME> - INFO - Generating manifest lines for file data/TimedText/myd_123456_v01_sc.srt\n<DATETIME> - INFO - Updating Payload-Oxum in bag-info.txt\n<DATETIME> - INFO - Creating <SANDBOX>/batch/Video/123456/tagmanifest-md5.txt\n<DATETIME> - INFO - Moved tag file myd_123456_v01_pm.framemd5 to <SANDBOX>/batch/Video/123456/tags and updated bag.\n<DATETIME> - INFO - Starting cleanup of empty directories...\n<DATETIME> - INFO - --- 📊 Summary Report ---\n<DATETIME> - INFO - Bags created successfully:  3\n<DATETIME> - INFO - Bags failed to create:      1\n<DATETIME> - WARNING - --- ⚠️ Other Issues Detected ---\n<DATETIME> - WARNING - Data files not moved:       2\n<DATETIME> - WARNING - Unmoved data/role files:\n<DATETIME> - WARNING -   - notes.txt\n<DATETIME> - WARNING -   - myd_456789_v01.mkv\n<DATETIME> - WARNING - Review log above for details on collisions or errors.\n",
+  "stdout": ""
+}

@@ -1,0 +1,223 @@
+{
+  "args": [
+    "-u",
+    "fake_fm_user",
+    "-p",
+    "fake_fm_password",
+    "-i",
+    "<SANDBOX>/ids.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_FMDB",
+      "kwargs": {},
+      "layout": "fake_layout",
+      "op": "Server",
+      "password": "fake_fm_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_fm_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "body": "grant_type=client_credentials",
+      "headers": {
+        "Authorization": "Basic ZmFrZS1jbGllbnQtaWQ6ZmFrZS1jbGllbnQtc2VjcmV0",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "bookops-nypl-platform/0.4.0"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        3,
+        3
+      ],
+      "url": "https://oauth.fake.invalid/oauth/token",
+      "verify": true
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "200001"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "body": {
+        "barcodes": [
+          "33433000200001"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "accept": "application/json",
+        "api_key": "fake-scsb-key"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": 30,
+      "url": "https://scsb.fake.invalid/sharedCollection/itemAvailabilityStatus",
+      "verify": true
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "200002"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "200003"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "OBJECTS_parent_from_OBJECTS::id_barcode": "33433111111111"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 101,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "OBJECTS_parent_from_OBJECTS::id_barcode": "33433111111111"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "body": null,
+      "headers": {
+        "Accept": "application/json",
+        "Authorization": "Bearer fake-platform-token",
+        "User-Agent": "bookops-nypl-platform/0.4.0"
+      },
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        3,
+        3
+      ],
+      "url": "https://platform.nypl.org/api/v0.1/items?barcode=33433111111111&nyplSource=sierra-nypl&deleted=False&limit=10&offset=0",
+      "verify": true
+    },
+    {
+      "body": {
+        "barcodes": [
+          "33433111111111"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "accept": "application/json",
+        "api_key": "fake-scsb-key"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": 30,
+      "url": "https://scsb.fake.invalid/sharedCollection/itemAvailabilityStatus",
+      "verify": true
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "200004"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "op": "logout",
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.xlsx": {
+      "content": "## sheet: AMI ID Details\nAMI ID\tBarcode\tFormat\tMigration Status\tSPEC Item Location\tBox Name\tBox Barcode\tSierra Location Code\tSierra Location Name\tSCSB Availability\n200001\t33433000200001\tVHS\tMigrated\tShelf 9\tNo Box\t\tN/A\tN/A\tAvailable\n200002\t\tvideo cassette analog\tNot migrated\tShelf 9\tNo Box\t\tN/A\tN/A\tNo Barcode for Single Item\n200003\t33433000200003\tVHS\tMigrated\tShelf 9\tBox 7\t33433111111111\trc2ma\tOffsite\tNot Available\n200004\t33433000200004\tU-matic\tIn progress\tShelf 9\tBox 7\t33433111111111\tN/A\tN/A\tNot Available\n## sheet: Box Summary\nBox Name\tBox Barcode\tSPEC Box Location\tRequested Items\tRemaining Items in Box\tAll Items in Box\tSCSB Availability\nNo Box\tNo Barcode\tNot Specified\t0\t0\t0\t\nBox 7\t33433111111111\tReCAP\t2 (1 Migrated, 1 Not migrated)\t101 (34 Migrated, 33 Not migrated, 34 Unknown)\t103 (35 Migrated, 34 Not migrated, 34 Unknown)\tNot Available\n## sheet: Format Counts\nBox Name\tFormat\tCount\nBox 7\tU-matic\t1\nBox 7\tVHS\t1\nNo Box\tVHS\t1\nNo Box\tvideo cassette analog\t1\nTotal\t\t4\n",
+      "status": "created"
+    }
+  },
+  "module": "ami_record_exporter_and_analyzer",
+  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - PlatformAPIClient - INFO - Successfully connected to the Platform API.\n<DATETIME> - __main__ - INFO - Found 4 SPEC AMI IDs to process\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 200001\n<DATETIME> - RecordProcessor - INFO - Handling single item in SCSB: 33433000200001\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 200002\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 200003\n<DATETIME> - RecordProcessor - INFO - Found 103 items in box Box 7 with barcode 33433111111111\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 200004\n<DATETIME> - root - INFO - Exported details to <SANDBOX>/out.xlsx with sheets: 'AMI ID Details', 'Box Summary', and 'Format Counts'.\n<DATETIME> - __main__ - INFO - Processing completed successfully\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stdout": ""
+}

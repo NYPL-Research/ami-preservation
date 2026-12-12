@@ -1,0 +1,130 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/discs",
+    "-p",
+    "myd"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "shntool",
+        "join",
+        "-o",
+        "wav",
+        "-r",
+        "none",
+        "-d",
+        "<SANDBOX>/discs/PreservationMasters",
+        "<SANDBOX>/discs/123456/Artist A - Song One.wav",
+        "<SANDBOX>/discs/123456/Cafe Song.wav",
+        "<SANDBOX>/discs/123456/bonus.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "shntool",
+        "join",
+        "-o",
+        "wav",
+        "-r",
+        "none",
+        "-d",
+        "<SANDBOX>/discs/PreservationMasters",
+        "<SANDBOX>/discs/222222/CD Rip/01 First.wav",
+        "<SANDBOX>/discs/222222/CD Rip/02 Second.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "discs/123456/._disc.cue",
+    "discs/123456/Artist A - Song One.wav",
+    "discs/123456/Cafe Song.wav",
+    "discs/123456/bonus.wav",
+    "discs/123456/disc.cue",
+    "discs/222222/CD Rip/01 First.wav",
+    "discs/222222/CD Rip/02 Second.wav",
+    "discs/222222/CD Rip/rip.cue",
+    "discs/654321/Only Track.wav",
+    "discs/654321/single.cue"
+  ],
+  "files_written": {
+    "discs/PreservationMasters/myd_123456_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Song One\"\n    PERFORMER \"Artist A\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Café Song\"\n    PERFORMER \"Artist B\"\n    INDEX 01 00:01:00\n  TRACK 03 AUDIO\n    TITLE \"Missing Song\"\n    PERFORMER \"Nobody\"\n    INDEX 01 00:02:00\n",
+      "size": 318,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_123456_v01f01_pm.wav": {
+      "size": 529244,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_222222_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    PERFORMER \"X\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    PERFORMER \"X\"\n    INDEX 01 00:01:00\n",
+      "size": 210,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_222222_v01f01_pm.wav": {
+      "size": 352844,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_654321_v01f01_pm.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Only Track\"\n    PERFORMER \"Solo\"\n    INDEX 01 00:00:00\n",
+      "size": 142,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_654321_v01f01_pm.wav": {
+      "size": 352844,
+      "status": "created"
+    },
+    "discs/Processed/123456/._disc.cue": {
+      "content": "appledouble",
+      "size": 11,
+      "status": "created"
+    },
+    "discs/Processed/123456/Artist A - Song One.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "discs/Processed/123456/Cafe Song.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "discs/Processed/123456/bonus.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "discs/Processed/123456/disc.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Song One\"\n    PERFORMER \"Artist A\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Café Song\"\n    PERFORMER \"Artist B\"\n    INDEX 01 00:01:00\n  TRACK 03 AUDIO\n    TITLE \"Missing Song\"\n    PERFORMER \"Nobody\"\n    INDEX 01 00:02:00\n",
+      "size": 318,
+      "status": "created"
+    },
+    "discs/Processed/222222/CD Rip/01 First.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "discs/Processed/222222/CD Rip/02 Second.wav": {
+      "size": 176444,
+      "status": "created"
+    },
+    "discs/Processed/222222/CD Rip/rip.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    PERFORMER \"X\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    PERFORMER \"X\"\n    INDEX 01 00:01:00\n",
+      "size": 210,
+      "status": "created"
+    },
+    "discs/Processed/654321/Only Track.wav": {
+      "size": 352844,
+      "status": "created"
+    },
+    "discs/Processed/654321/single.cue": {
+      "content": "PERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Only Track\"\n    PERFORMER \"Solo\"\n    INDEX 01 00:00:00\n",
+      "size": 142,
+      "status": "created"
+    }
+  },
+  "module": "cd_processing",
+  "stderr": "Joining [<SANDBOX>/discs/123456/Artist A - Song One.wav] (0:01.00) --> [<SANDBOX>/discs/PreservationMasters/joined.wav] (0:03.00) :   0% \b\b\b\b\b100% OK\nJoining [<SANDBOX>/discs/123456/Cafe Song.wav] (0:01.00) --> [<SANDBOX>/discs/PreservationMasters/joined.wav] (0:03.00) :   0% \b\b\b\b\b 99% \b\b\b\b\b100% OK\nJoining [<SANDBOX>/discs/123456/bonus.wav] (0:01.00) --> [<SANDBOX>/discs/PreservationMasters/joined.wav] (0:03.00) :   0% \b\b\b\b\b 99% \b\b\b\b\b100% OK\nNo padding needed.\nJoining [<SANDBOX>/discs/222222/CD Rip/01 First.wav] (0:01.00) --> [<SANDBOX>/discs/PreservationMasters/joined.wav] (0:02.00) :   0% \b\b\b\b\b100% OK\nJoining [<SANDBOX>/discs/222222/CD Rip/02 Second.wav] (0:01.00) --> [<SANDBOX>/discs/PreservationMasters/joined.wav] (0:02.00) :   0% \b\b\b\b\b 99% \b\b\b\b\b100% OK\nNo padding needed.\n",
+  "stdout": "\nNow processing 💿 111111\n\nNo .cue file in 111111, skipping.\n\nNow processing 💿 123456\n\nCUE file sample:\nPERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Song One\"\n    PERFORMER \"Artist A\"\n    INDEX 01 <TIME>\n  TRACK 02 AUDIO\n    TITLE \"Café Song\"\n    PERFORMER \"Artist B\"\n    INDEX 01 <TIME>\n  TRACK 03 AUDIO\n    TITLE \"Missing Song\"\n    PERFORMER \"Nobody\"\n    INDEX 01 <TIME>\n...\n\nFound 3 track sections in CUE file\nTrack 1 title: Song One\nTrack 1 performer: Artist A\nTrack 2 title: Café Song\nTrack 2 performer: Artist B\nTrack 3 title: Missing Song\nTrack 3 performer: Nobody\nFound 3 tracks in CUE file\n\nProcessing track 1: 'Song One' by 'Artist A'\nSearch terms: ['Artist A - Song One', 'Song One', 'Artist A', 'Artist A Song One']\nExact match found for term: 'Artist A - Song One'\nMatched track 1: 'Song One' → Artist A - Song One.wav via Artist A - Song One\n\nProcessing track 2: 'Café Song' by 'Artist B'\nSearch terms: ['Artist B - Café Song', 'Café Song', 'Artist B', 'Artist B Café Song']\nExact match found for term: 'Café Song'\nMatched track 2: 'Café Song' → Cafe Song.wav via Café Song\n\nProcessing track 3: 'Missing Song' by 'Nobody'\nSearch terms: ['Nobody - Missing Song', 'Missing Song', 'Nobody', 'Nobody Missing Song']\nTrying broader partial matches...\nTrying individual keywords: ['Missing', 'Song', 'Nobody']\nWarning: Track 3 'Missing Song' unmatched in 123456\nRemaining unused files: ['bonus.wav']\nFilling unmatched track 3 with: bonus.wav\n\nFinal track order:\n1: Artist A - Song One.wav\n2: Cafe Song.wav\n3: bonus.wav\nFinished 123456: myd_123456_v01f01_pm.wav\n\nNow processing 💿 222222\n\nUsing subdirectory `CD Rip` for assets\nCUE file sample:\nPERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"First\"\n    PERFORMER \"X\"\n    INDEX 01 <TIME>\n  TRACK 02 AUDIO\n    TITLE \"Second\"\n    PERFORMER \"X\"\n    INDEX 01 <TIME>\n...\n\nFound 2 track sections in CUE file\nTrack 1 title: First\nTrack 1 performer: X\nTrack 2 title: Second\nTrack 2 performer: X\nFound 2 tracks in CUE file\n\nProcessing track 1: 'First' by 'X'\nSearch terms: ['X - First', 'First', 'X', 'X First']\nTrying broader partial matches...\nPartial match found for term: 'First'\nMatched track 1: 'First' → 01 First.wav via partial: 'First'\n\nProcessing track 2: 'Second' by 'X'\nSearch terms: ['X - Second', 'Second', 'X', 'X Second']\nTrying broader partial matches...\nPartial match found for term: 'Second'\nMatched track 2: 'Second' → 02 Second.wav via partial: 'Second'\n\nFinal track order:\n1: 01 First.wav\n2: 02 Second.wav\nFinished 222222: myd_222222_v01f01_pm.wav\n\nNow processing 💿 333333\n\nCUE file sample:\nPERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Z\"\n    PERFORMER \"Y\"\n    INDEX 01 <TIME>\n...\n\nFound 1 track sections in CUE file\nTrack 1 title: Z\nTrack 1 performer: Y\nNo WAVs in 333333 (or its only subdir), skipping.\n\nNow processing 💿 654321\n\nCUE file sample:\nPERFORMER \"Various\"\nTITLE \"Test Disc\"\nFILE \"disc.wav\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Only Track\"\n    PERFORMER \"Solo\"\n    INDEX 01 <TIME>\n...\n\nFound 1 track sections in CUE file\nTrack 1 title: Only Track\nTrack 1 performer: Solo\nFound 1 tracks in CUE file\n\nProcessing track 1: 'Only Track' by 'Solo'\nSearch terms: ['Solo - Only Track', 'Only Track', 'Solo', 'Solo Only Track']\nExact match found for term: 'Only Track'\nMatched track 1: 'Only Track' → Only Track.wav via Only Track\n\nFinal track order:\n1: Only Track.wav\nFinished 654321: myd_654321_v01f01_pm.wav\nSkipping notanid: not a six‑digit ID.\nAll Preservation Masters created.\nAll done (join mode).\n\n✅ All Preservation Masters have matching CUE sheets. You’re all good!\n"
+}

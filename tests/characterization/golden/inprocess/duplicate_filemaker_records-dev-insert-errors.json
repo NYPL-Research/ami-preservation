@@ -1,0 +1,757 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch",
+    "--dev-server"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-dev.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_pm.flac"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01t02_pm.flac"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "200002",
+        "33433000200002",
+        "Title 200002",
+        "audio reel analog",
+        0,
+        null,
+        1,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "pm",
+        "flac",
+        null,
+        2
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f02_pm.flac"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "200002",
+        "33433000200002",
+        "Title 200002",
+        "audio reel analog",
+        0,
+        null,
+        2,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "pm",
+        "flac",
+        null,
+        null
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_em.wav"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_sc.mp4"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_pm.flac"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "200002",
+        "33433000200002",
+        "Title 200002",
+        "audio reel analog",
+        0,
+        null,
+        1,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "sc",
+        "mp4",
+        null,
+        null
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f02_em.wav"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f02_pm.flac"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "200002",
+        "33433000200002",
+        "Title 200002",
+        "audio reel analog",
+        0,
+        null,
+        2,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "em",
+        "wav",
+        null,
+        null
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "rollback",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "scb_300003_v01f01s01_pm.wav"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "scb_300003_v01f01s02_pm.wav"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "300003",
+        "33433000300003",
+        "Title 300003",
+        "audio cassette analog",
+        1.5,
+        null,
+        1,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "pm",
+        "wav",
+        null,
+        null,
+        2
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\", \"source.subObject.streamNumber\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "scb_300003_v01f01s02_em.wav"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "scb_300003_v01f01s02_pm.wav"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "300003",
+        "33433000300003",
+        "Title 300003",
+        "audio cassette analog",
+        1.5,
+        null,
+        1,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "em",
+        "wav",
+        null,
+        null,
+        2
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\", \"source.subObject.streamNumber\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "rollback",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myh_400004_v01_pm.iso"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myh_400004_v01f01r01_sc.mp4"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myh_400004_v01_pm.iso"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "400004",
+        "33433000400004",
+        "Title 400004",
+        "video optical disc",
+        null,
+        null,
+        1,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "sc",
+        "mp4",
+        1,
+        null
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "axv_500005_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_sc.mp4"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_pm.mkv"
+      ],
+      "sql": "SELECT * FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT * FROM tbl_metadata WHERE 1=0",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "100001",
+        "33433000100001",
+        "Title 100001",
+        "video cassette analog",
+        2,
+        null,
+        null,
+        "Smith",
+        "Fake Deck 9000",
+        "WO-1",
+        "Programmatic Digitization",
+        "33433999999999",
+        "2",
+        "Fake Collection",
+        "sc",
+        "mp4",
+        null,
+        null
+      ],
+      "sql": "INSERT INTO tbl_metadata (\"bibliographic.primaryID\", \"bibliographic.barcode\", \"bibliographic.title\", \"source.object.type\", \"source.audioRecording.numberOfAudioTracks\", \"source.physicalDescription.dataCapacity.measure\", \"source.subObject.faceNumber\", \"digitizer.operator.lastName\", \"digitizationProcess.playbackDevice.model\", \"WorkOrderID\", \"projectType\", \"Archival box barcode\", \"asset.schemaVersion\", \"cmsCollectionTitle\", \"asset.fileRole\", \"asset.fileExt\", \"source.subObject.regionNumber\", \"digitizationProcess.takeNumber.number\") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "svc": "jdbc"
+    },
+    {
+      "op": "commit",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "duplicate_filemaker_records",
+  "stderr": "Connecting to the test server.\nConnected to the database.\nFound 6 file groups\n  mym_200002_v01: 3 PM files, 3 derivative files\n  scb_300003_v01: 2 PM files, 1 derivative files\n  myh_400004_v01: 1 PM files, 1 derivative files\n  axv_500005_v01: 1 PM files, 1 derivative files\n  myd_100001_v01: 1 PM files, 1 derivative files\n  axv_600006_v01: 0 PM files, 1 derivative files\nProcessing standard file group: mym_200002_v01\nPrimary PM file: mym_200002_v01f01_pm.flac\nFetching record with asset.referenceFilename = mym_200002_v01f01_pm.flac\nInserting new record for file: mym_200002_v01f01t02_pm.flac\nNew record inserted successfully.\nInserting new record for file: mym_200002_v01f02_pm.flac\nNew record inserted successfully.\nRecord already exists for mym_200002_v01f01_em.wav. Skipping creation.\nUsing mym_200002_v01f01_pm.flac as source for mym_200002_v01f01_sc.mp4\nFetching record with asset.referenceFilename = mym_200002_v01f01_pm.flac\nInserting new record for file: mym_200002_v01f01_sc.mp4\nNew record inserted successfully.\nUsing mym_200002_v01f02_pm.flac as source for mym_200002_v01f02_em.wav\nFetching record with asset.referenceFilename = mym_200002_v01f02_pm.flac\nNo record found for mym_200002_v01f02_pm.flac.\nCould not fetch record for mym_200002_v01f02_pm.flac, falling back to primary\nInserting new record for file: mym_200002_v01f02_em.wav\nFailed to insert new record: fake: INSERT rejected by FileMaker\nProcessing multitrack file group: scb_300003_v01\nPrimary PM file: scb_300003_v01f01s01_pm.wav\nFetching record with asset.referenceFilename = scb_300003_v01f01s01_pm.wav\nInserting new record for file: scb_300003_v01f01s02_pm.wav\nNew record inserted successfully.\nUsing scb_300003_v01f01s02_pm.wav as source for scb_300003_v01f01s02_em.wav\nFetching record with asset.referenceFilename = scb_300003_v01f01s02_pm.wav\nNo record found for scb_300003_v01f01s02_pm.wav.\nCould not fetch record for scb_300003_v01f01s02_pm.wav, falling back to primary\nInserting new record for file: scb_300003_v01f01s02_em.wav\nFailed to insert new record: fake: INSERT rejected by FileMaker\nProcessing standard file group: myh_400004_v01\nPrimary PM file: myh_400004_v01_pm.iso\nFetching record with asset.referenceFilename = myh_400004_v01_pm.iso\nUsing myh_400004_v01_pm.iso as source for myh_400004_v01f01r01_sc.mp4\nFetching record with asset.referenceFilename = myh_400004_v01_pm.iso\nInserting new record for file: myh_400004_v01f01r01_sc.mp4\nNew record inserted successfully.\nProcessing standard file group: axv_500005_v01\nPrimary PM file: axv_500005_v01_pm.mkv\nFetching record with asset.referenceFilename = axv_500005_v01_pm.mkv\nNo record found for axv_500005_v01_pm.mkv.\nOriginal record not found for axv_500005_v01_pm.mkv. Skipping.\nProcessing standard file group: myd_100001_v01\nPrimary PM file: myd_100001_v01_pm.mkv\nFetching record with asset.referenceFilename = myd_100001_v01_pm.mkv\nUsing myd_100001_v01_pm.mkv as source for myd_100001_v01_sc.mp4\nFetching record with asset.referenceFilename = myd_100001_v01_pm.mkv\nInserting new record for file: myd_100001_v01_sc.mp4\nNew record inserted successfully.\nNo PM files found for axv_600006_v01. Skipping.\n\n✅ ===== Summary =====\n✅ Records inserted: 8\n✅ Records skipped : 1\n❌ Errors          : 2\n✅ ===================\n",
+  "stdout": ""
+}

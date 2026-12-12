@@ -1,0 +1,103 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos",
+    "--csv",
+    "<SANDBOX>/report.csv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_111111_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_222222_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_333333_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_444444_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_555555_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_666666_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_676767_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/myd_777777_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/isos/sub/myd_121212_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "report.csv": {
+      "content": "File Name,Disc Title,Likely Disc Type,Actual Size (Bytes),Expected Size (Bytes),Difference (Bytes),Sector Aligned,Tail Padding Type,QC Status,Software / Creator,Software / Creator (Normalized),Filesystems,Filesystem Parse Status,Filesystem Parse Detail,Read Method,Descriptor Signatures,Readable Filesystem,Top-Level Entries,File Count,Directory Count,Primary Extensions,Largest File,Largest File Size,System ID,Volume Set ID,Publisher,DVD-Video Validation,DVD Core Files Present,Titleset Count,DVD File Coherence,Manual Review Suggested,Authoring Pattern,Review Reason,MakeMKV Risk,Preferred Access Path,MakeMKV Heuristic Basis,Notes\nmyd_111111_v01_pm.iso,MY_DVD_TITLE,DVD-Video,1935360,1628160,307200,Yes,Mixed,PASS (Padded),MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs,mkisofs/genisoimage,ISO9660 + UDF,Parsed by pycdlib,,pycdlib,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP,Yes,AUDIO_TS; VIDEO_TS,8,2,.ifo (3); .bup (3); .vob (2),,,Mac OS X,,,Complete basic VIDEO_TS structure,Yes,2,Coherent basic IFO/BUP pairing,No,,,Low,Standard MakeMKV path likely,DVD parsed normally,+307200 bytes (normal sector padding) | tail: Mixed\nmyd_222222_v01_pm.iso,DATA_DISC,Photo/data disc,385024,385024,0,Yes,,PASS,MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING,mkisofs/genisoimage,ISO9660 + Joliet + Rock Ridge,Parsed by pycdlib,,pycdlib,ISO_PVD,Yes,DOCS; IMAGES; README.TXT,3,2,.txt (3); .jpg (1),README.TXT,6,Mac OS X,,,Not applicable,N/A,,Not applicable,No,,,Not applicable,Standard file extraction,non-DVD image parsed normally,\nmyd_333333_v01_pm.iso,UDF_DISC,Unknown,1103872,1103872,0,Yes,,PASS,Apple Mac OS X DiscRec\u0003\u0001DR\t\u0003`\u0005,Apple,UDF? (signature-based),pycdlib failed; fallback inventory succeeded,Valid ISO9660 filesystems must have at least one PVD,7z fallback,BEA01; NSR02/03; TEA01; AVDP@256,Yes,FOLDER; report.pdf,2,1,.txt (1); .pdf (1),,,,,,Not applicable,N/A,,Not applicable,No,,,Not applicable,Fallback file extraction,non-DVD image relies on fallback reader,pycdlib open note: Valid ISO9660 filesystems must have at least one PVD\nmyd_444444_v01_pm.iso,UDF_DISC,Hybrid ISO/UDF data disc,1103872,1103872,0,Yes,,PASS,Apple Mac OS X DiscRec\u0003\u0001DR\t\u0003`\u0005,Apple,ISO9660 + UDF + Rock Ridge,Parsed by pycdlib,,pycdlib,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256,Yes,FOLDER; REPORT.PDF; report.pdf,2,1,.pdf (2); .txt (1),REPORT.PDF,14,\"APPLE INC., TYPE: 0002\",,,Not applicable,N/A,,Not applicable,No,,,Not applicable,Standard file extraction,non-DVD image parsed normally,\nmyd_555555_v01_pm.iso,MY_DVD_TITLE,DVD-Video,1804288,1628160,176128,Yes,Mixed,PASS (Padded),MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs,mkisofs/genisoimage,ISO9660? + UDF? (signature-based),Nonstandard DVD-Video structure; fallback inventory succeeded,unpack_from requires a buffer of at least 16 bytes for unpacking 16 bytes at offset 0 (actual buffer size is 0),7z fallback,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP,Yes,AUDIO_TS; VIDEO_TS,8,2,.ifo (3); .bup (3); .vob (2),,,Mac OS X,,,Complete basic VIDEO_TS structure,Yes,2,Coherent basic IFO/BUP pairing,Yes,,Nonstandard structure; payload accessible via fallback tools,Medium,Fallback extraction recommended,DVD payload is coherent but parser-dependent,\"+176128 bytes (normal sector padding) | tail: Mixed | FS detection error: unpack_from requires a buffer of at least 16 bytes for unpacking 16 bytes at offset 0 (actual buffer size is 0) | pycdlib failed, but 7z successfully listed DVD-Video payload | pycdlib open note: unpack_from requires a buffer of at least 16 bytes for unpacking 16 bytes at offset 0 (actual buffer size is 0) | fallback extraction/access may be preferable to standard mount\"\nmyd_666666_v01_pm.iso,MY_DVD_TITLE,DVD-Video,1939456,1628160,311296,Yes,Mixed,PASS (Padded),MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs,mkisofs/genisoimage,ISO9660 + UDF,Parsed by pycdlib,,pycdlib,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256,Yes,AUDIO_TS; VIDEO_TS,8,2,.ifo (3); .bup (3); .vob (2),,,Mac OS X,,,Complete basic VIDEO_TS structure,Yes,2,Coherent basic IFO/BUP pairing,No,,,Low,Standard MakeMKV path likely,DVD parsed normally,+311296 bytes (normal sector padding) | tail: Mixed\nmyd_676767_v01_pm.iso,MY_DVD_TITLE,DVD-Video,1935460,1628160,307300,No,Mixed,WARNING,MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs,mkisofs/genisoimage,ISO9660 + UDF,Parsed by pycdlib,,pycdlib,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP,Yes,AUDIO_TS; VIDEO_TS,8,2,.ifo (3); .bup (3); .vob (2),,,Mac OS X,,,Complete basic VIDEO_TS structure,Yes,2,Coherent basic IFO/BUP pairing,Yes,,Unexpected extra data or alignment issue,Low,Standard MakeMKV path likely,DVD parsed normally,+307300 bytes (non-sector-aligned extra data) | tail: Mixed\nmyd_777777_v01_pm.iso,—,Unknown,1700,Unknown,N/A,No,,ERROR,Unknown,,Error,pycdlib parse failed,Failed to read entire volume descriptor,none,,No,,0,0,,,,,,,Not applicable,N/A,,Not applicable,Yes,,Payload not readily accessible,Not applicable,Manual assessment,non-DVD disc; payload not readily accessible,7z exited 2: ERROR: <SANDBOX>/isos/myd_777777_v01_pm.iso : Can not open the file as archive | FS detection error: Failed to read entire volume descriptor | pycdlib open note: Failed to read entire volume descriptor\nmyd_121212_v01_pm.iso,SPLIT,DVD-Video,1437696,1130496,307200,Yes,Mixed,PASS (Padded),MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs,mkisofs/genisoimage,ISO9660 + UDF,Parsed by pycdlib,,pycdlib,ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP,Yes,AUDIO_TS; VIDEO_TS,6,2,.ifo (2); .bup (2); .vob (2),,,Mac OS X,,,Complete basic VIDEO_TS structure,Yes,1,Coherent basic IFO/BUP pairing,No,,,Low,Standard MakeMKV path likely,DVD parsed normally,+307200 bytes (normal sector padding) | tail: Mixed\n",
+      "size": 6342,
+      "status": "created"
+    }
+  },
+  "module": "iso_scanner",
+  "stderr": "",
+  "stdout": "Found 9 ISO(s). Beginning QC scan…\n\n----------------------------------------------------\n💿  myd_111111_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,935,360 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,628,160 bytes\n  QC Status:          ☑️  PASS (+307,200 bytes — normal sector padding)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         MY_DVD_TITLE\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP\n  Filesystems Found:  ISO9660 + UDF\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         8\n  Directory Count:    2\n  Primary Exts:       .ifo (3); .bup (3); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     2\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      No\n  MakeMKV Risk:       Low\n  Access Path:        Standard MakeMKV path likely\n  MakeMKV Basis:      DVD parsed normally\n\n----------------------------------------------------\n💿  myd_222222_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        385,024 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    385,024 bytes\n  QC Status:          ✅ PASS (sizes match exactly)\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING\n  Disc Title:         DATA_DISC\n  Descriptor Sigs:    ISO_PVD\n  Filesystems Found:  ISO9660 + Joliet + Rock Ridge\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  DOCS; IMAGES; README.TXT\n  File Count:         3\n  Directory Count:    2\n  Primary Exts:       .txt (3); .jpg (1)\n  Largest File:       README.TXT (6 bytes)\n  Likely Disc Type:   Photo/data disc\n  Manual Review:      No\n  Access Path:        Standard file extraction\n\n----------------------------------------------------\n💿  myd_333333_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,103,872 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,103,872 bytes\n  QC Status:          ✅ PASS (sizes match exactly)\n  Creator Software:   Apple Mac OS X DiscRec\u0003\u0001DR\t\u0003`\u0005\n  Disc Title:         UDF_DISC\n  Descriptor Sigs:    BEA01; NSR02/03; TEA01; AVDP@256\n  Filesystems Found:  Pure UDF\n  FS Parse Status:    pycdlib could not parse; pure-UDF signatures detected\n  FS Parse Detail:    Valid ISO9660 filesystems must have at least one PVD\n  Readable FS:        Yes\n  Read Method:        7z fallback\n  Top-Level Entries:  FOLDER; report.pdf\n  File Count:         2\n  Directory Count:    1\n  Primary Exts:       .txt (1); .pdf (1)\n  Likely Disc Type:   Unknown\n  Manual Review:      No\n  Access Path:        Fallback file extraction\n\n----------------------------------------------------\n💿  myd_444444_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,103,872 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,103,872 bytes\n  QC Status:          ✅ PASS (sizes match exactly)\n  Creator Software:   Apple Mac OS X DiscRec\u0003\u0001DR\t\u0003`\u0005\n  Disc Title:         UDF_DISC\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256\n  Filesystems Found:  ISO9660 + UDF + Rock Ridge\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  FOLDER; REPORT.PDF; report.pdf\n  File Count:         2\n  Directory Count:    1\n  Primary Exts:       .pdf (2); .txt (1)\n  Largest File:       REPORT.PDF (14 bytes)\n  Likely Disc Type:   Hybrid ISO/UDF data disc\n  Manual Review:      No\n  Access Path:        Standard file extraction\n\n----------------------------------------------------\n💿  myd_555555_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,804,288 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,628,160 bytes\n  QC Status:          ☑️  PASS (+176,128 bytes — normal sector padding)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         MY_DVD_TITLE\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP\n  Filesystems Found:  Error\n  FS Parse Status:    pycdlib parse failed\n  FS Parse Detail:    unpack_from requires a buffer of at least 16 bytes for unpacking 16 bytes at offset 0 (actual buffer size is 0)\n  Readable FS:        Yes\n  Read Method:        7z fallback\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         8\n  Directory Count:    2\n  Primary Exts:       .ifo (3); .bup (3); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     2\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      Yes\n  Review Reason:      Nonstandard structure; payload accessible via fallback tools\n  MakeMKV Risk:       Medium\n  Access Path:        Fallback extraction recommended\n  MakeMKV Basis:      DVD payload is coherent but parser-dependent\n\n----------------------------------------------------\n💿  myd_666666_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,939,456 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,628,160 bytes\n  QC Status:          ☑️  PASS (+311,296 bytes — normal sector padding)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         MY_DVD_TITLE\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256\n  Filesystems Found:  ISO9660 + UDF\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         8\n  Directory Count:    2\n  Primary Exts:       .ifo (3); .bup (3); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     2\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      No\n  MakeMKV Risk:       Low\n  Access Path:        Standard MakeMKV path likely\n  MakeMKV Basis:      DVD parsed normally\n\n----------------------------------------------------\n💿  myd_676767_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,935,460 bytes\n  Sector Aligned:     No\n  Header/Expected:    1,628,160 bytes\n  QC Status:          ⚠️  WARNING (+307,300 bytes — non-sector-aligned, review rip)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         MY_DVD_TITLE\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP\n  Filesystems Found:  ISO9660 + UDF\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         8\n  Directory Count:    2\n  Primary Exts:       .ifo (3); .bup (3); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     2\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      Yes\n  Review Reason:      Unexpected extra data or alignment issue\n  MakeMKV Risk:       Low\n  Access Path:        Standard MakeMKV path likely\n  MakeMKV Basis:      DVD parsed normally\n\n----------------------------------------------------\n💿  myd_777777_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,700 bytes\n  Sector Aligned:     No\n  QC Status:          ⚠️  UNKNOWN (7z exited 2: ERROR: <SANDBOX>/isos/myd_777777_v01_pm.iso : Can not open the file as archive)\n  Creator Software:   Unknown\n  Disc Title:         —\n  Filesystems Found:  Error\n  FS Parse Status:    pycdlib parse failed\n  FS Parse Detail:    Failed to read entire volume descriptor\n  Readable FS:        No\n  Read Method:        none\n  File Count:         0\n  Directory Count:    0\n  Likely Disc Type:   Unknown\n  Manual Review:      Yes\n  Review Reason:      Payload not readily accessible\n  Access Path:        Manual assessment\n\n----------------------------------------------------\n💿  myd_121212_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,437,696 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,130,496 bytes\n  QC Status:          ☑️  PASS (+307,200 bytes — normal sector padding)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         SPLIT\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP\n  Filesystems Found:  ISO9660 + UDF\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         6\n  Directory Count:    2\n  Primary Exts:       .ifo (2); .bup (2); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     1\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      No\n  MakeMKV Risk:       Low\n  Access Path:        Standard MakeMKV path likely\n  MakeMKV Basis:      DVD parsed normally\n\n----------------------------------------------------\n💾  Saving report → <SANDBOX>/report.csv\n----------------------------------------------------\n✅  CSV saved successfully.\n"
+}

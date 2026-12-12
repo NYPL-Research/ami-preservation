@@ -1,0 +1,66 @@
+{
+  "args": [
+    "-n",
+    "<SANDBOX>/numbers.csv",
+    "-i",
+    "<SANDBOX>/bucket.txt",
+    "-d",
+    "<SANDBOX>/dest",
+    "-b",
+    "fake-bucket",
+    "-p",
+    "fake-profile",
+    "-e",
+    "mp4",
+    "-m",
+    "status"
+  ],
+  "calls": [
+    {
+      "capture_output": true,
+      "cmd": "aws s3api head-object --bucket fake-bucket --key myd_100001_v01_sc.mp4 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc",
+      "text": true
+    },
+    {
+      "capture_output": true,
+      "cmd": "aws s3api head-object --bucket fake-bucket --key myd_100001_v01_pm.mp4 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc",
+      "text": true
+    },
+    {
+      "capture_output": true,
+      "cmd": "aws s3api head-object --bucket fake-bucket --key mym_100002_v01f01_em.mp4 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc",
+      "text": true
+    },
+    {
+      "capture_output": true,
+      "cmd": "aws s3api head-object --bucket fake-bucket --key mym_100002_v01f02_em.mp4 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc",
+      "text": true
+    },
+    {
+      "capture_output": true,
+      "cmd": "aws s3api head-object --bucket fake-bucket --key axv_200003_v01_pm.mp4 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc",
+      "text": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_from_s3",
+  "stderr": "",
+  "stdout": "Numbers not found in the input CSV (AWS Bucket List): ['999999']\nError checking restore status for: myd_100001_v01_sc.mp4\nError checking restore status for: myd_100001_v01_pm.mp4\nRestore completed for: mym_100002_v01f01_em.mp4\nNo restore information found for: mym_100002_v01f02_em.mp4, it might not be in Glacier.\nRestore in progress for: axv_200003_v01_pm.mp4\n"
+}

@@ -1,0 +1,19 @@
+{
+  "args": [
+    "-p",
+    "<SANDBOX>/paths.csv",
+    "-d",
+    "<SANDBOX>/dest",
+    "-s",
+    "<SANDBOX>/spec.csv",
+    "-m",
+    "check"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_file_sync",
+  "stderr": "",
+  "stdout": "AMI IDs found: 2\nAMI IDs not found: 1\nThe following AMI IDs were not found:\n456789\n"
+}

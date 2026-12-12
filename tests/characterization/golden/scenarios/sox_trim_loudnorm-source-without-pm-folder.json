@@ -1,0 +1,108 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/flat",
+    "--padding",
+    "0.5"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/flat/myd_654321_v01f01_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "sox",
+        "<SANDBOX>/flat/myd_654321_v01f01_pm.wav",
+        "<SANDBOX>/flat/myd_654321_v01f01_temp.wav",
+        "silence",
+        "1",
+        "0.1",
+        "3.59%",
+        "reverse",
+        "silence",
+        "1",
+        "0.1",
+        "3.59%",
+        "reverse",
+        "pad",
+        "0.5",
+        "0.5"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/flat/myd_654321_v01f01_temp.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/flat/myd_654321_v01f01_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:I=-20.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-i",
+        "<SANDBOX>/flat/myd_654321_v01f01_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:linear=true:I=-20.0:LRA=7.0:TP=-2.0:measured_I=-26.02:measured_LRA=0.00:measured_TP=-23.19:measured_thresh=-36.35:offset=0.01",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "96k",
+        "<SANDBOX>/flat/myd_654321_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "flat/myd_654321_v01f01_em.wav": {
+      "size": 1137006,
+      "status": "created"
+    }
+  },
+  "module": "sox_trim_loudnorm",
+  "stderr": "<DATETIME> INFO: ▶ Trimming myd_654321_v01f01_pm.wav\n<DATETIME> INFO:    noise_floor=-31.9dB → thresh=-28.9dB → 3.59%\n<DATETIME> INFO:    ✓ trimmed & padded → <SECONDS> (added 1.0s padding)\n<DATETIME> INFO: ▶ Loudnorm myd_654321_v01f01_temp.wav\nInput #0, wav, from '<SANDBOX>/flat/myd_654321_v01f01_temp.wav':\n  Duration: <TIME>, bitrate: 2304 kb/s\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s24le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to '<SANDBOX>/flat/myd_654321_v01f01_em.wav':\n  Metadata:\n    ISFT            : Lavf62.3.100\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 96000 Hz, stereo, s32 (24 bit), 4608 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 pcm_s24le\n[out#0/wav @ <ADDR>] video:0KiB audio:1110KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.012139%\n<DATETIME> INFO:    ✓ Normalized → myd_654321_v01f01_em.wav\n<DATETIME> INFO: ✅ All done!\n",
+  "stdout": ""
+}

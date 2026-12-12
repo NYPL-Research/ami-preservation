@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/in/nope.mkv"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "video_to_dvd_iso",
+  "stderr": "",
+  "stdout": "Error: Input file '<SANDBOX>/in/nope.mkv' does not exist.\n"
+}

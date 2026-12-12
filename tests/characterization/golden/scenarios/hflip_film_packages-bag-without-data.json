@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "hflip_film_packages",
+  "stderr": "ERROR:root:The data directory does not exist: <SANDBOX>/bags/234567/data\n",
+  "stdout": "Checking directory: <SANDBOX>/bags/234567/data/Mezzanines\nChecking directory: <SANDBOX>/bags/234567/data/ServiceCopies\n"
+}

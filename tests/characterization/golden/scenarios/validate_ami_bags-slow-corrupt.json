@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-b",
+    "<SANDBOX>/bags/234567",
+    "--slow"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "validate_ami_bags",
+  "stderr": "<DATETIME> - INFO - Performing the following validations:\n    Checking Oxums,\n    Checking bag completeness,\n    Recalculating hashes,\nDetermining bag type,\n    Checking directory structure,\n    Checking filenames,\n    Validating JSON bag subtypes\n    \n<DATETIME> - INFO - To interpret log messages:\n    - WARNING: bag is valid but might have questionable features.\n    - ERROR: bag is out of spec and cannot be ingested.\n    - CRITICAL: script failure. Bag may be in or out of spec.\n    \n<DATETIME> - INFO - Checking 1 folder(s) in <SANDBOX>/bags/234567\n<DATETIME> - INFO - Checking: <SANDBOX>/bags/234567\n<DATETIME> - INFO - <SANDBOX>/bags/234567 successfully loaded as json audio bag\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.json\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.json\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/bag-info.txt\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/bagit.txt\n<DATETIME> - INFO - Verifying checksum for file <SANDBOX>/bags/234567/manifest-md5.txt\n<DATETIME> - WARNING - data/PreservationMasters/myd_234567_v01_pm.flac md5 validation failed: expected=\"8eec074e68057b9b3d3c30cce90d0d53\" found=\"8f20b019604d506449ec735fc32ba744\"\n<DATETIME> - ERROR - Bag out of spec: Bag validation failed\n<DATETIME> - ERROR - Invalid bag: <SANDBOX>/bags/234567\n<DATETIME> - INFO - Summary for directory: <SANDBOX>/bags/234567\n<DATETIME> - INFO - 1 of 1 bags NOT ready for ingest\n<DATETIME> - INFO - Bags not ready: 234567\n",
+  "stdout": "Now checking bag: <SANDBOX>/bags/234567\n\n"
+}

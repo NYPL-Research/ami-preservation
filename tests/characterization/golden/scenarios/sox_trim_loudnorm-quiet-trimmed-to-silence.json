@@ -1,0 +1,106 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/myd_123456/PreservationMasters"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "sox",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "silence",
+        "1",
+        "0.1",
+        "4.42%",
+        "reverse",
+        "silence",
+        "1",
+        "0.1",
+        "4.42%",
+        "reverse",
+        "pad",
+        "2.0",
+        "2.0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:I=-20.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:linear=true:I=-20.0:LRA=7.0:TP=-2.0:measured_I=-inf:measured_LRA=0.00:measured_TP=-inf:measured_thresh=-70.00:offset=inf",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "96k",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "myd_123456/EditMasters/myd_123456_v01f02_temp.wav": {
+      "size": 576080,
+      "status": "created"
+    }
+  },
+  "module": "sox_trim_loudnorm",
+  "stderr": "<DATETIME> INFO: ▶ Trimming myd_123456_v01f02_pm.wav\n<DATETIME> INFO:    noise_floor=-30.1dB → thresh=-27.1dB → 4.42%\n<DATETIME> INFO:    ✓ trimmed & padded → <SECONDS> (added 4.0s padding)\n<DATETIME> INFO: ▶ Loudnorm myd_123456_v01f02_temp.wav\nInput #0, wav, from '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav':\n  Duration: <TIME>, bitrate: 1152 kb/s\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s32 (24 bit), 1152 kb/s\n[Parsed_loudnorm_0 @ <ADDR>] Value -inf for parameter 'measured_I' out of range [-99 - 0]\n[fc#-1 @ <ADDR>] Error applying option 'measured_I' to filter 'loudnorm': Result too large\nError opening output file <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_em.wav.\nError opening output files: Result too large\n<DATETIME> ERROR:    Second pass failed: Command '['ffmpeg', '-hide_banner', '-y', '-i', '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav', '-af', 'loudnorm=dual_mono=true:linear=true:I=-20.0:LRA=7.0:TP=-2.0:measured_I=-inf:measured_LRA=0.00:measured_TP=-inf:measured_thresh=-70.00:offset=inf', '-f', 'wav', '-rf64', 'auto', '-c:a', 'pcm_s24le', '-ar', '96k', '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_em.wav']' returned non-zero exit status 222.\n<DATETIME> INFO: ✅ All done!\n",
+  "stdout": ""
+}

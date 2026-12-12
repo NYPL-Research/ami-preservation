@@ -1,0 +1,10 @@
+{
+  "args": [],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "prsv_list_ids",
+  "stderr": "Traceback (most recent call last):\n  File \"ami_scripts/prsv_list_ids.py\", line <N>, in <module>\n    from prsv_download import PreservicaClient, load_credentials, PreservicaError\nImportError: cannot import name 'PreservicaClient' from 'prsv_download' (<REPO>/tests/characterization/scenarios_inprocess/prsv_download.py)\n",
+  "stdout": ""
+}

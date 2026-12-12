@@ -1,0 +1,83 @@
+{
+  "args": [
+    "-o",
+    "<SANDBOX>/out"
+  ],
+  "calls": [
+    {
+      "body": "username=fake_prsv_user&password=fake_prsv_password&tenant=FAKETENANT",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": 30,
+      "url": "https://nypl.preservica.com/api/accesstoken/login",
+      "verify": true
+    },
+    {
+      "body": "q=%7B%22fields%22%3A+%5B%7B%22name%22%3A+%22xip.identifier%22%2C+%22values%22%3A+%5B%22ioCategory+AMIMedia%22%5D%7D%5D%7D&start=0&max=1000&metadata=specObject.amiId",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/content/search",
+      "verify": true
+    },
+    {
+      "body": "q=%7B%22fields%22%3A+%5B%7B%22name%22%3A+%22xip.identifier%22%2C+%22values%22%3A+%5B%22ioCategory+AMIMedia%22%5D%7D%5D%7D&start=2&max=1000&metadata=specObject.amiId",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/content/search",
+      "verify": true
+    },
+    {
+      "body": "q=%7B%22fields%22%3A+%5B%7B%22name%22%3A+%22xip.identifier%22%2C+%22values%22%3A+%5B%22ioCategory+AMIMedia%22%5D%7D%5D%7D&start=3&max=1000&metadata=specObject.amiId",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/content/search",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/prsv_all_ami_ids_2025-03-14.csv": {
+      "content": "amiId\n100001\n200002\n300003\n",
+      "size": 31,
+      "status": "created"
+    }
+  },
+  "module": "prsv_list_ids",
+  "stderr": "<DATETIME> INFO: Authenticated successfully\n<DATETIME> INFO: Fetched 2 IDs (total 2 so far)\n<DATETIME> INFO: Fetched 1 IDs (total 3 so far)\n<DATETIME> INFO: Total AMI IDs found: 3 (writing in sorted order)\n<DATETIME> INFO: Wrote all AMI IDs to <SANDBOX>/out/prsv_all_ami_ids_2025-03-14.csv\n",
+  "stdout": ""
+}

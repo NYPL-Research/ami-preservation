@@ -1,0 +1,44 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "capture_output": true,
+      "cmd": [
+        "aws",
+        "sts",
+        "get-caller-identity"
+      ],
+      "op": "run",
+      "svc": "proc",
+      "text": true,
+      "timeout": 10
+    },
+    {
+      "cmd": [
+        "aws",
+        "sso",
+        "login"
+      ],
+      "op": "call",
+      "svc": "proc"
+    },
+    {
+      "capture_output": true,
+      "cmd": [
+        "aws",
+        "sts",
+        "get-caller-identity"
+      ],
+      "op": "run",
+      "svc": "proc",
+      "text": true,
+      "timeout": 10
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "aws_auth",
+  "stderr": "",
+  "stdout": "🔍 Checking AWS authentication...\n❌ Not authenticated\nReason: Error when retrieving token from sso: Token has expired\n\n🔐 Running: aws sso login\n==================================================\n\n✅ SSO login successful!\n✅ Authentication verified!\n"
+}

@@ -1,0 +1,22 @@
+{
+  "args": [
+    "-d",
+    "vendor",
+    "-v",
+    "-o",
+    "vendor.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "vendor.csv": {
+      "content": "filePath,asset.referenceFilename,technical.filename,technical.extension,technical.fileSize.measure,technical.dateCreated,technical.dateCreatedText,technical.fileFormat,technical.audioCodec,technical.videoCodec,technical.durationMilli.measure,technical.durationHuman,mediaType,asset.fileRole,bibliographic.vernacularDivisionCode,driveID,bibliographic.primaryID,bibliographic.cmsCollectionID,source.object.type,source.object.format,inhouse_bag_batch_id\nvendor/mya_444444_a01_pm.wav,mya_444444_a01_pm.wav,mya_444444_a01_pm,wav,288068,<DATE>,<DATE>,Wave,PCM,,1000,00:00:01.000,audio,pm,mya,,444444,MSS12345,audio cassette analog,Compact cassette,\nvendor/mya_444444_a01_pm_broken.wav,mya_444444_a01_pm_broken.wav,mya_444444_a01_pm_broken,wav,288068,<DATE>,<DATE>,Wave,PCM,,1000,00:00:01.000,audio,broken,mya,,444444,,,,\n",
+      "size": 834,
+      "status": "created"
+    }
+  },
+  "module": "mediainfo_extractor",
+  "stderr": "<DATETIME> - INFO - Adding file to processing list: vendor/mya_444444_a01_pm.wav\n<DATETIME> - INFO - Adding file to processing list: vendor/mya_444444_a01_pm_broken.wav\n<DATETIME> - INFO - Reading JSON sidecar file: vendor/mya_444444_a01_pm.json\n<DATETIME> - INFO - Processed file data for: vendor/mya_444444_a01_pm.wav\n<DATETIME> - ERROR - Error reading JSON sidecar vendor/mya_444444_a01_pm_broken.json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n<DATETIME> - INFO - Processed file data for: vendor/mya_444444_a01_pm_broken.wav\n<DATETIME> - INFO - CSV file created successfully at vendor.csv\n",
+  "stdout": ""
+}

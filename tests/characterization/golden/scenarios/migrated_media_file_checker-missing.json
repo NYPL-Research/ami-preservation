@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/files.csv",
+    "-s",
+    "<SANDBOX>/spec.csv",
+    "-o",
+    "<SANDBOX>/missing.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "missing.csv": {
+      "content": "444444\n555555\n",
+      "size": 14,
+      "status": "created"
+    }
+  },
+  "module": "migrated_media_file_checker",
+  "stderr": "",
+  "stdout": "Count of missing IDs: 2\nCount of found IDs: 2\nMigrated objects missing files have been written to <SANDBOX>/missing.csv\n"
+}

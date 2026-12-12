@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/nope",
+    "-o",
+    "<SANDBOX>/out.mkv"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mkv_concatenator",
+  "stderr": "Error: Directory '<SANDBOX>/nope' does not exist or is not a directory.\n",
+  "stdout": ""
+}

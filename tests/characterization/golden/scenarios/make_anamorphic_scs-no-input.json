@@ -1,0 +1,10 @@
+{
+  "args": [],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "make_anamorphic_scs",
+  "stderr": "",
+  "stdout": "No input file or directory specified.\nusage: make_anamorphic_scs.py [-h] [-f FILE] [-d DIRECTORY] [-o OUTPUT]\n\nProcess MKV videos to anamorphic service copies.\n\noptions:\n  -h, --help            show this help message and exit\n  -f FILE, --file FILE  Single MKV file to process.\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory containing MKV files to process.\n  -o OUTPUT, --output OUTPUT\n                        Optional output directory for the processed files.\n"
+}

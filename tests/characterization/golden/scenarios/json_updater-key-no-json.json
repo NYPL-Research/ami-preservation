@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/empty",
+    "-k",
+    "bibliographic.barcode"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "json_updater",
+  "stderr": "INFO:root:No JSON files found in the source directory\n",
+  "stdout": ""
+}

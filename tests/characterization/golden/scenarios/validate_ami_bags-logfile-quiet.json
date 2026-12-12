@@ -1,0 +1,25 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "--metadata",
+    "-q",
+    "--log",
+    "<SANDBOX>/validation.log"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [
+    "bags/678901/data/PreservationMasters/.DS_Store"
+  ],
+  "files_written": {
+    "validation.log": {
+      "content": "<DATETIME> - INFO - Performing the following validations:\n    Checking Oxums,\n    Checking bag completeness,\n    Determining bag type,\n    Checking directory structure,\n    Checking filenames,\n    Validating JSON bag subtypes\n    Validating JSON metadata files\n\n<DATETIME> - INFO - To interpret log messages:\n    - WARNING: bag is valid but might have questionable features.\n    - ERROR: bag is out of spec and cannot be ingested.\n    - CRITICAL: script failure. Bag may be in or out of spec.\n    \n<DATETIME> - INFO - Checking 8 folder(s) in <SANDBOX>/bags\n<DATETIME> - ERROR - JSON metadata error: Duration mismatch in data/ServiceCopies/myd_456789_v01_sc.json: Duration mismatch (±1 ms): 5000 vs 1001\n<DATETIME> - ERROR - Invalid bag: <SANDBOX>/bags/456789\n<DATETIME> - ERROR - Bag incomplete or invalid oxum: Payload-Oxum validation failed. Expected 4 files and 1693955 bytes but found 3 files and 1535044 bytes\n<DATETIME> - ERROR - Error loading <SANDBOX>/bags/567890: 'Cannot load incomplete bag'\n<DATETIME> - ERROR - Bag root out of spec: Unrecognized files or directories found in bag root: ['notes.txt']\n<DATETIME> - ERROR - Invalid bag: <SANDBOX>/bags/678901\n<DATETIME> - ERROR - File location out of spec: Files in wrong directory: ['data/PreservationMasters/myd_789012_v01_sc.txt']\n<DATETIME> - ERROR - JSON metadata out of spec: technical.filename + extension != media filename: myd_789012_v01_em.flac != myd_789012_v02_em.flac\n<DATETIME> - ERROR - JSON metadata out of spec: JSON mismatch. Missing from metadata: {'myd_789012_v02_em.flac'}\n<DATETIME> - ERROR - Invalid bag: <SANDBOX>/bags/789012\n<DATETIME> - ERROR - Error loading <SANDBOX>/bags/890123: Expected bagit.txt does not exist: <SANDBOX>/bags/890123/bagit.txt\n<DATETIME> - INFO - Summary for directory: <SANDBOX>/bags\n<DATETIME> - INFO - 5 of 8 bags NOT ready for ingest\n<DATETIME> - INFO - Bags not ready: 456789, 567890, 678901, 789012, 890123\n<DATETIME> - INFO - 1 of 8 bags ready but with potential issues\n<DATETIME> - INFO - Bags with potential issues: 345678\n<DATETIME> - INFO - 2 of 8 bags fully ready\n<DATETIME> - INFO - Bags ready: 123456, 234567\n<DATETIME> - INFO - Detailed Error Counts:\n<DATETIME> - INFO -   JSON metadata error: Duration mismatch in data/ServiceCopies/myd_456789_v01_sc.json: Duration mismatch (±1 ms): 5000 vs 1001 : 1  (bags: 456789)\n<DATETIME> - INFO -   Cannot load incomplete bag : 1  (bags: 567890)\n<DATETIME> - INFO -   Unrecognized items in bag root : 1  (bags: 678901)\n<DATETIME> - INFO -   File in wrong directory : 1  (bags: 789012)\n<DATETIME> - INFO -   JSON mismatch in filenames vs. manifest : 1  (bags: 789012)\n<DATETIME> - INFO -   Expected bagit.txt does not exist: <SANDBOX>/bags/890123/bagit.txt : 1  (bags: 890123)\n<DATETIME> - INFO - Detailed Warning Counts:\n<DATETIME> - INFO -   JSON metadata out of spec : 2  (bags: 345678, 789012)\n<DATETIME> - INFO -   No recognized JSON subtype for this bag : 1  (bags: 789012)\n<DATETIME> - INFO -   Bag subtype unknown; tagging might be needed : 1  (bags: 789012)\n<DATETIME> - INFO -   Mismatch of PM & EM. Affected assets are ready for ingest. : 1  (bags: 789012)\n<DATETIME> - INFO -   Bag subtype not recognized : 1  (bags: 789012)\n",
+      "size": 4597,
+      "status": "created"
+    }
+  },
+  "module": "validate_ami_bags",
+  "stderr": "",
+  "stdout": "Now checking directory: <SANDBOX>/bags\n\n"
+}

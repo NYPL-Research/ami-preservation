@@ -1,0 +1,41 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/assets.csv",
+    "-r",
+    "<SANDBOX>/repo",
+    "-d",
+    "<SANDBOX>/dest",
+    "-i",
+    "123456",
+    "-s"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "aws",
+        "s3",
+        "cp",
+        "s3://repo-transcoded-web-media//-high.m4a",
+        "<SANDBOX>/dest/myd_123456_v01_pm.m4a"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "aws",
+        "s3",
+        "cp",
+        "s3://repo-transcoded-web-media/d4e5f6a7-b8c9-4012-9def-012345678901/d4e5f6a7-b8c9-4012-9def-012345678901-high.mp4",
+        "<SANDBOX>/dest/myd_123456_v01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_repo_file",
+  "stderr": "",
+  "stdout": "Downloading /-high.m4a to <SANDBOX>/dest/myd_123456_v01_pm.m4a\nDownloading d4e5f6a7-b8c9-4012-9def-012345678901/d4e5f6a7-b8c9-4012-9def-012345678901-high.mp4 to <SANDBOX>/dest/myd_123456_v01_sc.mp4\n"
+}

@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos",
+    "-o",
+    "<SANDBOX>/out",
+    "--extract-subs-only",
+    "--srt-only"
+  ],
+  "commands": [],
+  "exit_code": 2,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "iso_transcoder_makemkv",
+  "stderr": "usage: iso_transcoder_makemkv.py [-h] -i I -o O [-f] [--extract-subs-only]\n                                 [--srt-only]\niso_transcoder_makemkv.py: error: Use only one of --extract-subs-only or --srt-only.\n",
+  "stdout": ""
+}

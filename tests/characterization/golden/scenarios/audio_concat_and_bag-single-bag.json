@@ -1,0 +1,91 @@
+{
+  "args": [
+    "-b",
+    "<SANDBOX>/in/myd_123456_v01f01",
+    "-o",
+    "<SANDBOX>/out"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "<SANDBOX>/out/myd_123456_v01f01/PreservationMasters/file_list.txt",
+        "-c:a",
+        "flac",
+        "<SANDBOX>/out/myd_123456_v01f01/PreservationMasters/myd_123456_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-f",
+        "concat",
+        "-safe",
+        "0",
+        "-i",
+        "<SANDBOX>/out/myd_123456_v01f01/EditMasters/file_list.txt",
+        "-c:a",
+        "flac",
+        "<SANDBOX>/out/myd_123456_v01f01/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/myd_123456_v01f01/bag-info.txt": {
+      "content": "Bag-Software-Agent: bagit.py v1.9.0 <https://github.com/LibraryOfCongress/bagit-python>\nBagging-Date: <DATE>\nPayload-Oxum: 73390.5\n",
+      "size": 135,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/bagit.txt": {
+      "content": "BagIt-Version: 0.97\nTag-File-Character-Encoding: UTF-8\n",
+      "size": 55,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/data/EditMasters/myd_123456_v01f01_em.flac": {
+      "size": 35876,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/data/EditMasters/myd_123456_v01f01_em.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01f01_em.flac\",\n        \"fileRole\": \"em\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"title\": \"Test recording\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01f01_em\",\n        \"extension\": \"flac\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 35876,\n            \"unit\": \"B\"\n        },\n        \"dateCreated\": \"<DATE>\",\n        \"durationHuman\": \"00:00:02\",\n        \"durationMilli\": {\n            \"measure\": 2000,\n            \"unit\": \"ms\"\n        },\n        \"audioCodec\": \"FLAC\",\n        \"signalNotes\": \"Program Split into Parts Due to File Size Limitation, Concatenated upon Delivery by NYPL; tape hiss\"\n    }\n}",
+      "size": 739,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/data/Images/myd_123456_v01f01_assetfront.JPG": {
+      "size": 160,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/data/PreservationMasters/myd_123456_v01f01_pm.flac": {
+      "size": 35876,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/data/PreservationMasters/myd_123456_v01f01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01f01_pm.flac\",\n        \"fileRole\": \"pm\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"title\": \"Test recording\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01f01_pm\",\n        \"extension\": \"flac\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 35876,\n            \"unit\": \"B\"\n        },\n        \"dateCreated\": \"<DATE>\",\n        \"durationHuman\": \"00:00:02\",\n        \"durationMilli\": {\n            \"measure\": 2000,\n            \"unit\": \"ms\"\n        },\n        \"audioCodec\": \"FLAC\",\n        \"signalNotes\": \"Program Split into Parts Due to File Size Limitation, Concatenated upon Delivery by NYPL; tape hiss\"\n    }\n}",
+      "size": 739,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/manifest-md5.txt": {
+      "content": "bed840d3257bab4630a0fa35f0049210  data/EditMasters/myd_123456_v01f01_em.flac\n<DATE-DEPENDENT>  data/EditMasters/myd_123456_v01f01_em.json\n1954dbc2b706462a90787a7d07bfab34  data/Images/myd_123456_v01f01_assetfront.JPG\nbed840d3257bab4630a0fa35f0049210  data/PreservationMasters/myd_123456_v01f01_pm.flac\n<DATE-DEPENDENT>  data/PreservationMasters/myd_123456_v01f01_pm.json\n",
+      "size": 403,
+      "status": "created"
+    },
+    "out/myd_123456_v01f01/tagmanifest-md5.txt": {
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nea91ecb78986505a455b57dce321ae1e manifest-md5.txt\n",
+      "size": 139,
+      "status": "created"
+    }
+  },
+  "module": "audio_concat_and_bag",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, concat, from '<SANDBOX>/out/myd_123456_v01f01/PreservationMasters/file_list.txt':\n  Duration: N/A, start: 0.000000, bitrate: N/A\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s16\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> flac (native))\nPress [q] to stop, [?] for help\nOutput #0, flac, to '<SANDBOX>/out/myd_123456_v01f01/PreservationMasters/myd_123456_v01f01_pm.flac':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s16, 128 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 flac\n[out#0/flac @ <ADDR>] video:0KiB audio:27KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 30.032621%\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, concat, from '<SANDBOX>/out/myd_123456_v01f01/EditMasters/file_list.txt':\n  Duration: N/A, start: 0.000000, bitrate: N/A\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s16\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> flac (native))\nPress [q] to stop, [?] for help\nOutput #0, flac, to '<SANDBOX>/out/myd_123456_v01f01/EditMasters/myd_123456_v01f01_em.flac':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s16, 128 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 flac\n[out#0/flac @ <ADDR>] video:0KiB audio:27KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 30.032621%\n",
+  "stdout": "Copied image myd_123456_v01f01_assetfront.JPG to <SANDBOX>/out/myd_123456_v01f01/Images\nConcatenated file created at <SANDBOX>/out/myd_123456_v01f01/PreservationMasters/myd_123456_v01f01_pm.flac\nDuration check passed.\nUpdated JSON metadata at <SANDBOX>/out/myd_123456_v01f01/PreservationMasters/myd_123456_v01f01_pm.json\nConcatenated file created at <SANDBOX>/out/myd_123456_v01f01/EditMasters/myd_123456_v01f01_em.flac\nDuration check passed.\nUpdated JSON metadata at <SANDBOX>/out/myd_123456_v01f01/EditMasters/myd_123456_v01f01_em.json\nCreated BagIt bag for <SANDBOX>/out/myd_123456_v01f01\n"
+}

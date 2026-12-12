@@ -1,0 +1,59 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/myh_123456_v01_pm.mkv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mpv",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "a",
+        "<SANDBOX>/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "v",
+        "<SANDBOX>/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mpv",
+        "--autofit=75%",
+        "--geometry=+0+0",
+        "<SANDBOX>/myh_123456_v01_pm.mkv",
+        "--lavfi-complex=[aid1]asplit=3[ao][a1][a2];[a1]avectorscope=s=324x324,format=yuv420p[vec];[vec]drawbox=x=0:y=0:w=iw:h=ih:color=green:t=2[vec_b];[vec_b]drawtext=fontsize=24:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=10:text='CH 1+2'[vec_t];[a2]aformat=channel_layouts=stereo,showvolume=f=0.5:b=4:w=180:h=40:dm=3[vol];[vid1]format=yuv420p,split=2[vid][vid_wave];[vid]scale=480:324,setsar=1,signalstats=out=brng:c=<ADDR>,format=yuv420p[vid_scaled];[vid_wave]scale=960:162,setsar=1,waveform=filter=lowpass:scale=ire:graticule=green:intensity=0.2:flags=numbers+dots[wave];[vec_t][vol]overlay=x=10:y=H-h-10[vec_ov];[vec_ov]scale=480:324[vec_scaled];[vid_scaled][vec_scaled]hstack=inputs=2[video_and_scope];[video_and_scope][wave]vstack=inputs=2[vo]"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "qc_scope_visualizer",
+  "stderr": "",
+  "stdout": "Executing command:\nmpv --autofit=75% --geometry=+0+0 <SANDBOX>/myh_123456_v01_pm.mkv --lavfi-complex=[aid1]asplit=3[ao][a1][a2];[a1]avectorscope=s=324x324,format=yuv420p[vec];[vec]drawbox=x=0:y=0:w=iw:h=ih:color=green:t=2[vec_b];[vec_b]drawtext=fontsize=24:fontcolor=white:box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=10:text='CH 1+2'[vec_t];[a2]aformat=channel_layouts=stereo,showvolume=f=0.5:b=4:w=180:h=40:dm=3[vol];[vid1]format=yuv420p,split=2[vid][vid_wave];[vid]scale=480:324,setsar=1,signalstats=out=brng:c=<ADDR>,format=yuv420p[vid_scaled];[vid_wave]scale=960:162,setsar=1,waveform=filter=lowpass:scale=ire:graticule=green:intensity=0.2:flags=numbers+dots[wave];[vec_t][vol]overlay=x=10:y=H-h-10[vec_ov];[vec_ov]scale=480:324[vec_scaled];[vid_scaled][vec_scaled]hstack=inputs=2[video_and_scope];[video_and_scope][wave]vstack=inputs=2[vo]\n"
+}

@@ -1,0 +1,72 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "--check_and_upload",
+    "--transcode",
+    "--dry_run"
+  ],
+  "calls": [
+    {
+      "aws_access_key_id": null,
+      "aws_secret_access_key": null,
+      "aws_session_token": null,
+      "op": "Session",
+      "profile_name": null,
+      "region_name": null,
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "sts",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {},
+      "op": "sts.get_caller_identity",
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "s3",
+      "svc": "aws"
+    },
+    {
+      "op": "s3.get_paginator",
+      "operation": "list_objects_v2",
+      "svc": "aws"
+    },
+    {
+      "kwargs": {
+        "Bucket": "ami-carnegie-servicecopies",
+        "Prefix": "myd_100001_v01_sc."
+      },
+      "op": "s3.paginate",
+      "operation": "list_objects_v2",
+      "svc": "aws"
+    },
+    {
+      "op": "s3.get_paginator",
+      "operation": "list_objects_v2",
+      "svc": "aws"
+    },
+    {
+      "kwargs": {
+        "Bucket": "ami-carnegie-servicecopies",
+        "Prefix": "mym_200002_v01f0"
+      },
+      "op": "s3.paginate",
+      "operation": "list_objects_v2",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_to_s3",
+  "stderr": "",
+  "stdout": "\n*** DRY RUN MODE ***\n\n--- MODE: Standard SSO (Bucket: ami-carnegie-servicecopies) ---\n\nProcessing: <SANDBOX>/bags\n\nChecking bag: 300003\n  -> WARNING: Skipping bucket check due to validation errors (e.g. invalid filename, mismatching JSON, etc.).\n\nChecking bag: 100001\n  - myd_100001_v01_sc.json: Found\n  - myd_100001_v01_sc.mp4: Found\n\nChecking bag: 200002\n  - mym_200002_v01f02_em.flac: Not Found\n  - mym_200002_v01f02_em.json: Not Found\n  - mym_200002_v01f01_em.flac: Found\n  - mym_200002_v01f01_em.json: Found\n[DRY RUN] Upload: <WORK>/tmp/<TMPNAME>/mym_200002_v01f02_em.json -> s3://ami-carnegie-servicecopies/mym_200002_v01f02_em.json\n[DRY RUN] Upload: <WORK>/tmp/<TMPNAME>/mym_200002_v01f02_em.mp4 -> s3://ami-carnegie-servicecopies/mym_200002_v01f02_em.mp4\n\nChecking bag: 400004\n  -> WARNING: No EM or SC files found in bag.\n\n=== Summary: <SANDBOX>/bags ===\nBags: 4 | IDs: ['100001', '200002', '300003', '400004']\n[DRY RUN] Uploaded: 1 MP4, 0 WAV, 0 FLAC, 1 JSON\nNeeds Upload: ['mym_200002']\nEmpty/Issue Bags: ['scb_400004']\n"
+}

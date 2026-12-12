@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-u",
+    "user",
+    "-p",
+    "secret",
+    "-m",
+    "<SANDBOX>/media",
+    "-o",
+    "<SANDBOX>/out",
+    "-c",
+    "<REPO>/ami_scripts/config.json",
+    "-d",
+    "NYPL"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "create_media_json",
+  "stderr": "<DATETIME> ERROR Failed to connect to Filemaker server: Request error: HTTPSConnectionPool(host='127.0.0.1', port=1): Max retries exceeded with url: /fmi/data/v1/databases/AMI/sessions/ (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at <ADDR>>: Failed to establish a new connection: [Errno 61] Connection refused'))\n",
+  "stdout": ""
+}

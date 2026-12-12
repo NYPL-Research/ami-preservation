@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-b",
+    "<SANDBOX>/bucket.tsv",
+    "-s",
+    "<SANDBOX>/streaming_ok.csv"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "compare_aws_eavie",
+  "stderr": "",
+  "stdout": "Extracting unique IDs from the bucket CSV...\nSkipping malformed row 4: ['noid.mp4']\nSkipping malformed row 6: []\nFound 3 unique IDs in the bucket.\nComparing IDs with the streaming platform list...\nFound 0 IDs with issues.\nNo issues found.\n"
+}

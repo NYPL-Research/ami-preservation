@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/isos"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "iso_checker",
+  "stderr": "",
+  "stdout": "\nProcessing: <SANDBOX>/isos/myd_111111_v01_pm.iso\nFile System Types: ISO 9660, UDF\n\nProcessing: <SANDBOX>/isos/myd_555555_v01_pm.iso\nFile System Types: ISO 9660, UDF\n\nProcessing: <SANDBOX>/isos/myd_777777_v01_pm.iso\nFile System Types: \n\nProcessing: <SANDBOX>/isos/myd_222222_v01_pm.iso\nFile System Types: ISO 9660\n\nProcessing: <SANDBOX>/isos/myd_444444_v01_pm.ISO\nFile System Types: ISO 9660, UDF\n\nProcessing: <SANDBOX>/isos/myd_666666_v01_pm.iso\nFile System Types: ISO 9660, UDF\n\nProcessing: <SANDBOX>/isos/nested/myd_333333_v01_pm.iso\nFile System Types: UDF\n\nProcessing Summary:\nTotal ISO files: 7\nSize as expected: 6\nSize not as expected: 1\n\nFiles with unexpected size or errors:\n  - <SANDBOX>/isos/myd_555555_v01_pm.iso\n\nFile System Types Summary:\nISO 9660: 5\nUDF: 5\n"
+}

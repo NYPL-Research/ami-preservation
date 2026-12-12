@@ -1,0 +1,116 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/discs",
+    "-p",
+    "myd",
+    "-e"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate,bits_per_raw_sample,bits_per_sample",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r01_pm.aea"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r01_pm.aea",
+        "-af",
+        "loudnorm=dual_mono=true:I=-23.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate,bits_per_raw_sample,bits_per_sample",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r02_pm.aea"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r02_pm.aea",
+        "-af",
+        "loudnorm=dual_mono=true:I=-23.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "discs/444444/track 1.aea",
+    "discs/444444/track 2.aea",
+    "discs/444444/tracklist.csv"
+  ],
+  "files_written": {
+    "discs/EditMasters/myd_444444_v01f01r01_em.wav": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/EditMasters/myd_444444_v01f01r02_em.wav": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_444444_v01f01.csv": {
+      "content": "track,title\n1,a\n2,b\n",
+      "size": 20,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_444444_v01f01r01_pm.aea": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/PreservationMasters/myd_444444_v01f01r02_pm.aea": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/Processed/444444/track 1.aea": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/Processed/444444/track 2.aea": {
+      "size": 2800,
+      "status": "created"
+    },
+    "discs/Processed/444444/tracklist.csv": {
+      "content": "track,title\n1,a\n2,b\n",
+      "size": 20,
+      "status": "created"
+    }
+  },
+  "module": "cd_processing",
+  "stderr": "",
+  "stdout": "\nDetected MiniDisc package in 444444\n   ↳ Renamed CSV: myd_444444_v01f01.csv\n   ↳ Created PM: myd_444444_v01f01r01_pm.aea\n   ↳ Created PM: myd_444444_v01f01r02_pm.aea\n   → Moved 444444 to Processed/\n\nNow creating MiniDisc Edit Masters with loudnorm…\n   ↳ myd_444444_v01f01r01_pm.aea: running first-pass loudnorm analysis…\n     ⚠  could not find JSON in ffmpeg output; copying as-is.\n     └─ stderr preview:\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aea @ <ADDR>] Format aea detected only with low score of 1, misdetection possible!\n[aea @ <ADDR>] Channels 65 not supported!\n[in#0 @ <ADDR>] Error opening input: Invalid data found when processing input\nError opening input file <SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r01_pm.aea.\nError opening input files: Invalid data found when processing input\n   ↳ myd_444444_v01f01r02_pm.aea: running first-pass loudnorm analysis…\n     ⚠  could not find JSON in ffmpeg output; copying as-is.\n     └─ stderr preview:\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aea @ <ADDR>] Format aea detected only with low score of 1, misdetection possible!\n[aea @ <ADDR>] Channels 65 not supported!\n[in#0 @ <ADDR>] Error opening input: Invalid data found when processing input\nError opening input file <SANDBOX>/discs/PreservationMasters/myd_444444_v01f01r02_pm.aea.\nError opening input files: Invalid data found when processing input\nMiniDisc Edit Master generation complete.\nAll Preservation Masters created.\nAll done (join+edit mode).\n\n✅ All Preservation Masters have matching CUE sheets. You’re all good!\n"
+}

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/empty"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "fix_sc_sidecars",
+  "stderr": "<DATETIME> - INFO - Searching for bags in directory: <SANDBOX>/empty\n<DATETIME> - WARNING - No valid BagIt bags found in <SANDBOX>/empty. Make sure bags contain a 'bagit.txt' file.\n",
+  "stdout": ""
+}

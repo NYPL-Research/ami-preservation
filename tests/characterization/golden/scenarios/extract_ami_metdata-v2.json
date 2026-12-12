@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/ami-metadata",
+    "-o",
+    "<SANDBOX>/out/summary.xlsx"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/summary.xlsx": {
+      "size": 6728,
+      "status": "created"
+    }
+  },
+  "module": "extract_ami_metdata",
+  "stderr": "",
+  "stdout": "Scanning schema version <VERSION> at: <SANDBOX>/ami-metadata/versions/2.0/schema...\n[WARNING] Failed to read or parse <SANDBOX>/ami-metadata/versions/2.0/schema/digitized_broken.json: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)\nProcessed 10 records from version <VERSION> Generating Excel workbook...\nSuccess! Excel report generated at: <SANDBOX>/out/summary.xlsx\n"
+}

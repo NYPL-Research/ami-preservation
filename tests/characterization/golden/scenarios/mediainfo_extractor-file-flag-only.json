@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-f",
+    "drive/MDR000123/PreservationMasters/myd_123456_v01_pm.mkv",
+    "-o",
+    "out.csv"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediainfo_extractor",
+  "stderr": "Traceback (most recent call last):\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_code\n    exec(code, run_globals)\n  File \"ami_scripts/mediainfo_extractor.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/mediainfo_extractor.py\", line <N>, in main\n    extractor.run(args)\n  File \"ami_scripts/mediainfo_extractor.py\", line <N>, in run\n    top_directory = Path(args.directory)\n  File \"<PYTHON>/lib/python3.10/pathlib.py\", line <N>, in __new__\n    self = cls._from_parts(args)\n  File \"<PYTHON>/lib/python3.10/pathlib.py\", line <N>, in _from_parts\n    drv, root, parts = self._parse_args(args)\n  File \"<PYTHON>/lib/python3.10/pathlib.py\", line <N>, in _parse_args\n    a = os.fspath(a)\nTypeError: expected str, bytes or os.PathLike object, not NoneType\n",
+  "stdout": ""
+}

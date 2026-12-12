@@ -1,0 +1,10 @@
+{
+  "args": [],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_mdr_aggregator",
+  "stderr": "",
+  "stdout": "\u001b[91mMissing environment variables. Please check your .zshrc.\u001b[0m\n"
+}

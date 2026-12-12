@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-d",
+    "nope",
+    "-o",
+    "out.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediainfo_extractor",
+  "stderr": "<DATETIME> - ERROR - Invalid directory path\n",
+  "stdout": ""
+}

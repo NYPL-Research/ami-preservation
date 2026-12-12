@@ -1,0 +1,26 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "check_fm_media_records",
+  "stderr": "Found 5 media files in <SANDBOX>/batch\nUnable to connect to FileMaker: fake: connection refused\n",
+  "stdout": ""
+}

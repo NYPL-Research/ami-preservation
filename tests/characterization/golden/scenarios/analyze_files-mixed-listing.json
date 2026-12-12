@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/listing.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "analyze_files",
+  "stderr": "",
+  "stdout": "Analyzing listing.csv...\n\n--- Analysis Results ---\n(1) Unique 6-digit IDs:          8\n(2) Total FLAC files:           2\n(3) FLAC without matching MP4:  1\n(4) Total MP4 files:            6\n(5) Total JSON files:           6\n(6) Non-conforming filenames:   3\n(*) TOTAL MEDIA FILES:          11 (MP4 + FLAC + MKV/MOV/etc)\n\n--- Discrepancy Analysis ---\n(A) MP4s without matching JSON: 2\n(B) JSONs without matching MP4: 2\n\nFirst 5 MP4s missing JSON (examples):\n  - myh_789012_v01_sc.mp4\n  - myd_456789_v01_sc.mp4\n"
+}

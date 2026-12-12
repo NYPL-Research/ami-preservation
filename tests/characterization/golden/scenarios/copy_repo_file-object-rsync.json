@@ -1,0 +1,69 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/assets.csv",
+    "-r",
+    "<SANDBOX>/repo",
+    "-d",
+    "<SANDBOX>/dest",
+    "-i",
+    "123456",
+    "-i",
+    "1126_7993",
+    "-i",
+    "999999"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediainfo",
+        "--Inform=General;%Format%,%FormatProfile%",
+        "<SANDBOX>/repo/a1/a1b2/c3d4/e5f6/4789/8abc/def0/1234/56/a1b2c3d4-e5f6-4789-8abc-def012345678"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "rsync",
+        "-tv",
+        "--progress",
+        "<SANDBOX>/repo/a1/a1b2/c3d4/e5f6/4789/8abc/def0/1234/56/a1b2c3d4-e5f6-4789-8abc-def012345678",
+        "<SANDBOX>/dest/myd_123456_v01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediainfo",
+        "--Inform=General;%Format%,%FormatProfile%",
+        "<SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "rsync",
+        "-tv",
+        "--progress",
+        "<SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890",
+        "<SANDBOX>/dest/mao_1126_7993_v01_pm.unknown"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/mao_1126_7993_v01_pm.unknown": {
+      "size": 9,
+      "status": "created"
+    },
+    "dest/myd_123456_v01_pm.wav": {
+      "size": 108,
+      "status": "created"
+    }
+  },
+  "module": "copy_repo_file",
+  "stderr": "",
+  "stdout": "Could not find files listed in CSV for ID: 999999\nDownloading <SANDBOX>/repo/a1/a1b2/c3d4/e5f6/4789/8abc/def0/1234/56/a1b2c3d4-e5f6-4789-8abc-def012345678 to <SANDBOX>/dest/myd_123456_v01_pm.wav\na1b2c3d4-e5f6-4789-8abc-def012345678\n\n            108 100%    <RATE>    <TIME>  \n            108 100%    <RATE>    <TIME> (xfr#1, to-chk=0/1)\n\nsent 217 bytes  received 35 bytes  <RATE>\ntotal size is 108  speedup is 0.43\nWarning: Source file not found at <SANDBOX>/repo/b2/b2c3/d4e5/f6a7/4890/9bcd/ef01/2345/67/b2c3d4e5-f6a7-4890-9bcd-ef0123456789\nDownloading <SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890 to <SANDBOX>/dest/mao_1126_7993_v01_pm.unknown\nc3d4e5f6-a7b8-4901-8cde-f01234567890\n\n              9 100%    <RATE>    <TIME>  \n              9 100%    <RATE>    <TIME> (xfr#1, to-chk=0/1)\n\nsent 118 bytes  received 35 bytes  <RATE>\ntotal size is 9  speedup is 0.06\n"
+}

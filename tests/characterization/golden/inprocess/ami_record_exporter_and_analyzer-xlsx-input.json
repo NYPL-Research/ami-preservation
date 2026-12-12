@@ -1,0 +1,57 @@
+{
+  "args": [
+    "-u",
+    "fake_fm_user",
+    "-p",
+    "fake_fm_password",
+    "-i",
+    "<SANDBOX>/ids.xlsx",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_FMDB",
+      "kwargs": {},
+      "layout": "fake_layout",
+      "op": "Server",
+      "password": "fake_fm_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_fm_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "body": "grant_type=client_credentials",
+      "headers": {
+        "Authorization": "Basic ZmFrZS1jbGllbnQtaWQ6ZmFrZS1jbGllbnQtc2VjcmV0",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "bookops-nypl-platform/0.4.0"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        3,
+        3
+      ],
+      "url": "https://oauth.fake.invalid/oauth/token",
+      "verify": true
+    },
+    {
+      "op": "logout",
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_record_exporter_and_analyzer",
+  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - PlatformAPIClient - INFO - Successfully connected to the Platform API.\n<DATETIME> - __main__ - ERROR - No valid SPEC AMI IDs found in input file\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\n",
+  "stdout": ""
+}

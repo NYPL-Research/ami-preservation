@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_444444",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_444444/PreservationMasters/myd_444444_v01f01_pm.iso": {
+      "size": 2100,
+      "status": "created"
+    }
+  },
+  "module": "audio_processing",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_444444\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 0, EM WAV: 0, PM FLAC: 0, EM FLAC: 0, ISO: 1\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Copied ISO file: myd_444444_v01f01_pm.iso\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - WARNING - No FLAC files found in <SANDBOX>/dest/myd_444444/EditMasters to generate Service Copies from.\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 0, EM FLAC: 0, Service Copies: 0\n<DATETIME> - INFO - Processing completed successfully!\n",
+  "stdout": "The following directories appear to be data-disc migrations without Edit Master folders:\n  <SANDBOX>/dest/myd_444444/PreservationMasters\n\n"
+}

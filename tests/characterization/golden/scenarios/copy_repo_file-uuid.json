@@ -1,0 +1,45 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/assets.csv",
+    "-r",
+    "<SANDBOX>/repo",
+    "-d",
+    "<SANDBOX>/dest",
+    "--uuid",
+    "c3d4e5f6-a7b8-4901-8cde-f01234567890",
+    "--uuid",
+    "not-a-known-uuid"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediainfo",
+        "--Inform=General;%Format%,%FormatProfile%",
+        "<SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "rsync",
+        "-tv",
+        "--progress",
+        "<SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890",
+        "<SANDBOX>/dest/mao_1126_7993_v01_pm.unknown"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/mao_1126_7993_v01_pm.unknown": {
+      "size": 9,
+      "status": "created"
+    }
+  },
+  "module": "copy_repo_file",
+  "stderr": "",
+  "stdout": "Could not find file listed in CSV for UUID: not-a-known-uuid\nDownloading <SANDBOX>/repo/c3/c3d4/e5f6/a7b8/4901/8cde/f012/3456/78/c3d4e5f6-a7b8-4901-8cde-f01234567890 to <SANDBOX>/dest/mao_1126_7993_v01_pm.unknown\nc3d4e5f6-a7b8-4901-8cde-f01234567890\n\n              9 100%    <RATE>    <TIME>  \n              9 100%    <RATE>    <TIME> (xfr#1, to-chk=0/1)\n\nsent 118 bytes  received 35 bytes  <RATE>\ntotal size is 9  speedup is 0.06\n"
+}

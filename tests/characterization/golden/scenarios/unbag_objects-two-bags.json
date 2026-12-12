@@ -1,0 +1,86 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/shipment"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [
+    "shipment/Audio/234567/bag-info.txt",
+    "shipment/Audio/234567/bagit.txt",
+    "shipment/Audio/234567/data/.DS_Store",
+    "shipment/Audio/234567/data/EditMasters/myd_234567_v01_em.flac",
+    "shipment/Audio/234567/data/EditMasters/myd_234567_v01_em.json",
+    "shipment/Audio/234567/data/Images/myd_234567_v01_assetfront.jpg",
+    "shipment/Audio/234567/data/PreservationMasters/._myd_234567_v01_pm.flac",
+    "shipment/Audio/234567/data/PreservationMasters/myd_234567_v01_pm.cue",
+    "shipment/Audio/234567/data/PreservationMasters/myd_234567_v01_pm.flac",
+    "shipment/Audio/234567/data/PreservationMasters/myd_234567_v01_pm.json",
+    "shipment/Audio/234567/manifest-md5.txt",
+    "shipment/Audio/234567/tagmanifest-md5.txt",
+    "shipment/Audio/234567/tags/myd_234567_v01_pm.flac.md5",
+    "shipment/Video/123456/bag-info.txt",
+    "shipment/Video/123456/bagit.txt",
+    "shipment/Video/123456/data/PreservationMasters/myd_123456_v01_pm.json",
+    "shipment/Video/123456/data/PreservationMasters/myd_123456_v01_pm.mkv",
+    "shipment/Video/123456/data/ServiceCopies/myd_123456_v01_sc.json",
+    "shipment/Video/123456/data/ServiceCopies/myd_123456_v01_sc.mp4",
+    "shipment/Video/123456/manifest-md5.txt",
+    "shipment/Video/123456/tagmanifest-md5.txt"
+  ],
+  "files_written": {
+    "shipment/EditMasters/myd_234567_v01_em.flac": {
+      "size": 21485,
+      "status": "created"
+    },
+    "shipment/EditMasters/myd_234567_v01_em.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_234567_v01_em.flac\",\n        \"fileRole\": \"em\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"234567\",\n        \"cmsItemID\": \"234567\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_234567_v01_em\",\n        \"extension\": \"flac\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 21485,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1000,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.000\",\n        \"audioCodec\": \"FLAC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio reel analog\",\n            \"format\": \"quarter-inch open-reel audio\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2028,
+      "status": "created"
+    },
+    "shipment/Images/myd_234567_v01_assetfront.jpg": {
+      "size": 10,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_123456_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_pm.mkv\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_pm\",\n        \"extension\": \"mkv\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"Matroska\",\n        \"fileSize\": {\n            \"measure\": 1529851,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"PCM\",\n        \"videoCodec\": \"FFV1\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2597,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_123456_v01_pm.mkv": {
+      "size": 1529851,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_234567_v01_pm.cue": {
+      "content": "FILE \"myd_234567_v01_pm.flac\" WAVE\n",
+      "size": 35,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_234567_v01_pm.flac": {
+      "size": 34019,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_234567_v01_pm.flac.md5": {
+      "content": "abc",
+      "size": 3,
+      "status": "created"
+    },
+    "shipment/PreservationMasters/myd_234567_v01_pm.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_234567_v01_pm.flac\",\n        \"fileRole\": \"pm\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"234567\",\n        \"cmsItemID\": \"234567\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_234567_v01_pm\",\n        \"extension\": \"flac\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"FLAC\",\n        \"fileSize\": {\n            \"measure\": 34019,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1000,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.000\",\n        \"audioCodec\": \"FLAC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"audio reel analog\",\n            \"format\": \"quarter-inch open-reel audio\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2028,
+      "status": "created"
+    },
+    "shipment/ServiceCopies/myd_123456_v01_sc.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_sc.mp4\",\n        \"fileRole\": \"sc\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_sc\",\n        \"extension\": \"mp4\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"MPEG-4\",\n        \"fileSize\": {\n            \"measure\": 158911,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"AAC LC\",\n        \"videoCodec\": \"AVC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2596,
+      "status": "created"
+    },
+    "shipment/ServiceCopies/myd_123456_v01_sc.mp4": {
+      "size": 158911,
+      "status": "created"
+    }
+  },
+  "module": "unbag_objects",
+  "stderr": "",
+  "stdout": "Moving: myd_123456_v01_pm.mkv\nMoving: myd_123456_v01_pm.json\nMoving: myd_123456_v01_sc.json\nMoving: myd_123456_v01_sc.mp4\nMoving: myd_234567_v01_pm.flac.md5\nMoving: myd_234567_v01_assetfront.jpg\nMoving: myd_234567_v01_pm.json\nMoving: myd_234567_v01_pm.flac\nMoving: ._myd_234567_v01_pm.flac\nMoving: myd_234567_v01_pm.cue\nMoving: myd_234567_v01_em.json\nMoving: myd_234567_v01_em.flac\nDeleted residue file: tagmanifest-md5.txt\nDeleted residue file: bagit.txt\nDeleted residue file: bag-info.txt\nDeleted residue file: manifest-md5.txt\nDeleted residue file: ._myd_234567_v01_pm.flac\nDeleted residue file: tagmanifest-md5.txt\nDeleted residue file: bagit.txt\nDeleted residue file: bag-info.txt\nDeleted residue file: manifest-md5.txt\nDeleted residue file: .DS_Store\nDeleting empty directory: PreservationMasters\nDeleting empty directory: ServiceCopies\nDeleting empty directory: Images\nDeleting empty directory: PreservationMasters\nDeleting empty directory: EditMasters\nDeleting empty directory: data\nDeleting empty directory: tags\nDeleting empty directory: data\nDeleting empty directory: 123456\nDeleting empty directory: 234567\nDeleting empty directory: Video\nDeleting empty directory: Audio\n"
+}

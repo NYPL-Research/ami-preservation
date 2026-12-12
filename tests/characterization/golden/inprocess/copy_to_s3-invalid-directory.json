@@ -1,0 +1,41 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/nope"
+  ],
+  "calls": [
+    {
+      "aws_access_key_id": null,
+      "aws_secret_access_key": null,
+      "aws_session_token": null,
+      "op": "Session",
+      "profile_name": null,
+      "region_name": null,
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "sts",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {},
+      "op": "sts.get_caller_identity",
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "s3",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_to_s3",
+  "stderr": "Invalid directory: <SANDBOX>/nope\n",
+  "stdout": "--- MODE: Standard SSO (Bucket: ami-carnegie-servicecopies) ---\n\nProcessing: <SANDBOX>/nope\n"
+}

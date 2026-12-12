@@ -1,0 +1,48 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+    "-o",
+    "<SANDBOX>/out",
+    "--hd"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-n",
+        "-i",
+        "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:v",
+        "-map",
+        "0:a?",
+        "-filter:v",
+        "idet,bwdif=1,colormatrix=bt601:bt709,scale=1440:1080:flags=lanczos,pad=1920:1080:240:0",
+        "-c:v",
+        "prores_ks",
+        "-profile:v",
+        "3",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "48000",
+        "-stats",
+        "<SANDBOX>/out/myh_123456_v01_HD_prores.mov"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/myh_123456_v01_HD_prores.mov": {
+      "size": 6846729,
+      "status": "created"
+    }
+  },
+  "module": "transcode_prores",
+  "stderr": "[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/in/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 12252 kb/s\n  Stream #0:0: Video: ffv1, yuv422p10le(tv, bottom coded first (swapped)), 720x486, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> prores (prores_ks))\n  Stream #0:1 -> #0:1 (pcm_s24le (native) -> pcm_s24le (native))\nPress [q] to stop, [?] for help\n[swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\n[swscaler @ <ADDR>] [swscaler @ <ADDR>] No accelerated colorspace conversion found from yuv422p to bgr48le.\nOutput #0, mov, to '<SANDBOX>/out/myh_123456_v01_HD_prores.mov':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(tv, progressive), 1920x1080 [SAR 100:99 DAR 1600:891], q=2-31, 200 kb/s, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 prores_ks\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 pcm_s24le\n      DURATION        : <TIME>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:    12 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:    12 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:    12 BFF:     0 Progressive:     0 Undetermined:     0\n[out#0/mov @ <ADDR>] video:6572KiB audio:112KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.025186%\n",
+  "stdout": "Found 1 files to process.\n\nProcessing: myh_123456_v01_pm.mkv -> myh_123456_v01_HD_prores.mov\nMode: SD to HD Pillarbox (Deinterlaced)\n------------------------------------------------------------\n"
+}

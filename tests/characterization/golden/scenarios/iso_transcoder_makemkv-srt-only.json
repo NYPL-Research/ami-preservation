@@ -1,0 +1,137 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/isos",
+    "-o",
+    "<SANDBOX>/out",
+    "--srt-only"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "makemkvcon",
+        "-r",
+        "info",
+        "disc:9999"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "makemkvcon",
+        "mkv",
+        "iso:<SANDBOX>/isos/myd_111111_v01_pm.iso",
+        "all",
+        "<SANDBOX>/tmp/<TMPNAME>"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvmerge",
+        "-J",
+        "<SANDBOX>/tmp/<TMPNAME>/title_t00.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/tmp/<TMPNAME>/title_t00.mkv",
+        "tracks",
+        "2:<SANDBOX>/out/myd_111111_v01_sc_track2_eng.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/out/myd_111111_v01_sc_track2_eng.idx",
+        "-o",
+        "<SANDBOX>/out/myd_111111_v01_sc_track2_eng.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/tmp/<TMPNAME>/title_t00.mkv",
+        "tracks",
+        "3:<SANDBOX>/out/myd_111111_v01_sc_track3_eng.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/out/myd_111111_v01_sc_track3_eng.idx",
+        "-o",
+        "<SANDBOX>/out/myd_111111_v01_sc_track3_eng.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/tmp/<TMPNAME>/title_t00.mkv",
+        "tracks",
+        "4:<SANDBOX>/out/myd_111111_v01_sc_track4_chi.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "subtile-ocr",
+        "-l",
+        "chi_sim",
+        "-o",
+        "<SANDBOX>/out/myd_111111_v01_sc_track4_chi.srt",
+        "<SANDBOX>/out/myd_111111_v01_sc_track4_chi.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "isos/myd_111111_v01_pm.iso"
+  ],
+  "files_written": {
+    "out/PreservationMasters/myd_111111_v01_pm.iso": {
+      "size": 1435648,
+      "status": "created"
+    },
+    "out/ServiceCopies/myd_111111_v01_sc_eng.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    },
+    "out/ServiceCopies/myd_111111_v01_sc_eng_1.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    },
+    "out/ServiceCopies/myd_111111_v01_sc_track4_chi.idx": {
+      "content": "# VobSub index file, v7 (do not modify this line!)\nsize: 720x480\npalette: 000000, 0000ff, 00ff00, ff0000, ffff00, ff00ff, 00ffff, ffffff, 808000, 8080ff, 800080, 80ff80, 008080, ff8080, 555555, aaaaaa\nlangidx: 0\n\nid: zh, index: 0\ntimestamp: 00:00:00:105, filepos: 000000000\ntimestamp: 00:00:00:505, filepos: 000000800\ntimestamp: 00:00:00:905, filepos: 000001000\ntimestamp: 00:00:01:305, filepos: 000001800\ntimestamp: 00:00:01:705, filepos: 000002000\n",
+      "size": 450,
+      "status": "created"
+    },
+    "out/ServiceCopies/myd_111111_v01_sc_track4_chi.sub": {
+      "size": 10240,
+      "status": "created"
+    },
+    "out/ServiceCopies/myd_111111_v01_sc_track4_und_ocr_failed.srt": {
+      "content": "1\n00:00:00,105 --> 00:00:00,355\nTHECATISON THE TABLE\n\n\n2\n00:00:00,505 --> 00:00:00,755\nWE WERE AT THE PARK TODAY\n\n\n3\n00:00:00,905 --> 00:00:01,155\nTHISIS WHATYOU WANT\n\n\n4\n00:00:01,305 --> 00:00:01,555\nTHEY HAVE ONE FORYOU\n\n\n5\n00:00:01,705 --> 00:00:01,915\nAND THAT WAS ALL\n\n\n",
+      "size": 275,
+      "status": "created"
+    }
+  },
+  "module": "iso_transcoder_makemkv",
+  "stderr": "INFO: Processing ISO <SANDBOX>/isos/myd_111111_v01_pm.iso with MakeMKV\nINFO: MKV files created from <SANDBOX>/isos/myd_111111_v01_pm.iso in <SANDBOX>/tmp/<TMPNAME>\nWARNING: [title_t00.mkv] Duplicate subtitle language tags detected: {'eng': 2}\nINFO: [title_t00.mkv] Subtitle track ID 2 | lang=eng | track_no=3 | frames=None | bytes=None | default=True | forced=False | duplicate_lang=True | source_id=None\nINFO: [title_t00.mkv] Subtitle track ID 3 | lang=eng | track_no=4 | frames=None | bytes=None | default=False | forced=False | duplicate_lang=True | source_id=None\nINFO: [title_t00.mkv] Subtitle track ID 4 | lang=chi | track_no=5 | frames=None | bytes=None | default=False | forced=False | duplicate_lang=False | source_id=None\nINFO: [title_t00.mkv] Extracting Subtitle Track ID 2 (Lang: eng, Frames: None, Bytes: None)\nINFO: Extracted bitmap subtitles: myd_111111_v01_sc_track2_eng.idx and myd_111111_v01_sc_track2_eng.sub\nINFO: [Track 2] Using vobsub-to-srt as primary for language 'eng'.\nINFO: OCR output for track ID 2 looks plausible (284 bytes).\nINFO: Success -> Created SRT: myd_111111_v01_sc_eng.srt\nINFO: [title_t00.mkv] Extracting Subtitle Track ID 3 (Lang: eng, Frames: None, Bytes: None)\nINFO: Extracted bitmap subtitles: myd_111111_v01_sc_track3_eng.idx and myd_111111_v01_sc_track3_eng.sub\nINFO: [Track 3] Using vobsub-to-srt as primary for language 'eng'.\nINFO: OCR output for track ID 3 looks plausible (284 bytes).\nINFO: Success -> Created SRT: myd_111111_v01_sc_eng_1.srt\nINFO: [title_t00.mkv] Extracting Subtitle Track ID 4 (Lang: chi, Frames: None, Bytes: None)\nINFO: Extracted bitmap subtitles: myd_111111_v01_sc_track4_chi.idx and myd_111111_v01_sc_track4_chi.sub\nINFO: [Track 4] Using subtile-ocr as primary for language 'chi' (chi_sim).\nWARNING: OCR output for track ID 4 still looks suspicious (275 bytes): myd_111111_v01_sc_track4_chi.srt\nWARNING: Track 4 OCR looks weak; saving as review output with undefined language.\nWARNING: Saved suspicious OCR output for review: myd_111111_v01_sc_track4_und_ocr_failed.srt\nWARNING: Retaining bitmap subtitle assets for track 4: myd_111111_v01_sc_track4_chi.idx, myd_111111_v01_sc_track4_chi.sub\nINFO: Skipping MP4 transcode for title_t00.mkv because --srt-only is set.\nINFO: Moved 1 ISO files to PreservationMasters\nINFO: Moved 5 service copy files to ServiceCopies\n",
+  "stdout": "\n\u001b[1mSubtitle OCR Summary:\u001b[0m\n\u001b[36mTotal ISOs processed: 1\u001b[0m\n\u001b[32mSuccessfully processed: 1\u001b[0m\n\u001b[31mFailed to process: 0\u001b[0m\n\n\u001b[1mOrganizing Files...\u001b[0m\n"
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/metadata.csv",
+    "-o",
+    "<SANDBOX>/averages.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "media_metrics_aggregator",
+  "stderr": "",
+  "stdout": "Required columns not found in the input CSV.\n"
+}

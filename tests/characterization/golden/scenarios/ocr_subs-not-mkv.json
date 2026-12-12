@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/empty/clip.mp4"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ocr_subs",
+  "stderr": "ERROR: Input must be a valid MKV file or a directory containing MKV files.\n",
+  "stdout": ""
+}

@@ -1,0 +1,44 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src",
+    "-d",
+    "<SANDBOX>/dest",
+    "-c"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rsync",
+        "-rtv",
+        "--recursive",
+        "--progress",
+        "<SANDBOX>/src",
+        "<SANDBOX>/dest/temp_rsync"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "dest/temp_rsync/src/a.json": {
+      "content": "{\"a\": 1}\n",
+      "size": 9,
+      "status": "created"
+    },
+    "dest/temp_rsync/src/sub/b.txt": {
+      "content": "bee\n",
+      "size": 4,
+      "status": "created"
+    },
+    "dest/temp_rsync/src/sub/c.txt": {
+      "content": "sea\n",
+      "size": 4,
+      "status": "created"
+    }
+  },
+  "module": "rsync_validator",
+  "stderr": "",
+  "stdout": "sending incremental file list\nsrc/\nsrc/a.json\n\n              9 100%    <RATE>    <TIME>  \n              9 100%    <RATE>    <TIME> (xfr#1, to-chk=3/5)\nsrc/sub/\nsrc/sub/b.txt\n\n              4 100%    <RATE>    <TIME>  \n              4 100%    <RATE>    <TIME> (xfr#2, to-chk=1/5)\nsrc/sub/c.txt\n\n              4 100%    <RATE>    <TIME>  \n              4 100%    <RATE>    <TIME> (xfr#3, to-chk=0/5)\n\nsent 278 bytes  received 89 bytes  <RATE>\ntotal size is 17  speedup is 0.05\nComparing source and temporary destination directories using 'diff' command...\nAll files have been copied successfully and are identical.\nSource and temporary destination directories are the same size.\nSource and temporary destination directories have the same number of files.\nChecksum comparison: Some files have different checksums.\nChecksum comparison: Some files have different checksums.\nValidation failed. Files will not be moved to the destination directory.\n"
+}

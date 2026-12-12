@@ -1,0 +1,36 @@
+{
+  "args": [
+    "-b",
+    "fake-bucket",
+    "-o",
+    "<SANDBOX>/objects.csv"
+  ],
+  "calls": [
+    {
+      "kwargs": {},
+      "op": "boto3.client",
+      "service": "s3",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {
+        "Bucket": "fake-bucket"
+      },
+      "op": "s3.list_objects_v2",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "objects.csv": {
+      "content": "Key,LastModified,Size\n",
+      "size": 23,
+      "status": "created"
+    }
+  },
+  "module": "export_s3_to_csv",
+  "stderr": "",
+  "stdout": "Error: An error occurred (AccessDenied) when calling the ListObjectsV2 operation: fake denied\n"
+}

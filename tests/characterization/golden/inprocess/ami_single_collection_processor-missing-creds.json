@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-c",
+    "C12345"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_single_collection_processor",
+  "stderr": "<DATETIME> - root - ERROR - Missing credentials. Please set FM_DATABASE_USERNAME/PASSWORD environment variables or use -u/-p flags.\n",
+  "stdout": ""
+}

@@ -1,0 +1,119 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/myd_123456/PreservationMasters",
+    "--padding",
+    "0.5",
+    "--headroom",
+    "6",
+    "--silence-duration",
+    "0.2",
+    "--noise-scan-duration",
+    "1",
+    "--target-I",
+    "-23",
+    "--target-LRA",
+    "5",
+    "--target-TP",
+    "-1",
+    "--verbose"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "1.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.flac",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "sox",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.flac",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac",
+        "silence",
+        "1",
+        "0.2",
+        "0.11%",
+        "reverse",
+        "silence",
+        "1",
+        "0.2",
+        "0.11%",
+        "reverse",
+        "pad",
+        "0.5",
+        "0.5"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac",
+        "-af",
+        "loudnorm=dual_mono=true:I=-23.0:LRA=5.0:TP=-1.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac",
+        "-af",
+        "loudnorm=dual_mono=true:linear=true:I=-23.0:LRA=5.0:TP=-1.0:measured_I=-25.88:measured_LRA=0.00:measured_TP=-23.86:measured_thresh=-36.20:offset=-0.02",
+        "-c:a",
+        "flac",
+        "-compression_level",
+        "8",
+        "-ar",
+        "96k",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "myd_123456/EditMasters/myd_123456_v01f01_em.flac": {
+      "size": 228383,
+      "status": "created"
+    }
+  },
+  "module": "sox_trim_loudnorm",
+  "stderr": "<DATETIME> INFO: ▶ Trimming myd_123456_v01f01_pm.flac\n<DATETIME> DEBUG:   [noise floor] mean_volume = -64.8 dB\n<DATETIME> INFO:    noise_floor=-64.8dB → thresh=-58.8dB → 0.11%\n<DATETIME> DEBUG:    CMD: sox <SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.flac <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac silence 1 0.2 0.11% reverse silence 1 0.2 0.11% reverse pad 0.5 0.5\n<DATETIME> INFO:    ✓ trimmed & padded → <SECONDS> (added 1.0s padding)\n<DATETIME> INFO: ▶ Loudnorm myd_123456_v01f01_temp.flac\n<DATETIME> DEBUG:    First pass: ffmpeg -hide_banner -nostats -i <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac -af loudnorm=dual_mono=true:I=-23.0:LRA=5.0:TP=-1.0:print_format=json -f null -\n<DATETIME> DEBUG:    Measured: I=-25.88 LRA=0.00 TP=-23.86\n<DATETIME> DEBUG:    Second pass: ffmpeg -hide_banner -y -i <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac -af loudnorm=dual_mono=true:linear=true:I=-23.0:LRA=5.0:TP=-1.0:measured_I=-25.88:measured_LRA=0.00:measured_TP=-23.86:measured_thresh=-36.20:offset=-0.02 -c:a flac -compression_level 8 -ar 96k <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_em.flac\nInput #0, flac, from '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.flac':\n  Metadata:\n    Comment         : Processed by SoX\n  Duration: <TIME>, start: 0.000000, bitrate: 581 kb/s\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s32 (24 bit)\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> flac (native))\nPress [q] to stop, [?] for help\n[flac @ <ADDR>] encoding as 24 bits-per-sample, more is considered experimental. Add -strict experimental if you want to encode more than 24 bits-per-sample\nOutput #0, flac, to '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_em.flac':\n  Metadata:\n    DESCRIPTION     : Processed by SoX\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: flac, 96000 Hz, stereo, s32 (24 bit), 128 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 flac\n[out#0/flac @ <ADDR>] video:0KiB audio:215KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.779792%\n<DATETIME> INFO:    ✓ Normalized → myd_123456_v01f01_em.flac\n<DATETIME> INFO: ✅ All done!\n",
+  "stdout": ""
+}

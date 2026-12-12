@@ -1,0 +1,21 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards?key=fake-trello-key&token=fake-trello-token&idList=list-benjamin-fake&name=Fix+deck+3+%26+clean+heads&desc=Audio+rm+%2F+2nd",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_card_creator",
+  "stderr": "",
+  "stdout": "What would you like to name the card? Any description for the card? (Press Enter to skip): Card 'Fix deck 3 & clean heads' created successfully!\n"
+}

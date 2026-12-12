@@ -1,0 +1,21 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/lists/list-qcinbox-fake?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_qcqueue_mover",
+  "stderr": "",
+  "stdout": "Failed to fetch target list details: list not found\n"
+}

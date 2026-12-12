@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/intro.pdf",
+    "-s",
+    "<SANDBOX>/Stats_FY25.pdf"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/Stats_FY25_w_Intro.pdf": {
+      "content": "PDF pages: 5\n",
+      "status": "created"
+    }
+  },
+  "module": "append_eoy_report_intro",
+  "stderr": "",
+  "stdout": "Output PDF saved as: <SANDBOX>/home/Desktop/Stats_FY25_w_Intro.pdf\n"
+}

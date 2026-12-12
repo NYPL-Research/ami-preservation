@@ -1,0 +1,26 @@
+{
+  "args": [
+    "-c",
+    "missing card",
+    "-e",
+    "smith"
+  ],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-prod-fake/cards?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_engineer_notifier",
+  "stderr": "",
+  "stdout": "No card found with the name: missing card\nUnable to find card 'missing card' on board 'board-prod-fake'. Exiting.\n"
+}

@@ -1,0 +1,23 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "migration_status_reporter",
+  "stderr": "Traceback (most recent call last):\n  File \"ami_scripts/migration_status_reporter.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/migration_status_reporter.py\", line <N>, in main\n    df['__captureIssueCategory'] = df['__captureIssueCategory'].apply(lambda x: clean_text(x) if x is not None else x)\n  File \"<LIB>/pandas/core/frame.py\", line <N>, in __getitem__\n    indexer = self.columns.get_loc(key)\n  File \"<LIB>/pandas/core/indexes/range.py\", line <N>, in get_loc\n    raise KeyError(key)\nKeyError: '__captureIssueCategory'\n",
+  "stdout": "Failed to connect or execute query: fake: connection refused\n"
+}

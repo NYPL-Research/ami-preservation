@@ -1,0 +1,36 @@
+{
+  "args": [
+    "-c",
+    "MDR123 Box 4",
+    "-e",
+    "smith"
+  ],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-prod-fake/cards?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "PUT",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards/c-1?key=fake-trello-key&token=fake-trello-token&idList=list-smith-fake&pos=bottom",
+      "verify": true
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_engineer_notifier",
+  "stderr": "Traceback (most recent call last):\n  File \"ami_scripts/trello_engineer_notifier.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/trello_engineer_notifier.py\", line <N>, in main\n    if 'id' in notification_result:\nTypeError: argument of type 'NoneType' is not iterable\n",
+  "stdout": "Found card: MDR123 Box 4  with ID: c-1\nCard successfully moved to smith's list.\nNo Trello username found for smith\nNo Trello username found for smith\n"
+}

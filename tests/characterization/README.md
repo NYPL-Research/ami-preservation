@@ -20,3 +20,22 @@ External tools run for real through recording shims (`harness.py`); network and 
 progress lines are normalized so identical behavior always gives identical snapshots.
 
 Requires the AMI toolchain (ffmpeg, mediainfo, mediaconch, sox, rawcooked, mkvmerge, bagit.py…).
+
+## Service scripts (in-process snapshots)
+
+Scripts that talk to FileMaker (JDBC and Data API), S3, Trello, SCSB, Preservica, or the NYPL
+Platform are covered by a second, in-process harness:
+
+```bash
+python3 tests/characterization/run_inprocess.py check              # all service-script snapshots
+python3 tests/characterization/run_inprocess.py check -k trello    # only names containing "trello"
+python3 tests/characterization/run_inprocess.py record -k NAME     # re-record after a reviewed change
+```
+
+Each scenario (`scenarios_inprocess/<script>.py`) runs in a fresh child Python process with a
+scrubbed environment (fake credentials only; HOME is the sandbox) and recording fakes from
+`fakes.py` installed before the script is imported: jaydebeapi, fmrest, boto3 and py-trello are
+replaced, `requests` is answered at the transport level, subprocess calls from ami_scripts are
+recorded and never executed, and sockets are blocked as a backstop. Snapshots
+(`golden/inprocess/`) hold exit code, output, every recorded service call, and every file
+written (.xlsx as cell values, .pdf as page count). The clock is frozen at 2025-03-14 10:30.

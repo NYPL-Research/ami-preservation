@@ -1,0 +1,28 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+    "-b",
+    "6",
+    "-p",
+    "-s"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffplay",
+        "-i",
+        "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+        "-vf",
+        "drawbox=y=ih-6:h=6:color=black:t=fill"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "cover_video_lines",
+  "stderr": "",
+  "stdout": ""
+}

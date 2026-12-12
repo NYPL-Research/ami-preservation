@@ -1,0 +1,14 @@
+{
+  "args": [
+    "<SANDBOX>/empty",
+    "-o",
+    "<SANDBOX>/reports"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "qc_audio",
+  "stderr": "",
+  "stdout": "Error: No audio files found!\n"
+}

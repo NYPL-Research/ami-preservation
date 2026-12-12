@@ -1,0 +1,19 @@
+{
+  "args": [],
+  "commands": [
+    {
+      "argv": [
+        "drutil",
+        "tray",
+        "open"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "dvd_iso_rip",
+  "stderr": "",
+  "stdout": "Welcome to the DVD Backup Script\nOpening the disc tray...\nDisc tray opened successfully on attempt 1.\nEnter the directory where ISO files should be saved: Invalid directory. Exiting.\n"
+}

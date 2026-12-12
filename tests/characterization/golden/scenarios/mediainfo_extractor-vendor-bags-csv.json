@@ -1,0 +1,22 @@
+{
+  "args": [
+    "-d",
+    "vendor",
+    "-v",
+    "-o",
+    "vendor.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "vendor.csv": {
+      "content": "filePath,asset.referenceFilename,technical.filename,technical.extension,technical.fileSize.measure,technical.dateCreated,technical.dateCreatedText,technical.fileFormat,technical.audioCodec,technical.videoCodec,technical.durationMilli.measure,technical.durationHuman,mediaType,asset.fileRole,bibliographic.vernacularDivisionCode,driveID,bibliographic.primaryID,bibliographic.cmsCollectionID,source.object.type,source.object.format,inhouse_bag_batch_id\nvendor/MDR000201/data/PreservationMasters/myd_111111_v01_pm.mkv,myd_111111_v01_pm.mkv,myd_111111_v01_pm,mkv,1529851,<DATE>,<DATE>,Matroska,PCM,FFV1,1001,00:00:01.001,video,pm,myd,data,111111,MSS12345,video cassette analog,VHS,MDR000201\nvendor/MDR000201/data/ServiceCopies/myd_111111_v01_sc.mp4,myd_111111_v01_sc.mp4,myd_111111_v01_sc,mp4,156417,<DATE>,<DATE>,MPEG-4,AAC LC,AVC,1001,00:00:01.001,video,sc,myd,data,111111,,,,MDR000201\nvendor/MDR000202/data/PreservationMasters/mya_222222_a01_pm.flac,mya_222222_a01_pm.flac,mya_222222_a01_pm,flac,34019,<DATE>,<DATE>,FLAC,FLAC,,1000,00:00:01.000,audio,pm,mya,data,222222,MSS12345,audio cassette analog,VHS,MDR000202\n",
+      "size": 1142,
+      "status": "created"
+    }
+  },
+  "module": "mediainfo_extractor",
+  "stderr": "<DATETIME> - INFO - Identified BagIt bag: vendor/MDR000201\n<DATETIME> - INFO - Identified BagIt bag: vendor/MDR000202\n<DATETIME> - INFO - Adding file to processing list: vendor/MDR000201/data/PreservationMasters/myd_111111_v01_pm.mkv\n<DATETIME> - INFO - Adding file to processing list: vendor/MDR000201/data/ServiceCopies/myd_111111_v01_sc.mp4\n<DATETIME> - INFO - Processing 2 files from vendor/MDR000201\n<DATETIME> - INFO - Adding file to processing list: vendor/MDR000202/data/PreservationMasters/mya_222222_a01_pm.flac\n<DATETIME> - INFO - Processing 1 files from vendor/MDR000202\n<DATETIME> - INFO - Reading JSON sidecar file: vendor/MDR000201/data/PreservationMasters/myd_111111_v01_pm.json\n<DATETIME> - INFO - Processed file data for: vendor/MDR000201/data/PreservationMasters/myd_111111_v01_pm.mkv\n<DATETIME> - INFO - Processed file data for: vendor/MDR000201/data/ServiceCopies/myd_111111_v01_sc.mp4\n<DATETIME> - INFO - Reading JSON sidecar file: vendor/MDR000202/data/PreservationMasters/mya_222222_a01_pm.json\n<DATETIME> - INFO - Processed file data for: vendor/MDR000202/data/PreservationMasters/mya_222222_a01_pm.flac\n<DATETIME> - INFO - CSV file created successfully at vendor.csv\n",
+  "stdout": ""
+}

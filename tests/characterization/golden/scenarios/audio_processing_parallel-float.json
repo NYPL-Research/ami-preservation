@@ -1,0 +1,82 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_333333",
+    "-d",
+    "<SANDBOX>/dest",
+    "--sc-workers",
+    "1"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_em.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_333333/myd_333333_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediainfo",
+        "--Language=raw",
+        "--Full",
+        "--Inform=Audio;%BitDepth%",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediainfo",
+        "--Language=raw",
+        "--Full",
+        "--Inform=Audio;%Format%",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_pm.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_333333/myd_333333_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediainfo",
+        "--Language=raw",
+        "--Full",
+        "--Inform=Audio;%BitDepth%",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediainfo",
+        "--Language=raw",
+        "--Full",
+        "--Inform=Audio;%Format%",
+        "<SANDBOX>/src/myd_333333/myd_333333_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "audio_processing_parallel",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_333333\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 1, EM WAV: 1, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - ERROR - FLAC transcoding failed for myd_333333_v01f01_em.wav: \nflac 1.5.0\nCopyright (C) 2000-2009  Josh Coalson, 2011-2025  Xiph.Org Foundation\nflac comes with ABSOLUTELY NO WARRANTY.  This is free software, and you are\nwelcome to redistribute it under certain conditions.  Type `flac' for details.\n\nmyd_333333_v01f01_em.wav: ERROR: unsupported WAVEFORMATEXTENSIBLE chunk with non-PCM format 3\n\n<DATETIME> - ERROR - Transcoding failed for myd_333333_v01f01_em.wav and it's not a 32-bit float WAV. Skipping fallback.\n<DATETIME> - ERROR - FLAC transcoding failed for myd_333333_v01f01_pm.wav: \nflac 1.5.0\nCopyright (C) 2000-2009  Josh Coalson, 2011-2025  Xiph.Org Foundation\nflac comes with ABSOLUTELY NO WARRANTY.  This is free software, and you are\nwelcome to redistribute it under certain conditions.  Type `flac' for details.\n\nmyd_333333_v01f01_pm.wav: ERROR: unsupported WAVEFORMATEXTENSIBLE chunk with non-PCM format 3\n\n<DATETIME> - ERROR - Transcoding failed for myd_333333_v01f01_pm.wav and it's not a 32-bit float WAV. Skipping fallback.\n<DATETIME> - INFO - Generating Service Copies (parallel)...\n<DATETIME> - WARNING - No FLAC files found in <SANDBOX>/dest/myd_333333/EditMasters to generate Service Copies from.\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 0, EM FLAC: 0, Service Copies: 0\n<DATETIME> - INFO - Processing completed successfully!\n",
+  "stdout": ""
+}

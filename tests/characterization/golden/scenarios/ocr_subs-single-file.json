@@ -1,0 +1,49 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/myd_444444_v01_pm.mkv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mkvmerge",
+        "-J",
+        "<SANDBOX>/myd_444444_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mkvextract",
+        "<SANDBOX>/myd_444444_v01_pm.mkv",
+        "tracks",
+        "2:<SANDBOX>/tmp/<TMPNAME>/sub_2.idx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "vobsub-to-srt",
+        "-i",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.idx",
+        "-o",
+        "<SANDBOX>/tmp/<TMPNAME>/sub_2.srt",
+        "-q",
+        "accurate"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "myd_444444_v01_spa.srt": {
+      "content": "0\n00:00:00,105 --> 00:00:00,389\nTHE CAT IS ON THE TABLE\n\n1\n00:00:00,505 --> 00:00:00,789\nTHE CAT IS ON THE TABLE\n\n2\n00:00:00,905 --> 00:00:01,189\nTHE CAT IS ON THE TABLE\n\n3\n00:00:01,305 --> 00:00:01,589\nTHE CAT IS ON THE TABLE\n\n4\n00:00:01,705 --> 00:00:01,943\nTHE CAT IS ON THE TABLE\n",
+      "size": 284,
+      "status": "created"
+    }
+  },
+  "module": "ocr_subs",
+  "stderr": "INFO: Probing: myd_444444_v01_pm.mkv\nINFO: [myd_444444_v01_pm.mkv] Extracting Subtitle Track ID 2 (Lang: spa)\nINFO: [myd_444444_v01_pm.mkv] Running Apple Native OCR on Track 2... (This may take a minute)\nINFO: Success -> Created: myd_444444_v01_spa.srt\n",
+  "stdout": "----------------------------------------\n"
+}

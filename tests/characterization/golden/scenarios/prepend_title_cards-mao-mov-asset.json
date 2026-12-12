@@ -1,0 +1,68 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/in/mao_234567_v01_mz.mov",
+    "-a"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "<SANDBOX>/in/mao_234567_v01_mz.mov"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-loop",
+        "1",
+        "-t",
+        "5.5",
+        "-i",
+        "<REPO>/title_cards/Title_Card_NYPL.png",
+        "-i",
+        "<SANDBOX>/in/mao_234567_v01_mz.mov",
+        "-f",
+        "lavfi",
+        "-t",
+        "5.5",
+        "-i",
+        "anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32",
+        "-filter_complex",
+        "[0:v]fps=29.97,scale=720:486,setsar=10/11,fade=t=in:st=0:d=1:alpha=1,fade=t=out:st=4.5:d=1:alpha=1[title_final];[1:v:0]scale=720:486,setsar=10/11,fade=t=in:st=0:d=0.5,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=25:text='234567':x=10:y=10:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=20:text='%{pts\\:hms}':box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=h-th-10:fontcolor=white[main_processed];[title_final][main_processed]concat=n=2:v=1:a=0[outv];[2:a:0]atrim=duration=5.5,asetpts=PTS-STARTPTS[silent_0_0];[1:a:0]asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.5[main_audio_0];[silent_0_0][main_audio_0]concat=n=2:v=0:a=1[outa0]",
+        "-map",
+        "[outv]",
+        "-map",
+        "[outa0]",
+        "-c:v",
+        "prores_ks",
+        "-profile:v",
+        "3",
+        "-pix_fmt",
+        "yuv422p10le",
+        "-c:a",
+        "pcm_s24le",
+        "<SANDBOX>/in/mao_234567_v01_mz_with_title.mov"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "in/mao_234567_v01_mz_with_title.mov": {
+      "size": 10821436,
+      "status": "created"
+    }
+  },
+  "module": "prepend_title_cards",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, png_pipe, from '<REPO>/title_cards/Title_Card_NYPL.png':\n  Duration: N/A, bitrate: N/A\n  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 4096x3112, 25 fps, 25 tbr, 25 tbn\nInput #1, mov,mp4,m4a,3gp,3g2,mj2, from '<SANDBOX>/in/mao_234567_v01_mz.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n  Duration: <TIME>, start: 0.000000, bitrate: 26466 kb/s\n  Stream #1:0[0x1]: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(bottom coded first (swapped)), 720x486, 24149 kb/s, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 30k tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n      encoder         : Lavc prores_ks\n  Stream #1:1[0x2]: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s (default)\n    Metadata:\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\nInput #2, lavfi, from 'anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32':\n  Duration: N/A, start: 0.000000, bitrate: 3072 kb/s\n  Stream #2:0: Audio: pcm_s32le, 48000 Hz, stereo, s32, 3072 kb/s\nStream mapping:\n  Stream #0:0 (png) -> fps:default\n  Stream #1:0 (prores) -> scale:default\n  Stream #1:1 (pcm_s24le) -> asetpts:default\n  Stream #2:0 (pcm_s32le) -> atrim:default\n  concat:out:v0 -> Stream #0:0 (prores_ks)\n  concat:out:a0 -> Stream #0:1 (pcm_s24le)\nPress [q] to stop, [?] for help\n[mov @ <ADDR>] WARNING codec timebase is very high. If duration is too long,\nfile may not be playable by quicktime. Specify a shorter timebase\nor choose different container.\nOutput #0, mov, to '<SANDBOX>/in/mao_234567_v01_mz_with_title.mov':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(tv, progressive), 720x486 [SAR 10:11 DAR 400:297], q=2-31, 200 kb/s, 1000k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 prores_ks\n  Stream #0:1: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 pcm_s24le\n[out#0/mov @ <ADDR>] video:8733KiB audio:1828KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.061656%\n",
+  "stdout": "Processing: <SANDBOX>/in/mao_234567_v01_mz.mov\nVideo: 720x486 at 29.97 fps, SAR: 10:11, audio streams: 1\nRunning command:\nffmpeg -y -loop 1 -t 5.5 -i <REPO>/title_cards/Title_Card_NYPL.png -i <SANDBOX>/in/mao_234567_v01_mz.mov -f lavfi -t 5.5 -i anullsrc=channel_layout=stereo:sample_rate=48000,aformat=sample_fmts=s32 -filter_complex [0:v]fps=<N>,scale=720:486,setsar=10/11,fade=t=in:st=0:d=1:alpha=1,fade=t=out:st=4.5:d=1:alpha=1[title_final];[1:v:0]scale=720:486,setsar=10/11,fade=t=in:st=0:d=0.5,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=25:text='234567':x=10:y=10:fontcolor=white,drawtext=fontfile=/System/Library/Fonts/Helvetica.ttc:fontsize=20:text='%{pts\\:hms}':box=1:boxcolor=black@0.5:boxborderw=5:x=(w-tw)/2:y=h-th-10:fontcolor=white[main_processed];[title_final][main_processed]concat=n=2:v=1:a=0[outv];[2:a:0]atrim=duration=5.5,asetpts=PTS-STARTPTS[silent_0_0];[1:a:0]asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.5[main_audio_0];[silent_0_0][main_audio_0]concat=n=2:v=0:a=1[outa0] -map [outv] -map [outa0] -c:v prores_ks -profile:v 3 -pix_fmt yuv422p10le -c:a pcm_s24le <SANDBOX>/in/mao_234567_v01_mz_with_title.mov\nProcessed video file: <SANDBOX>/in/mao_234567_v01_mz_with_title.mov\n"
+}

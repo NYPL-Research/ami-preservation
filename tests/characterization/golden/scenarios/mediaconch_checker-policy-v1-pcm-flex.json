@@ -1,0 +1,61 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/bags",
+    "-p",
+    "<REPO>/ami_scripts/MediaconchPolicies",
+    "-gp",
+    "-v",
+    "1",
+    "--pcm",
+    "--flex"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_PM.xml",
+        "<SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_SC.xml",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_checker",
+  "stderr": "ERROR - \u001b[1mJSON invalid\u001b[0m: <SANDBOX>/bags/456789/data/EditMasters/myd_456789_v01_em.flac\nERROR - \u001b[1mJSON not found\u001b[0m: <SANDBOX>/bags/456789/data/PreservationMasters/myd_456789_v01_pm.flac\n",
+  "stdout": "\nSearching for AMI assets...\n\nAnalyzing JSONs...\n\nAssigning MediaConch policies for eligible assets...\nINFO - \u001b[1mineligible assets will be skipped\u001b[0m (no policy for the following type/format/role combos):\n\n\u001b[1mdata optical disc -- CD-ROM -- pm (policy = None)\u001b[0m:\n<SANDBOX>/bags/345678/data/PreservationMasters/myd_345678_v01_pm.mkv\n\nRunning MediaConch commands in subprocess...\nResults:\n\n\u001b[1m2024_audio_analog.xml\u001b[0m:\nfail! <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac\nfail! <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac\n\n\u001b[1m2024_video_PM.xml\u001b[0m:\nfail! <SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv\n\n\u001b[1m2024_video_SC.xml\u001b[0m:\nfail! <SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4\n\n\nSummary for <SANDBOX>/bags:\n\n7 AMI assets found and sorted for MediaConch eligibility:\n\t4 eligible\n\t1 ineligible\n\t2 problems encountered during sorting: see ERRORs logged above\n\n4 MediaConch checks run for eligible assets:\n\t0 pass\n\t0 info\n\t0 warn\n\t4 fail\n\n"
+}

@@ -1,0 +1,38 @@
+{
+  "args": [
+    "-n",
+    "<SANDBOX>/numbers.csv",
+    "-i",
+    "<SANDBOX>/bucket.txt",
+    "-d",
+    "<SANDBOX>/dest",
+    "-b",
+    "fake-bucket",
+    "-p",
+    "fake-profile",
+    "-e",
+    "mkv",
+    "-m",
+    "copy"
+  ],
+  "calls": [
+    {
+      "cmd": "aws s3 cp s3://fake-bucket/myd_100001_v01_pm.mkv <SANDBOX>/dest --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc"
+    },
+    {
+      "cmd": "aws s3 cp s3://fake-bucket/axv_200003_v01_pm.mkv <SANDBOX>/dest --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_from_s3",
+  "stderr": "",
+  "stdout": "Numbers not found in the input CSV (AWS Bucket List): ['999999', '100002']\nExecuting: aws s3 cp s3://fake-bucket/myd_100001_v01_pm.mkv <SANDBOX>/dest --profile fake-profile\nFailed to copy: myd_100001_v01_pm.mkv\nExecuting: aws s3 cp s3://fake-bucket/axv_200003_v01_pm.mkv <SANDBOX>/dest --profile fake-profile\n1 files copied, representing 2 unique objects.\n"
+}

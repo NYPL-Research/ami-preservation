@@ -1,0 +1,43 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/a",
+    "<SANDBOX>/b"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediaconch",
+        "<SANDBOX>/a/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "<SANDBOX>/b/noid_file.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "<SANDBOX>/b/myh_345678_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "<SANDBOX>/b/sub/myh_234567_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mkv_conformance_checker",
+  "stderr": "",
+  "stdout": "\n[INFO] Checking file: <SANDBOX>/a/myh_123456_v01_pm.mkv\n       File size: 1.5 MB\n  123456: Pass\n\n[INFO] Checking file: <SANDBOX>/b/noid_file.mkv\n       File size: 377.8 KB\n  noid_file: Fail – TRUNCATED-ELEMENT: [/Segment[1]/Header[1]: 1547262 at bytes offset of 44\n\n[INFO] Checking file: <SANDBOX>/b/myh_345678_v01_pm.mkv\n       File size: 755.5 KB\n  345678: Fail – EBML-ELEMENT-CONTAINS-MANDATES: [/Segment[1]/Cluster[11]: [6172 bytes] at bytes offset of 741110; TRUNCATED-ELEMENT: [/Segment[1]/Header[1]: 1547262 at bytes offset of 44\n\n[INFO] Checking file: <SANDBOX>/b/sub/myh_234567_v01_pm.mkv\n       File size: 1.5 MB\n  234567: Pass\n\n=== Summary Report ===\nPassed files: 2\n  Pass IDs: 123456, 234567\n\nFailed files: 2\n  Details (sorted by file size, largest first):\n    • 345678 (755.5 KB)\n      - EBML-ELEMENT-CONTAINS-MANDATES: [/Segment[1]/Cluster[11]: [6172 bytes] at bytes offset of 741110\n      - TRUNCATED-ELEMENT: [/Segment[1]/Header[1]: 1547262 at bytes offset of 44\n    • noid_file (377.8 KB)\n      - TRUNCATED-ELEMENT: [/Segment[1]/Header[1]: 1547262 at bytes offset of 44\n\nTotal size of failed files: 1.1 MB\nLargest failed file: 755.5 KB (345678)\nSmallest failed file: 377.8 KB (noid_file)\n"
+}

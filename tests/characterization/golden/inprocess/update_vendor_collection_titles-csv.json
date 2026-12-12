@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-v",
+    "<SANDBOX>/vendor.csv",
+    "-c",
+    "<SANDBOX>/collections.csv",
+    "-o",
+    "<SANDBOX>/out.csv"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.csv": {
+      "content": "bibliographic.primaryID,bibliographic.cmsCollectionID,cmsCollectionTitle\n100001,C1,First Collection\n100002, C2 ,\"Second, with comma\"\n100003,C9,unchanged\n",
+      "size": 157,
+      "status": "created"
+    }
+  },
+  "module": "update_vendor_collection_titles",
+  "stderr": "",
+  "stdout": "Detected encoding for collections CSV: ascii\nUsing delimiter ',' for collections CSV\nDetected header columns in collections CSV: ['c # ', 'c title']\nDetected encoding for vendor CSV: ascii\nUsing delimiter ',' for vendor CSV\nVendor CSV headers: ['bibliographic.primaryID', 'bibliographic.cmsCollectionID', 'cmsCollectionTitle']\n"
+}

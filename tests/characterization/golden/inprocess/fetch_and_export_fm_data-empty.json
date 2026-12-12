@@ -1,0 +1,48 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_fm_user",
+        "fake_fm_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_FMDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT \"object_id\", \"format_1\" FROM OBJECTS",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchall",
+      "rows": 0,
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/fetched_data.csv": {
+      "content": "\n",
+      "size": 1,
+      "status": "created"
+    }
+  },
+  "module": "fetch_and_export_fm_data",
+  "stderr": "",
+  "stdout": "Connection to Prod database successful!\nNow Fetching Data (Expect ~10 minutes)\nData fetched successfully!\nTotal records fetched: 0\nData exported to CSV at <SANDBOX>/home/Desktop/fetched_data.csv\nConnection closed.\nNo data was fetched.\n"
+}

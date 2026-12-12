@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/nothing_here"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "validate_ami_bags",
+  "stderr": "<DATETIME> - INFO - Performing the following validations:\n    Checking Oxums,\n    Checking bag completeness,\n    Determining bag type,\n    Checking directory structure,\n    Checking filenames,\n    Validating JSON bag subtypes\n    \n<DATETIME> - INFO - To interpret log messages:\n    - WARNING: bag is valid but might have questionable features.\n    - ERROR: bag is out of spec and cannot be ingested.\n    - CRITICAL: script failure. Bag may be in or out of spec.\n    \n<DATETIME> - INFO - No valid bag directories found in: <SANDBOX>/nothing_here\n<DATETIME> - INFO - Summary for directory: <SANDBOX>/nothing_here\n<DATETIME> - INFO - No valid bag directories found\n",
+  "stdout": "Now checking directory: <SANDBOX>/nothing_here\n\n"
+}

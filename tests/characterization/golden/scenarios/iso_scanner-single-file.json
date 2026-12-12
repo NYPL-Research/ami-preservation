@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/myd_111111_v01_pm.iso"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "7z",
+        "l",
+        "-slt",
+        "<SANDBOX>/myd_111111_v01_pm.iso"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "iso_scanner",
+  "stderr": "",
+  "stdout": "Found 1 ISO(s). Beginning QC scan…\n\n----------------------------------------------------\n💿  myd_111111_v01_pm.iso\n----------------------------------------------------\n  Actual Size:        1,935,360 bytes\n  Sector Aligned:     Yes\n  Header/Expected:    1,628,160 bytes\n  QC Status:          ☑️  PASS (+307,200 bytes — normal sector padding)\n  Tail Padding:       Mixed\n  Creator Software:   MKISOFS ISO9660/HFS/UDF FILESYSTEM BUILDER & CDRECORD CD/DVD/BluRay CREATOR (C) 1993 E.YOUNGDALE (C) 1997 J.PEARSON/J.SCHILLING / mkisofs\n  Disc Title:         MY_DVD_TITLE\n  Descriptor Sigs:    ISO_PVD; BEA01; NSR02/03; TEA01; AVDP@256; BackupAVDP\n  Filesystems Found:  ISO9660 + UDF\n  FS Parse Status:    Parsed by pycdlib\n  Readable FS:        Yes\n  Read Method:        pycdlib\n  Top-Level Entries:  AUDIO_TS; VIDEO_TS\n  File Count:         8\n  Directory Count:    2\n  Primary Exts:       .ifo (3); .bup (3); .vob (2)\n  Likely Disc Type:   DVD-Video\n  DVD Validation:     Complete basic VIDEO_TS structure\n  DVD Core Files:     Yes\n  Titleset Count:     2\n  DVD File Coherence: Coherent basic IFO/BUP pairing\n  Manual Review:      No\n  MakeMKV Risk:       Low\n  Access Path:        Standard MakeMKV path likely\n  MakeMKV Basis:      DVD parsed normally\n"
+}

@@ -1,0 +1,204 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_555555",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_555555/myd_555555_v01f01r01_em.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r01_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "44100",
+        "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r02_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "44100",
+        "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r02_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r03_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r03_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_555555/EditMasters/myd_555555_v01f01r03_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "44100",
+        "<SANDBOX>/dest/myd_555555/ServiceCopies/myd_555555_v01f01r03_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_555555/EditMasters/myd_555555_v01f01r01_em.flac": {
+      "size": 21309,
+      "status": "created"
+    },
+    "dest/myd_555555/EditMasters/myd_555555_v01f01r02_em.flac": {
+      "size": 20323,
+      "status": "created"
+    },
+    "dest/myd_555555/EditMasters/myd_555555_v01f01r03_em.flac": {
+      "size": 20689,
+      "status": "created"
+    },
+    "dest/myd_555555/PreservationMasters/myd_555555_v01f01.csv": {
+      "content": "track,title\n1,one\n",
+      "size": 18,
+      "status": "created"
+    },
+    "dest/myd_555555/PreservationMasters/myd_555555_v01f01r01_pm.aea": {
+      "size": 2100,
+      "status": "created"
+    },
+    "dest/myd_555555/PreservationMasters/myd_555555_v01f01r02_pm.flac": {
+      "size": 20323,
+      "status": "created"
+    },
+    "dest/myd_555555/ServiceCopies/myd_555555_v01f01r01_sc.mp4": {
+      "size": 27307,
+      "status": "created"
+    },
+    "dest/myd_555555/ServiceCopies/myd_555555_v01f01r02_sc.mp4": {
+      "size": 27307,
+      "status": "created"
+    },
+    "dest/myd_555555/ServiceCopies/myd_555555_v01f01r03_sc.mp4": {
+      "size": 28321,
+      "status": "created"
+    }
+  },
+  "module": "audio_processing",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_555555\n<DATETIME> - INFO - Initial file summary: PM AEA: 1, PM WAV: 0, EM WAV: 2, PM FLAC: 1, EM FLAC: 2, ISO: 0\n<DATETIME> - INFO - Minidisc package detected: using Minidisc workflow\n<DATETIME> - INFO - Starting Minidisc Workflow\n<DATETIME> - INFO - Copied PM AEA: myd_555555_v01f01r01_pm.aea\n<DATETIME> - INFO - Copied PM FLAC: myd_555555_v01f01r02_pm.flac\n<DATETIME> - INFO - Copied CSV: myd_555555_v01f01.csv\n<DATETIME> - INFO - Transcoding myd_555555_v01f01r01_em.wav to FLAC\n<DATETIME> - INFO - Successfully transcoded: myd_555555_v01f01r01_em.flac\n<DATETIME> - INFO - Skipping transcoding for myd_555555_v01f01r03_em.wav as myd_555555_v01f01r03_em.flac already exists\n<DATETIME> - INFO - Copying existing EM FLAC: myd_555555_v01f01r02_em.flac\n<DATETIME> - INFO - Copying existing EM FLAC: myd_555555_v01f01r03_em.flac\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - INFO - Minidisc workflow completed\n<DATETIME> - ERROR - Mismatch between EM and PM FLAC files:\n<DATETIME> - ERROR -  EM files without PM: {'myd_555555_v01f01r01', 'myd_555555_v01f01r03'}\n",
+  "stdout": ""
+}

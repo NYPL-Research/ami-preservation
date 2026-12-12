@@ -1,0 +1,53 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/audio"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/audio/myd_222222_v01f01_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-dither_method",
+        "rectangular",
+        "-ar",
+        "44100",
+        "<SANDBOX>/audio/myd_222222_v01f01_em.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/audio/myd_222222_v01f01_em.wav",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-dither_method",
+        "rectangular",
+        "-ar",
+        "44100",
+        "<SANDBOX>/audio/myd_222222_v01f01_em.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "audio/myd_222222_v01f01_em.mp4": {
+      "size": 28803,
+      "status": "created"
+    }
+  },
+  "module": "audio_to_mp4_converter",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, flac, from '<SANDBOX>/audio/myd_222222_v01f01_em.flac':\n  Duration: <TIME>, start: 0.000000, bitrate: 171 kb/s\n  Stream #0:0: Audio: flac, 48000 Hz, stereo, s16\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> aac (native))\nPress [q] to stop, [?] for help\nOutput #0, mp4, to '<SANDBOX>/audio/myd_222222_v01f01_em.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: aac (LC) (mp4a / <ADDR>D), 44100 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[out#0/mp4 @ <ADDR>] video:0KiB audio:27KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 3.619096%\n[aac @ <ADDR>] Qavg: 58679.211\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, wav, from '<SANDBOX>/audio/myd_222222_v01f01_em.wav':\n  Duration: <TIME>, bitrate: 4608 kb/s\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 96000 Hz, stereo, s32 (24 bit), 4608 kb/s\nFile '<SANDBOX>/audio/myd_222222_v01f01_em.mp4' already exists. Overwrite? [y/N] Not overwriting - exiting\nError opening output file <SANDBOX>/audio/myd_222222_v01f01_em.mp4.\n",
+  "stdout": ""
+}

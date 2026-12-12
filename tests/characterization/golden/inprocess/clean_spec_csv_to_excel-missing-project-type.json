@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/spec_export.csv",
+    "-p",
+    "PRJ-9",
+    "-d",
+    "<SANDBOX>/out"
+  ],
+  "calls": [],
+  "exit_code": 2,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "clean_spec_csv_to_excel",
+  "stderr": "usage: clean_spec_csv_to_excel.py [-h] -s SOURCE [-w WORKORDER] -p PROJECTCODE [-d DESTINATION] [-c CONFIG] [-v]\n                                  [-pt {exhibition,programmatic,priority,public,researcher}] [-t] [--single-card]\nclean_spec_csv_to_excel.py: error: --project-type (-pt) is required unless --vendor (-v) is specified.\n",
+  "stdout": ""
+}

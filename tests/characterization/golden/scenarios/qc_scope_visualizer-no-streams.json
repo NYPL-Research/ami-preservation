@@ -1,0 +1,49 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/notes.txt"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mpv",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "a",
+        "<SANDBOX>/notes.txt"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "v",
+        "<SANDBOX>/notes.txt"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "qc_scope_visualizer",
+  "stderr": "",
+  "stdout": "Error: No audio or video streams found in the provided file.\n"
+}

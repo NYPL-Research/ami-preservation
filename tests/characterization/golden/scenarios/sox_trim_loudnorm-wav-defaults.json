@@ -1,0 +1,197 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/myd_123456/PreservationMasters"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "sox",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav",
+        "silence",
+        "1",
+        "0.1",
+        "3.59%",
+        "reverse",
+        "silence",
+        "1",
+        "0.1",
+        "3.59%",
+        "reverse",
+        "pad",
+        "2.0",
+        "2.0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "sox",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "silence",
+        "1",
+        "0.1",
+        "7.24%",
+        "reverse",
+        "silence",
+        "1",
+        "0.1",
+        "7.24%",
+        "reverse",
+        "pad",
+        "2.0",
+        "2.0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:I=-20.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:linear=true:I=-20.0:LRA=7.0:TP=-2.0:measured_I=-26.03:measured_LRA=0.50:measured_TP=-23.10:measured_thresh=-36.19:offset=-1.93",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "96k",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:I=-20.0:LRA=7.0:TP=-2.0:print_format=json",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-i",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav",
+        "-af",
+        "loudnorm=dual_mono=true:linear=true:I=-20.0:LRA=7.0:TP=-2.0:measured_I=-20.03:measured_LRA=0.50:measured_TP=-18.01:measured_thresh=-30.35:offset=-1.93",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "96k",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "myd_123456/EditMasters/myd_123456_v01f01_em.wav": {
+      "size": 2865000,
+      "status": "created"
+    },
+    "myd_123456/EditMasters/myd_123456_v01f02_em.wav": {
+      "size": 1432500,
+      "status": "created"
+    }
+  },
+  "module": "sox_trim_loudnorm",
+  "stderr": "<DATETIME> INFO: ▶ Trimming myd_123456_v01f01_pm.wav\n<DATETIME> INFO:    noise_floor=-31.9dB → thresh=-28.9dB → 3.59%\n<DATETIME> INFO:    ✓ trimmed & padded → <SECONDS> (added 4.0s padding)\n<DATETIME> INFO: ▶ Trimming myd_123456_v01f02_pm.wav\n<DATETIME> INFO:    noise_floor=-25.8dB → thresh=-22.8dB → 7.24%\n<DATETIME> INFO:    ✓ trimmed & padded → <SECONDS> (added 4.0s padding)\n<DATETIME> INFO: ▶ Loudnorm myd_123456_v01f01_temp.wav\nInput #0, wav, from '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav':\n  Duration: <TIME>, bitrate: 4608 kb/s\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 96000 Hz, stereo, s32 (24 bit), 4608 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s24le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_em.wav':\n  Metadata:\n    ISFT            : Lavf62.3.100\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 96000 Hz, stereo, s32 (24 bit), 4608 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 pcm_s24le\n[out#0/wav @ <ADDR>] video:0KiB audio:2798KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.004817%\n<DATETIME> INFO:    ✓ Normalized → myd_123456_v01f01_em.wav\n<DATETIME> INFO: ▶ Loudnorm myd_123456_v01f02_temp.wav\nInput #0, wav, from '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav':\n  Duration: <TIME>, bitrate: 1152 kb/s\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 48000 Hz, mono, s32 (24 bit), 1152 kb/s\nStream mapping:\n  Stream #0:0 -> #0:0 (pcm_s24le (native) -> pcm_s24le (native))\nPress [q] to stop, [?] for help\nOutput #0, wav, to '<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_em.wav':\n  Metadata:\n    ISFT            : Lavf62.3.100\n  Stream #0:0: Audio: pcm_s24le ([1][0][0][0] / 0x0001), 96000 Hz, mono, s32 (24 bit), 2304 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 pcm_s24le\n[out#0/wav @ <ADDR>] video:0KiB audio:1399KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.009634%\n<DATETIME> INFO:    ✓ Normalized → myd_123456_v01f02_em.wav\n<DATETIME> INFO: ✅ All done!\n",
+  "stdout": ""
+}

@@ -1,0 +1,314 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/myd_123456/PreservationMasters",
+    "--min-content-duration",
+    "0.5",
+    "--padding",
+    "0.5",
+    "--trim-only",
+    "--sum-mono"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate,codec_name,bits_per_raw_sample",
+        "-of",
+        "json",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-ss",
+        "0.08000000000000007",
+        "-t",
+        "3.84",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "96000",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_trim.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate,codec_name,bits_per_raw_sample",
+        "-of",
+        "json",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-ss",
+        "0.08000000000000007",
+        "-t",
+        "3.84",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.flac",
+        "-c:a",
+        "flac",
+        "-compression_level",
+        "8",
+        "-ar",
+        "48000",
+        "-sample_fmt",
+        "s32",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_trim.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate,codec_name,bits_per_raw_sample",
+        "-of",
+        "json",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-y",
+        "-ss",
+        "0",
+        "-t",
+        "3.42",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f03_pm.wav",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "-rf64",
+        "auto",
+        "-c:a",
+        "pcm_s16le",
+        "-ar",
+        "48000",
+        "<SANDBOX>/myd_123456/EditMasters/myd_123456_v01f03_trim.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "myd_123456/EditMasters/myd_123456_v01f01_trim.wav": {
+      "size": 1106058,
+      "status": "created"
+    },
+    "myd_123456/EditMasters/myd_123456_v01f02_trim.flac": {
+      "size": 457486,
+      "status": "created"
+    },
+    "myd_123456/EditMasters/myd_123456_v01f03_trim.wav": {
+      "size": 328434,
+      "status": "created"
+    }
+  },
+  "module": "librosa_trim_loudnorm",
+  "stderr": "<TIME> [INFO] ============================================================\n<TIME> [INFO] AUDIO PROCESSING PIPELINE - ENHANCED v2.5\n<TIME> [INFO] Multi-Feature Silence Detection + Advanced Topology Analysis\n<TIME> [INFO] ============================================================\n<TIME> [INFO] Source: <SANDBOX>/myd_123456/PreservationMasters\n<TIME> [INFO] Mode: TRIM ONLY (Review Mode)\n<TIME> [INFO] \nTopology Settings:\n<TIME> [INFO]   Sum to Mono: ENABLED\n<TIME> [INFO]   Rules: Corr >= 0.97 | Resid <= 0.15 | Lag <= 8\n<TIME> [INFO] \nDetection Settings:\n<TIME> [INFO]   Noise scan: <SECONDS>\n<TIME> [INFO]   Headroom: 10.0dB\n<TIME> [INFO]   Padding: <SECONDS> (fixed)\n<TIME> [INFO]   Flux sensitivity: 1.5 std devs\n<TIME> [INFO]   Centroid threshold: 200.0Hz\n<TIME> [INFO]   Content score min: 2/4\n<TIME> [INFO] \nSafety Settings:\n<TIME> [INFO]   Max trim: 50.0%\n<TIME> [INFO]   Min content: <SECONDS>\n<TIME> [INFO]   Min SNR: 8.0dB\n<TIME> [INFO] ============================================================\n\n<TIME> [INFO] ▶ Processing: myd_123456_v01f01_pm.wav\n<TIME> [INFO]    [Topology] Confirmed DUAL-MONO in both windows.\n<TIME> [INFO]    [Topology] Window 1: Corr=1.000 | Resid=0.000 | Lag=0\n<TIME> [INFO]    [Topology] Window 2: Corr=1.000 | Resid=0.000 | Lag=0\n<TIME> [INFO]    [Topology] Action: Will sum to single-channel MONO.\n<TIME> [WARNING]    [Floor] ⚠️ High content density detected in all regions.\n<TIME> [WARNING]    [Floor] → Fallback: Using P1 from HEAD.\n<TIME> [INFO]    [Floor] Selected HEAD (Fallback P1): -75.6dB\n<TIME> [INFO]    [Floor] Noise floor detected: -75.6dB\n<TIME> [INFO]    [Detection] Content: <SECONDS> → <SECONDS> (<SECONDS>)\n<TIME> [INFO]    [Trim] Head: -<SECONDS> | Tail: -<SECONDS> | Total: 4.0%\n<TIME> [INFO]    [Quality] SNR: 48.5dB\n<TIME> [INFO]    ✓ Created → myd_123456_v01f01_trim.wav\n<TIME> [INFO] ▶ Processing: myd_123456_v01f02_pm.flac\n<TIME> [INFO]    [Topology] Analyzed as STEREO (Failed Dual-Mono criteria).\n<TIME> [INFO]    [Topology] Window 1: Corr=0.001 | Resid=1.000 | Lag=133\n<TIME> [INFO]    [Topology] Window 2: Corr=0.001 | Resid=1.000 | Lag=1222\n<TIME> [INFO]    [Topology] Action: Retaining STEREO (Did not pass strict dual-mono criteria).\n<TIME> [WARNING]    [Floor] ⚠️ High content density detected in all regions.\n<TIME> [WARNING]    [Floor] → Fallback: Using P1 from HEAD.\n<TIME> [INFO]    [Floor] Selected HEAD (Fallback P1): -72.6dB\n<TIME> [INFO]    [Floor] Noise floor detected: -72.6dB\n<TIME> [INFO]    [Detection] Content: <SECONDS> → <SECONDS> (<SECONDS>)\n<TIME> [INFO]    [Trim] Head: -<SECONDS> | Tail: -<SECONDS> | Total: 4.0%\n<TIME> [INFO]    [Quality] SNR: 42.5dB\n<TIME> [INFO]    ✓ Created → myd_123456_v01f02_trim.flac\n<TIME> [INFO] ▶ Processing: myd_123456_v01f03_pm.wav\n<TIME> [INFO]    [Topology] File is already a 1-channel mono file.\n<TIME> [INFO]    [Topology] Action: Will sum to single-channel MONO.\n<TIME> [WARNING]    [Floor] ⚠️ High content density detected in all regions.\n<TIME> [WARNING]    [Floor] → Fallback: Using P1 from HEAD.\n<TIME> [INFO]    [Floor] Selected HEAD (Fallback P1): -72.6dB\n<TIME> [INFO]    [Floor] Noise floor detected: -72.6dB\n<TIME> [INFO]    [Detection] Content: <SECONDS> → <SECONDS> (<SECONDS>)\n<TIME> [INFO]    [Trim] Head: -<SECONDS> | Tail: -<SECONDS> | Total: 14.5%\n<TIME> [INFO]    [Quality] SNR: 45.5dB\n<TIME> [INFO]    ✓ Created → myd_123456_v01f03_trim.wav\n<TIME> [INFO] \n============================================================\n<TIME> [INFO] TRIMMING SUMMARY:\n<TIME> [INFO]   Processed: 3\n<TIME> [INFO]   Skipped: 0\n<TIME> [INFO]   Warnings: 0\n<TIME> [INFO] ============================================================\n<TIME> [INFO] \n✅ Batch Complete\n",
+  "stdout": ""
+}

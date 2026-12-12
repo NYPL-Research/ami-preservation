@@ -53,9 +53,17 @@ def run_scenario(scenario: dict, root: Path) -> dict:
         shutil.rmtree(sandbox)
     sandbox.mkdir(parents=True)
     scenario['setup'](sandbox)
+    env = scenario.get('env')
+    if callable(env):
+        env = env(sandbox)
+    fake_tools = scenario.get('fake_tools')
+    if callable(fake_tools):
+        fake_tools = fake_tools(sandbox)
     return harness.run_script(scenario['module'], scenario['args'](sandbox), sandbox,
-                              stdin=scenario.get('stdin'), env=scenario.get('env'),
-                              timeout=scenario.get('timeout', 600))
+                              stdin=scenario.get('stdin'), env=env, timeout=scenario.get('timeout', 600),
+                              fake_tools=fake_tools, unordered_commands=scenario.get('unordered_commands', False),
+                              extra_patterns=scenario.get('extra_patterns', ()),
+                              size_insensitive=scenario.get('size_insensitive', ()))
 
 
 def main() -> int:
@@ -67,7 +75,7 @@ def main() -> int:
 
     failures = 0
     with tempfile.TemporaryDirectory(prefix='amichar-') as tmp:
-        root = Path(tmp)
+        root = Path(tmp).resolve()  # macOS: /var -> /private/var
         if not args.skip_help:
             for module in help_modules():
                 if args.keyword and args.keyword not in module:

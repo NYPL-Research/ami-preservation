@@ -1,0 +1,111 @@
+{
+  "args": [
+    "-u",
+    "fake_fm_user",
+    "-p",
+    "fake_fm_password",
+    "-i",
+    "<SANDBOX>/missing.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_FMDB",
+      "kwargs": {},
+      "layout": "fake_layout",
+      "op": "Server",
+      "password": "fake_fm_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_fm_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "body": "grant_type=client_credentials",
+      "headers": {
+        "Authorization": "Basic ZmFrZS1jbGllbnQtaWQ6ZmFrZS1jbGllbnQtc2VjcmV0",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "User-Agent": "bookops-nypl-platform/0.4.0"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        3,
+        3
+      ],
+      "url": "https://oauth.fake.invalid/oauth/token",
+      "verify": true
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "200001"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "body": {
+        "barcodes": [
+          "33433000200001"
+        ]
+      },
+      "headers": {
+        "Content-Type": "application/json",
+        "accept": "application/json",
+        "api_key": "fake-scsb-key"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": 30,
+      "url": "https://scsb.fake.invalid/sharedCollection/itemAvailabilityStatus",
+      "verify": true
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_ami_id": "299999"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "op": "logout",
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_record_exporter_and_analyzer",
+  "stderr": "<DATETIME> - __main__ - INFO - Starting SPEC AMI processing...\n<DATETIME> - FileMakerClient - INFO - Successfully connected to the FileMaker database.\n<DATETIME> - PlatformAPIClient - INFO - Successfully connected to the Platform API.\n<DATETIME> - __main__ - INFO - Found 2 SPEC AMI IDs to process\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 200001\n<DATETIME> - RecordProcessor - INFO - Handling single item in SCSB: 33433000200001\n<DATETIME> - RecordProcessor - INFO - Processing AMI ID: 299999\n<DATETIME> - __main__ - ERROR - Error during processing: FileMaker Server returned error 401, No records match the request\n<DATETIME> - FileMakerClient - INFO - Disconnected from FileMaker database.\nTraceback (most recent call last):\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in main\n    ami_id_details, box_summary = processor.process_records(spec_ami_ids)\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in process_records\n    records = self.fm_client.find_records({\"ref_ami_id\": ami_id})\n  File \"ami_scripts/ami_record_exporter_and_analyzer.py\", line <N>, in find_records\n    found = self.fms.find([query], offset=offset, limit=limit)\nfmrest.exceptions.FileMakerError: FileMaker Server returned error 401, No records match the request\n",
+  "stdout": ""
+}

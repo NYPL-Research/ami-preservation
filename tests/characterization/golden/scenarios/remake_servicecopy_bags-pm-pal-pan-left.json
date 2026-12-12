@@ -1,0 +1,131 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "-p",
+    "left",
+    "-v"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-t",
+        "120",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-t",
+        "120",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
+        "-filter_complex",
+        "[0:v]idet,bwdif=1[v];[0:1]pan=stereo|c0=c0|c1=c0[outa0]",
+        "-map",
+        "[v]",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-map",
+        "[outa0]",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.temp.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "bags/bag1/bag-info.txt": {
+      "content": "Bag-Software-Agent: fixture\nBagging-Date: <DATE>\nPayload-Oxum: 1790526.2\n",
+      "size": 77,
+      "status": "changed"
+    },
+    "bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4": {
+      "size": 243212,
+      "status": "changed"
+    },
+    "bags/bag1/manifest-md5.txt": {
+      "content": "e1e297c27709ed38498e3c00dcba4008  data/PreservationMasters/myh_123456_v01_pm.mkv\n76de0f4dc7cac5f6e6ad85c51d2e2048 data/ServiceCopies/myh_123456_v01_sc.mp4\n",
+      "size": 155,
+      "status": "changed"
+    },
+    "bags/bag1/tagmanifest-md5.txt": {
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n51c1c95bf6f8a50f483a7e7820757fb6  manifest-md5.txt\n",
+      "size": 142,
+      "status": "changed"
+    }
+  },
+  "module": "remake_servicecopy_bags",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Transcoding SC from PM: myh_123456_v01_pm.mkv → myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Analyzing audio stream: 1\n<DATETIME> - INFO - Stream 1 - Left: -21.1dB, Right: -91.0dB\n<DATETIME> - INFO - Stream 1: Left-only audio. Panning to center.\n<DATETIME> - DEBUG - FFmpeg command: ffmpeg -i <SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv -filter_complex [0:v]idet,bwdif=1[v];[0:1]pan=stereo|c0=c0|c1=c0[outa0] -map [v] -c:v libx264 -movflags faststart -pix_fmt yuv420p -crf 21 -map [outa0] -c:a aac -b:a 320k -ar 48000 <SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.temp.mp4\n<DATETIME> - DEBUG - Calculating MD5 for: <SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - DEBUG - Calculating MD5 for: <SANDBOX>/bags/bag1/manifest-md5.txt\n<DATETIME> - INFO - Calculated Payload-Oxum: 1790526.2\n<DATETIME> - DEBUG - Calculating MD5 for: <SANDBOX>/bags/bag1/bag-info.txt\n<DATETIME> - DEBUG - Calculating MD5 for: <SANDBOX>/bags/bag1/manifest-md5.txt\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stdout": ""
+}

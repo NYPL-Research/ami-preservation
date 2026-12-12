@@ -1,0 +1,19 @@
+{
+  "args": [
+    "-u",
+    "u",
+    "-p",
+    "p",
+    "-i",
+    "<SANDBOX>/ids.csv",
+    "-o",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "fetch_spec_data",
+  "stderr": "<DATETIME> - ERROR - Server, database, and layout need to be set as environment variables.\n",
+  "stdout": ""
+}

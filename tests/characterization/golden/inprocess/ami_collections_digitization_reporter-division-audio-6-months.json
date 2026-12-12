@@ -1,0 +1,56 @@
+{
+  "args": [
+    "-d",
+    "MUS + RHA",
+    "--media_type",
+    "audio",
+    "--overall_months",
+    "6",
+    "--recent_months",
+    "2"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT CAST(\"asset.referenceFilename\" AS VARCHAR(255)) AS referenceFilename, CAST(\"bibliographic.primaryID\" AS VARCHAR(255)) AS primaryID, CAST(\"technical.dateCreated\" AS VARCHAR(50)) AS dateCreated, CAST(\"cmsCollectionTitle\" AS VARCHAR(255)) AS cmsCollectionTitle, CAST(\"bibliographic.vernacularDivisionCode\" AS VARCHAR(255)) AS vernacularDivisionCode, CAST(\"source.object.format\" AS VARCHAR(255)) AS format, CAST(\"source.object.type\" AS VARCHAR(255)) AS objectType, 'Programmatic Digitization' AS projectType FROM tbl_vendor_mediainfo UNION ALL SELECT CAST(\"asset.referenceFilename\" AS VARCHAR(255)) AS referenceFilename, CAST(\"bibliographic.primaryID\" AS VARCHAR(255)) AS primaryID, CAST(\"technical.dateCreated\" AS VARCHAR(50)) AS dateCreated, CAST(\"cmsCollectionTitle\" AS VARCHAR(255)) AS cmsCollectionTitle, CAST(\"bibliographic.vernacularDivisionCode\" AS VARCHAR(255)) AS vernacularDivisionCode, CAST(\"source.object.format\" AS VARCHAR(255)) AS format, CAST(\"source.object.type\" AS VARCHAR(255)) AS objectType, CAST(\"projectType\" AS VARCHAR(255)) AS projectType FROM tbl_metadata",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchall",
+      "rows": 246,
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/Digitized_AMI_Items_MUS_RHA_September_2024_to_present.pdf": {
+      "content": "PDF pages: 6\n",
+      "status": "created"
+    }
+  },
+  "module": "ami_collections_digitization_reporter",
+  "stderr": "",
+  "stdout": "Connection to AMIDB successful!\nNow Fetching Data (Expect 2-3 minutes)\nData fetched successfully!\nTotal records fetched: 246\nFiltered to media_type = audio; records now: 84\nPDF report generated successfully: <SANDBOX>/home/Desktop/Digitized_AMI_Items_MUS_RHA_September_2024_to_present.pdf\n"
+}

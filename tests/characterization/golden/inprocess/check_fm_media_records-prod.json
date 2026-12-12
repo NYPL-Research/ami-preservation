@@ -1,0 +1,130 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_em.wav"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_pm.mkv"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myh_300003_v01_pm.iso"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "mym_200002_v01f01_pm.flac"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": [
+        "myd_100001_v01_sc.mp4"
+      ],
+      "sql": "SELECT COUNT(*) FROM tbl_metadata WHERE \"asset.referenceFilename\" = ?",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchone",
+      "svc": "jdbc"
+    },
+    {
+      "op": "cursor.close",
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "check_fm_media_records",
+  "stderr": "Found 5 media files in <SANDBOX>/batch\nConnected to PROD FileMaker at fm-prod.fake.invalid\n\nSummary Report\n--------------\nTotal media files scanned : 5\nRecords found in FileMaker: 3\nRecords NOT found        : 2\n\nMissing filenames:\n  • mym_200002_v01f01_em.wav\n  • myh_300003_v01_pm.iso\n",
+  "stdout": ""
+}

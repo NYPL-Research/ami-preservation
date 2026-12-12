@@ -1,0 +1,24 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/in",
+    "-p",
+    "100"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rawcooked",
+        "--check",
+        "<SANDBOX>/in/myh_234567_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "rawcooked_check_mkv",
+  "stderr": "Using default license.\nConsider to support RAWcooked: https://MediaArea.net/RAWcooked\n\n\nTime=<TIME> (0%)    \ninf GiB/s, nanx realtime                              \n\nError: No reversibility data found.\n",
+  "stdout": "Searching for MKV files in <SANDBOX>/in...\nFound 1 MKV files.\nProcessing 1 files (100% of 1) with rawcooked...\nProcessing file: <SANDBOX>/in/myh_234567_v01_pm.mkv\nFinished processing 1 files. 0 files processed successfully, 0 files failed.\n"
+}

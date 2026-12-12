@@ -1,0 +1,48 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/spec_export.csv",
+    "-p",
+    "PRJ-9",
+    "-d",
+    "<SANDBOX>/out",
+    "-pt",
+    "researcher",
+    "-w",
+    "WO-77",
+    "-t"
+  ],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards?key=fake-trello-key&token=fake-trello-token&idList=list-audio-fake&name=WO-77_33433999000001&desc=%2A%2ABox+contains%3A%2A%2A+1+quarter-inch+media+objects%3B+1+Betacam+SP+media+objects%0A%2A%2ACollections%3A%2A%2A+Gamma+Collection%3B+Alpha+Papers",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards?key=fake-trello-key&token=fake-trello-token&idList=list-film-fake&name=WO-77_33433999000002&desc=%2A%2ABox+contains%3A%2A%2A+1+16mm+film%2C+optical+track+media+objects%3B+1+16mm+film%2C+optical+sound+media+objects%0A%2A%2ACollections%3A%2A%2A+Alpha+Papers%3B+Beta+Records",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/spec_export_CLEAN.xlsx": {
+      "content": "## sheet: Sheet1\n\tArchival box barcode\tArchival box number\tWorkOrderId\tasset.fileRole\tasset.schemaVersion\tbibliographic.accessNotes\tbibliographic.barcode\tbibliographic.classmark\tbibliographic.cmsCollectionID\tbibliographic.divisionCode\tbibliographic.primaryID\tbibliographic.projectCode\tbibliographic.title\tbibliographic.vernacularDivisionCode\tcmsCollectionTitle\tprojectType\tsource.object.format\tsource.object.type\tsource.object.volumeNumber\tsource.subObject.faceNumber\n0\t33433999000001\tBox 1\tWO-77\tpm\t2.0.0\t\t33433000100001\t*LT 2\tC2\tmyd\t100001\tPRJ-9\tInterview ''A''\tDAN\tAlpha Papers\tResearcher Request\tBetacam SP\tvideo cassette digital\t1\t\n1\t33433999000002\tBox 2\tWO-77\tpm\t2.0.0\tn\t33433000100002\t*LT 3\tC2\tmyt\t100002\tPRJ-9\tReel\tTHE\tAlpha Papers\tResearcher Request\t16mm film, optical track\tfilm\t1\t1\n2\t33433999000001\tBox 1\tWO-77\tpm\t2.0.0\tline1-line2\t33433000100003\t*LT 1\tC1\tmym\t100003\tPRJ-9\tConcert- part 1\tMUS\tGamma Collection\tResearcher Request\tquarter-inch\taudio reel analog\t1\t1\n3\t33433999000002\tBox 2\tWO-77\tpm\t2.0.0\tn\t33433000100004\t*LT 4\tC3\t\t100004\tPRJ-9\tFilm\tXYZ\tBeta Records\tResearcher Request\t16mm film, optical sound\tfilm\t1\t\n4\t33433999000003\tBox 3\tWO-77\tpm\t2.0.0\t\t33433000100005\t*LT 5\tC3\tmao\t100005\tPRJ-9\tEphemera\tMSS\tBeta Records\tResearcher Request\t\t\t1\t\n",
+      "status": "created"
+    }
+  },
+  "module": "clean_spec_csv_to_excel",
+  "stderr": "",
+  "stdout": "Card 'WO-77_33433999000001' created successfully!\nCard 'WO-77_33433999000002' created successfully!\n1 Audio Barcodes: 33433999000001\n0 Video Barcodes: \n1 Film Barcodes: 33433999000002\nspec_export_CLEAN.xlsx successfully written to <SANDBOX>/out\n"
+}

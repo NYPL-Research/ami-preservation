@@ -1,0 +1,58 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/bags",
+    "-p",
+    "<REPO>/ami_scripts/MediaconchPolicies",
+    "-fs",
+    "-gn"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_PM.xml",
+        "<SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv",
+        "-fs"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_SC.xml",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4",
+        "-fs"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac",
+        "-fs"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac",
+        "-fs"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_checker",
+  "stderr": "ERROR - \u001b[1mJSON invalid\u001b[0m: <SANDBOX>/bags/456789/data/EditMasters/myd_456789_v01_em.flac\nERROR - \u001b[1mJSON not found\u001b[0m: <SANDBOX>/bags/456789/data/PreservationMasters/myd_456789_v01_pm.flac\n",
+  "stdout": "\nSearching for AMI assets...\n\nAnalyzing JSONs...\n\nAssigning MediaConch policies for eligible assets...\nINFO - \u001b[1mineligible assets will be skipped\u001b[0m (no policy for the following type/format/role combos):\n\n\u001b[1mdata optical disc -- CD-ROM -- pm (policy = None)\u001b[0m:\n<SANDBOX>/bags/345678/data/PreservationMasters/myd_345678_v01_pm.mkv\n\nRunning MediaConch commands in subprocess...\nResults:\n\nfail! <SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv\n   --  [fail:2024_video_PM]\n   --   [fail:Audio/Format is FLAC]\n   --   [fail:general unique id exists]\n   --   [fail:mmt: SegmentUID is present?]\n   --   [fail:Video/Format_Settings_SliceCount is 24]\n   --   [fail:Video/transfer_characteristics is BT.709]\n   --   [fail:NTSC or PAL specs]\n   --    [fail:NTSC specs]\n   --     [fail:Video/colour_primaries is BT.601 NTSC]\n   --     [fail:Video/matrix_coefficients is BT.601]\n   --    [fail:PAL specs]\n   --     [fail:Video/colour_primaries is BT.601 PAL]\n   --     [fail:Video/FrameRate is 25.000]\n   --     [fail:Video/Height is 576]\n   --     [fail:Video/matrix_coefficients is BT.470 System B/G]\n   --     [fail:Video/ScanOrder is TFF]\n   --     [fail:Video/Standard is PAL]\n   --     [fail:PAL DAR + PAR (various settings)]\n   --      [fail:PAL DAR + PAR: old 4:3 settings]\n   --       [fail:Video/DisplayAspectRatio is 1.333]\n   --       [fail:Video/PixelAspectRatio is 1.067]\n   --      [fail:PAL DAR + PAR: new 4:3 settings]\n   --       [fail:Video/DisplayAspectRatio is 1.364]\n   --       [fail:Video/PixelAspectRatio is 1.091]\n   --      [fail:PAL DAR + PAR: new 16:9 settings]\n   --       [fail:Video/DisplayAspectRatio is 1.818]\n   --       [fail:Video/PixelAspectRatio is 1.455]\nfail! <SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4\n   --  [fail:2024_video_SC]\n   --   [fail:Video/colour_range is Limited]\nfail! <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac\n   --  [fail:2024_audio_analog]\n   --   [fail:Audio/BitDepth is 24]\n   --   [fail:Audio/SamplingRate is 96000]\nfail! <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac\n   --  [fail:2024_audio_analog]\n   --   [fail:Audio/BitDepth is 24]\n\n\nSummary for <SANDBOX>/bags:\n\n7 AMI assets found and sorted for MediaConch eligibility:\n\t4 eligible\n\t1 ineligible\n\t2 problems encountered during sorting: see ERRORs logged above\n\n4 MediaConch checks run for eligible assets:\n\t0 pass\n\t0 info\n\t0 warn\n\t4 fail\n\n"
+}

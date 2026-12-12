@@ -1,0 +1,92 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/in/myd_123456_v01_sc.mkv",
+    "-t",
+    "PAL_TITLE"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=height,avg_frame_rate:format=duration",
+        "-of",
+        "json",
+        "<SANDBOX>/in/myd_123456_v01_sc.mkv"
+      ],
+      "cwd": "<SANDBOX>/in"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/in/myd_123456_v01_sc.mkv",
+        "-target",
+        "pal-dvd",
+        "-b:v",
+        "8000k",
+        "-maxrate",
+        "8000k",
+        "-minrate",
+        "0",
+        "-bufsize",
+        "1835k",
+        "-b:a",
+        "192k",
+        "-acodec",
+        "ac3",
+        "dvd_compliant.mpg"
+      ],
+      "cwd": "<SANDBOX>/in"
+    },
+    {
+      "argv": [
+        "dvdauthor",
+        "-o",
+        "dvd_structure",
+        "-t",
+        "-c",
+        "0,5:00,10:00,15:00,20:00,25:00,30:00,35:00,40:00,45:00,50:00,55:00,1:00:00,1:05:00,1:10:00,1:15:00,1:20:00,1:25:00,1:30:00,1:35:00,1:40:00,1:45:00,1:50:00,1:55:00,2:00:00,2:05:00,2:10:00,2:15:00,2:20:00,2:25:00,2:30:00,2:35:00,2:40:00,2:45:00",
+        "dvd_compliant.mpg"
+      ],
+      "cwd": "<SANDBOX>/in"
+    },
+    {
+      "argv": [
+        "dvdauthor",
+        "-o",
+        "dvd_structure",
+        "-T"
+      ],
+      "cwd": "<SANDBOX>/in"
+    },
+    {
+      "argv": [
+        "mkisofs",
+        "-dvd-video",
+        "-V",
+        "PAL_TITLE",
+        "-o",
+        "myd_123456_v01_sc.iso",
+        "dvd_structure"
+      ],
+      "cwd": "<SANDBOX>/in"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "in/myd_123456_v01_sc.iso": {
+      "size": 1757184,
+      "status": "created"
+    }
+  },
+  "module": "video_to_dvd_iso",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/in/myd_123456_v01_sc.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 12378 kb/s\n  Stream #0:0: Video: ffv1, yuv422p10le(tv, top coded first (swapped)), 720x576, SAR 16:15 DAR 4:3, 25 fps, 25 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\n[aost#0:1 @ <ADDR>] Multiple -codec/-c/-acodec/-vcodec/-scodec/-dcodec options specified for stream 1, only the last option '-codec:a ac3' will be used.\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> mpeg2video (native))\n  Stream #0:1 -> #0:1 (pcm_s24le (native) -> ac3 (native))\nPress [q] to stop, [?] for help\nOutput #0, dvd, to 'dvd_compliant.mpg':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: mpeg2video (Main), yuv420p(tv, top coded first (swapped)), 720x576 [SAR 16:15 DAR 4:3], q=2-31, 8000 kb/s, 25 fps, 90k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 mpeg2video\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 9000000/0/8000000 buffer size: 1835008 vbv_delay: N/A\n  Stream #0:1: Audio: ac3, 48000 Hz, stereo, fltp, 192 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 ac3\n      DURATION        : <TIME>\n[out#0/dvd @ <ADDR>] video:731KiB audio:24KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.259459%\nDVDAuthor::dvdauthor, version <VERSION>\nBuild options: gnugetopt iconv freetype\nSend bug reports to <dvdauthor-users@lists.sourceforge.net>\n\nINFO: default video format is PAL\nINFO: dvdauthor creating VTS\nSTAT: Picking VTS 01\n\nSTAT: Processing dvd_compliant.mpg...\n\nINFO: Video pts = 0.540 .. 1.540\nINFO: Audio[0] pts = 0.534 .. 1.558\nSTAT: VOBU 2 at 0MB, 1 PGCs\nCHAPTERS: VTS[1/1] 0.000\nINFO: Generating VTS with the following video attributes:\nINFO: MPEG version: mpeg2\nINFO: TV standard: pal\nINFO: Aspect ratio: 4:3\nINFO: Resolution: 720x576\nINFO: Audio ch 0 format: ac3/2ch,  48khz drc\n\nSTAT: fixed 2 VOBUs                         \nDVDAuthor::dvdauthor, version <VERSION>\nBuild options: gnugetopt iconv freetype\nSend bug reports to <dvdauthor-users@lists.sourceforge.net>\n\nINFO: default video format is PAL\nINFO: dvdauthor creating table of contents\nINFO: Scanning dvd_structure/VIDEO_TS/VTS_01_0.IFO\nThe pad was 26 for file VIDEO_TS.IFO\nTotal translation table size: 0\nTotal rockridge attributes bytes: 0\nTotal directory bytes: 4096\nPath table size(bytes): 42\nMax brk space used 0\n858 extents written (1 MB)\n",
+  "stdout": "Determined video format: PAL (height: 576, frame rate: 25/1)\nVideo duration: <SECONDS>\nRunning ffmpeg command:\nffmpeg -i <SANDBOX>/in/myd_123456_v01_sc.mkv -target pal-dvd -b:v 8000k -maxrate 8000k -minrate 0 -bufsize 1835k -b:a 192k -acodec ac3 dvd_compliant.mpg\nRunning dvdauthor command (creating structure):\ndvdauthor -o dvd_structure -t -c 0,5:00,10:00,15:00,20:00,25:00,30:00,35:00,40:00,45:00,50:00,55:00,<TIME>:05:00,<TIME>:15:00,<TIME>:25:00,<TIME>:35:00,<TIME>:45:00,<TIME>:55:00,<TIME>:05:00,<TIME>:15:00,<TIME>:25:00,<TIME>:35:00,<TIME>:45:00 dvd_compliant.mpg\nRunning dvdauthor command (finalizing):\ndvdauthor -o dvd_structure -T\nRunning mkisofs command:\nmkisofs -dvd-video -V PAL_TITLE -o myd_123456_v01_sc.iso dvd_structure\n\nDVD ISO image created successfully: myd_123456_v01_sc.iso\nRemoved intermediate file: dvd_compliant.mpg\nRemoved intermediate folder: dvd_structure\n"
+}

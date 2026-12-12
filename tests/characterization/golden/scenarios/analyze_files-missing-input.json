@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/nope.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "analyze_files",
+  "stderr": "",
+  "stdout": "Error: File <SANDBOX>/nope.csv not found.\n"
+}

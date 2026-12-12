@@ -1,0 +1,36 @@
+{
+  "args": [
+    "-c",
+    "C12345",
+    "--check-aws"
+  ],
+  "calls": [
+    {
+      "aws_access_key_id": null,
+      "aws_secret_access_key": null,
+      "aws_session_token": null,
+      "op": "Session",
+      "profile_name": null,
+      "region_name": null,
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "sts",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {},
+      "op": "sts.get_caller_identity",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_single_collection_processor",
+  "stderr": "<DATETIME> - root - INFO - Starting AMI Collection Processor\n<DATETIME> - root - INFO - Collection ID: C12345\n<DATETIME> - root - INFO - Configuration: Config(server=fm-prod.fake.invalid, database=FAKE_FMDB, layout=fake_layout)\n<DATETIME> - root - INFO - Authenticating with AWS...\n<DATETIME> - root - ERROR - AWS Authentication Failed: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n<DATETIME> - root - ERROR - Halting execution due to AWS error: An error occurred (ExpiredToken) when calling the GetCallerIdentity operation: fake token expired\n",
+  "stdout": ""
+}

@@ -1,0 +1,23 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "capture_output": true,
+      "cmd": [
+        "aws",
+        "sts",
+        "get-caller-identity"
+      ],
+      "op": "run",
+      "svc": "proc",
+      "text": true,
+      "timeout": 10
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "aws_auth",
+  "stderr": "",
+  "stdout": "🔍 Checking AWS authentication...\n❌ Error: AWS CLI not found. Please install it first.\n"
+}

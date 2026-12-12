@@ -1,0 +1,52 @@
+{
+  "args": [
+    "-c",
+    "C99999"
+  ],
+  "calls": [
+    {
+      "api_version": "v1",
+      "database": "FAKE_FMDB",
+      "kwargs": {},
+      "layout": "fake_layout",
+      "op": "Server",
+      "password": "fake_fm_password",
+      "svc": "fmrest",
+      "url": "https://fm-prod.fake.invalid",
+      "user": "fake_fm_user",
+      "verify_ssl": true
+    },
+    {
+      "op": "login",
+      "svc": "fmrest"
+    },
+    {
+      "date_format": null,
+      "layout": null,
+      "limit": 100,
+      "offset": 1,
+      "op": "find",
+      "portals": null,
+      "query": [
+        {
+          "ref_collection_id": "C99999"
+        }
+      ],
+      "request_layout": null,
+      "response_layout": null,
+      "scripts": null,
+      "sort": null,
+      "svc": "fmrest"
+    },
+    {
+      "op": "logout",
+      "svc": "fmrest"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_single_collection_processor",
+  "stderr": "<DATETIME> - root - INFO - Starting AMI Collection Processor\n<DATETIME> - root - INFO - Collection ID: C99999\n<DATETIME> - root - INFO - Configuration: Config(server=fm-prod.fake.invalid, database=FAKE_FMDB, layout=fake_layout)\n<DATETIME> - root - INFO - Connecting to FileMaker at fm-prod.fake.invalid...\n<DATETIME> - root - INFO - Successfully connected to database 'FAKE_FMDB' on layout 'fake_layout'\n<DATETIME> - root - INFO - Fetching items for collection ID: C99999\n<DATETIME> - root - INFO - Starting paginated fetch for query: {'ref_collection_id': 'C99999'}\n<DATETIME> - root - ERROR - Error fetching records at offset 1: FileMaker Server returned error 401, No records match the request\n<DATETIME> - root - ERROR - FileMaker error: Query failed: FileMaker Server returned error 401, No records match the request\n<DATETIME> - root - INFO - Disconnected from FileMaker\n",
+  "stdout": ""
+}

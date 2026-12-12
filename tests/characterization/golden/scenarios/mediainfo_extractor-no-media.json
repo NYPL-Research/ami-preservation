@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-d",
+    "empty",
+    "-o",
+    "out.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediainfo_extractor",
+  "stderr": "<DATETIME> - ERROR - No media files found\n",
+  "stdout": ""
+}

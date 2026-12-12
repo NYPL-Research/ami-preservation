@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/clip.avi",
+    "-o",
+    "<SANDBOX>/out"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "transcode_prores",
+  "stderr": "",
+  "stdout": "Warning: The input file 'clip.avi' is not supported.\nNo compatible files found.\n"
+}

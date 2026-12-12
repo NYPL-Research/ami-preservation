@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/nope"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "film_processing",
+  "stderr": "<DATETIME> - ERROR - Error: <SANDBOX>/nope does not exist or is not a directory.\n",
+  "stdout": ""
+}

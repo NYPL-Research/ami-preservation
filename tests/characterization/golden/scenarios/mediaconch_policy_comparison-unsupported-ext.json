@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/policies",
+    "-o",
+    "<SANDBOX>/comparison.txt"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_policy_comparison",
+  "stderr": "<REPO>/ami_scripts/mediaconch_policy_comparison.py:77: FutureWarning: DataFrame.applymap has been deprecated. Use DataFrame.map instead.\n  binary_df = df.applymap(lambda x: 1 if x != \"Rule not in policy\" else 0)\n",
+  "stdout": "Processing <SANDBOX>/policies/2024_audio_analog.xml...\nProcessing <SANDBOX>/policies/2024_video_PM.xml...\nProcessing <SANDBOX>/policies/2024_video_SC.xml...\nUnsupported output format. Please use .csv or .xlsx.\nComparison saved to <SANDBOX>/comparison.txt\n"
+}

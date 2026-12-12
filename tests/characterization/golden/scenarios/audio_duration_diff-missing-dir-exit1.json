@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/nope"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "audio_duration_diff",
+  "stderr": "<DATETIME> ERROR: '<SANDBOX>/nope' is not a directory or does not exist.\n",
+  "stdout": ""
+}

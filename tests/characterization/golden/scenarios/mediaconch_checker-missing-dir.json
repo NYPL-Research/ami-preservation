@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/nope",
+    "-p",
+    "<REPO>/ami_scripts/MediaconchPolicies"
+  ],
+  "commands": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_checker",
+  "stderr": "\nERROR - directory not found: <SANDBOX>/nope\n\n",
+  "stdout": ""
+}

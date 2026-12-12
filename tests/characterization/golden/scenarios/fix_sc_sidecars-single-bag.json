@@ -1,0 +1,34 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/123456"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "123456/bag-info.txt": {
+      "content": "Bag-Software-Agent: bagit.py v1.8.1 <https://github.com/LibraryOfCongress/bagit-python>\nBagging-Date: <DATE>\nPayload-Oxum: 1693955.4\n",
+      "size": 137,
+      "status": "changed"
+    },
+    "123456/data/ServiceCopies/myd_123456_v01_sc.json": {
+      "content": "{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_sc.mp4\",\n        \"fileRole\": \"sc\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433123456789\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_sc\",\n        \"extension\": \"mp4\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"MPEG-4\",\n        \"fileSize\": {\n            \"measure\": 158911,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"AAC LC\",\n        \"videoCodec\": \"AVC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}\n",
+      "size": 2596,
+      "status": "changed"
+    },
+    "123456/manifest-md5.txt": {
+      "content": "<DATE-DEPENDENT>  data/PreservationMasters/myd_123456_v01_pm.json\nfd3742ac503290fd4492eda4347f2263  data/PreservationMasters/myd_123456_v01_pm.mkv\n<DATE-DEPENDENT>  data/ServiceCopies/myd_123456_v01_sc.json\n74ee449e83b97ff5803ad4b4aebbac77  data/ServiceCopies/myd_123456_v01_sc.mp4\n",
+      "size": 314,
+      "status": "changed"
+    },
+    "123456/tagmanifest-md5.txt": {
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\ne15505c22e082bbd6c17f9b6c30c6db2  manifest-md5.txt\n",
+      "size": 142,
+      "status": "changed"
+    }
+  },
+  "module": "fix_sc_sidecars",
+  "stderr": "<DATETIME> - INFO - --- Processing Bag: 123456 ---\n<DATETIME> - INFO - Fixed filename in: myd_123456_v01_sc.json\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Updated Payload-Oxum to 1693955.4\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully finished processing 123456\n\n",
+  "stdout": ""
+}

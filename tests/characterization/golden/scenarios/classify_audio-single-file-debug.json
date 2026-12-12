@@ -1,0 +1,134 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/myd_888888_v01f01_pm.wav",
+    "-d",
+    "2",
+    "--analysis-seconds",
+    "2",
+    "--pair-seconds",
+    "2",
+    "--window-step-seconds",
+    "1",
+    "--max-windows",
+    "2",
+    "--debug"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a",
+        "-show_entries",
+        "stream=index,channels,channel_layout,codec_name",
+        "-of",
+        "json",
+        "<SANDBOX>/myd_888888_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0",
+        "-t",
+        "2",
+        "-i",
+        "<SANDBOX>/myd_888888_v01f01_pm.wav",
+        "-map",
+        "0:0",
+        "-vn",
+        "-ar",
+        "48000",
+        "-acodec",
+        "pcm_f32le",
+        "-f",
+        "f32le",
+        "pipe:1"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0",
+        "-t",
+        "2",
+        "-i",
+        "<SANDBOX>/myd_888888_v01f01_pm.wav",
+        "-map",
+        "0:0",
+        "-af",
+        "pan=mono|c0=c0",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ltcdump",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0",
+        "-t",
+        "2",
+        "-i",
+        "<SANDBOX>/myd_888888_v01f01_pm.wav",
+        "-map",
+        "0:0",
+        "-af",
+        "pan=mono|c0=c1",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ltcdump",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "classify_audio",
+  "stderr": "<DATETIME> [ERROR] Database IP not set in environment variables.\n<DATETIME> [WARNING] Continuing in offline mode (Analysis Only).\n<DATETIME> [INFO] Found 1 file(s) to process.\n\n<DATETIME> [INFO] [1/1] myd_888888_v01f01_pm.wav\n<DATETIME> [INFO]   Result: stereo\n<DATETIME> [INFO]   Total Audio Tracks: 2\n<DATETIME> [INFO]   ⚠️  Ch1/Ch2 Pair Analysis: corr=0.003\n<DATETIME> [INFO] ----------------------------------------------------------------------\n<DATETIME> [INFO] \n======================================================================\n<DATETIME> [INFO] BATCH ANALYSIS COMPLETE\n<DATETIME> [INFO] ======================================================================\n<DATETIME> [INFO] Total Files: 1\n<DATETIME> [INFO]   Exact Matches:      1\n<DATETIME> [INFO]   New Configurations: 0\n<DATETIME> [INFO]   Errors:             0\n<DATETIME> [INFO] ----------------------------------------------------------------------\n<DATETIME> [INFO] Configuration Frequency:\n<DATETIME> [INFO]   [  1] (100.0%)  stereo\n",
+  "stdout": ""
+}

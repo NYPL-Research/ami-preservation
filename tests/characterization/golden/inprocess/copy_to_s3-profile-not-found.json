@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags"
+  ],
+  "calls": [
+    {
+      "aws_access_key_id": null,
+      "aws_secret_access_key": null,
+      "aws_session_token": null,
+      "op": "Session",
+      "profile_name": null,
+      "region_name": null,
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_to_s3",
+  "stderr": "",
+  "stdout": "\n[ERROR] AWS Authentication Failed: The config profile (default) could not be found\nTry running: aws sso login --profile default\n"
+}

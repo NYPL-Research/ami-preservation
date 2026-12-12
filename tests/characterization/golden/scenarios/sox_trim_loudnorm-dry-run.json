@@ -1,0 +1,50 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/myd_123456/PreservationMasters",
+    "--dry-run",
+    "--denoise"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "30.0",
+        "-i",
+        "<SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav",
+        "-af",
+        "volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "sox_trim_loudnorm",
+  "stderr": "<DATETIME> INFO: ▶ Trimming myd_123456_v01f01_pm.wav\n<DATETIME> INFO:    noise_floor=-31.9dB → thresh=-28.9dB → 3.59%\n<DATETIME> INFO:    DRY RUN: sox <SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f01_pm.wav <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f01_temp.wav silence 1 0.1 3.59% reverse silence 1 0.1 3.59% reverse pad 2.0 2.0\n<DATETIME> INFO: ▶ Trimming myd_123456_v01f02_pm.wav\n<DATETIME> INFO:    noise_floor=-25.8dB → thresh=-22.8dB → 7.24%\n<DATETIME> INFO:    DRY RUN: sox <SANDBOX>/myd_123456/PreservationMasters/myd_123456_v01f02_pm.wav <SANDBOX>/myd_123456/EditMasters/myd_123456_v01f02_temp.wav silence 1 0.1 7.24% reverse silence 1 0.1 7.24% reverse pad 2.0 2.0\n<DATETIME> ERROR: Model not found: ./arnndn-models/bd.rnnn\n<DATETIME> INFO: ✅ All done!\n",
+  "stdout": ""
+}

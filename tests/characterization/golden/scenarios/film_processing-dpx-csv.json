@@ -1,0 +1,138 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/root",
+    "-o",
+    "<SANDBOX>/report.csv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "rawcooked",
+        "--no-accept-gaps",
+        "--no-check-padding",
+        "<SANDBOX>/root/mym_111111_v01f01/PreservationMasters",
+        "--output-name",
+        "<SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-xerror",
+        "-framerate",
+        "24",
+        "-r",
+        "24",
+        "-f",
+        "image2",
+        "-c:v",
+        "dpx",
+        "-start_number",
+        "0000000",
+        "-i",
+        "<SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm_%07d.dpx",
+        "-c:a",
+        "flac",
+        "-c:v",
+        "ffv1",
+        "-coder",
+        "1",
+        "-context",
+        "1",
+        "-f",
+        "matroska",
+        "-g",
+        "1",
+        "-level",
+        "3",
+        "-slicecrc",
+        "1",
+        "-slices",
+        "16",
+        "-attach",
+        "<SANDBOX>/root/mym_111111_v01f01/PreservationMasters/scanner_log.txt",
+        "-metadata:s:1",
+        "mimetype=application/octet-stream",
+        "-metadata:s:1",
+        "filename=PreservationMasters/scanner_log.txt",
+        "-attach",
+        "<SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv.rawcooked_reversibility_data",
+        "-metadata:s:2",
+        "mimetype=application/octet-stream",
+        "-metadata:s:2",
+        "filename=RAWcooked reversibility data",
+        "-f",
+        "matroska",
+        "<SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov",
+        "-map",
+        "0:v",
+        "-map",
+        "0:a?",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320000",
+        "-ar",
+        "48000",
+        "<SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "root/mym_111111_v01f01/PreservationMasters/.DS_Store",
+    "root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm_0000000.dpx",
+    "root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm_0000001.dpx",
+    "root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm_0000002.dpx",
+    "root/mym_111111_v01f01/PreservationMasters/scanner_log.txt"
+  ],
+  "files_written": {
+    "report.csv": {
+      "content": "filePath,asset.referenceFilename,technical.filename,technical.extension,technical.fileSize.measure,technical.dateCreated,technical.fileFormat,technical.audioCodec,technical.videoCodec,technical.durationMilli.measure,technical.durationHuman,mediaType,role,divisionCode,driveID,primaryID,projectID\n<SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov,mym_111111_v01f01_mz.mov,mym_111111_v01f01_mz,mov,2535823,<CREATED-TIME>,MPEG-4,PCM,ProRes,1000,00:00:01.000,film,mz,mym,var,111111,\n<SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv,mym_111111_v01f01_pm.mkv,mym_111111_v01f01_pm,mkv,110118,<CREATED-TIME>,Matroska,,FFV1,125,00:00:00.125,film,pm,mym,var,111111,\n<SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4,mym_111111_v01f01_sc.mp4,mym_111111_v01f01_sc,mp4,153711,<CREATED-TIME>,MPEG-4,AAC,AVC,1000,00:00:01.000,film,sc,mym,var,111111,\n",
+      "size": 1185,
+      "status": "created"
+    },
+    "root/TO_DELETE/mym_111111_v01f01/mym_111111_v01f01_pm_0000000.dpx": {
+      "size": 308864,
+      "status": "created"
+    },
+    "root/TO_DELETE/mym_111111_v01f01/mym_111111_v01f01_pm_0000001.dpx": {
+      "size": 308864,
+      "status": "created"
+    },
+    "root/TO_DELETE/mym_111111_v01f01/mym_111111_v01f01_pm_0000002.dpx": {
+      "size": 308864,
+      "status": "created"
+    },
+    "root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv": {
+      "size": 110118,
+      "status": "created"
+    },
+    "root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4": {
+      "size": 153711,
+      "status": "created"
+    }
+  },
+  "module": "film_processing",
+  "stderr": "<DATETIME> - INFO - Removing hidden file: <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/.DS_Store\n<DATETIME> - INFO - Processing DPX folder <SANDBOX>/root/mym_111111_v01f01...\nUsing default license.\nConsider to support RAWcooked: https://MediaArea.net/RAWcooked\n\n\nAnalyzing files (0%)    \n                                                            \nTrack 1:\n mym_111111_v01f01_pm_%07d.dpx\n (0000000 --> 0000002)\n DPX/Raw/RGB/10bit/U/LE/FilledA\nAttachments:\n scanner_log.txt\n\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, image2, from '<SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm_%07d.dpx':\n  Duration: <TIME>, start: 0.000000, bitrate: N/A\n  Stream #0:0: Video: dpx, gbrp10le(gbr/unknown/linear), 320x240 [SAR 1:1 DAR 4:3], 24 fps, 24 tbr, 24 tbn\nStream mapping:\n  Stream #0:0 -> #0:0 (dpx (native) -> ffv1 (native))\n  File <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/scanner_log.txt -> Stream #0:1\n  File <SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv.rawcooked_reversibility_data -> Stream #0:2\nPress [q] to stop, [?] for help\nOutput #0, matroska, to '<SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: ffv1 (FFV1 / <ADDR>), gbrp10le(pc, gbr/unknown/linear, progressive), 320x240 [SAR 1:1 DAR 4:3], q=2-31, 200 kb/s, 24 fps, 1k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 ffv1\n  Stream #0:1: Attachment: none (default)\n    Metadata:\n      mimetype        : application/octet-stream\n      filename        : PreservationMasters/scanner_log.txt\n  Stream #0:2: Attachment: none\n    Metadata:\n      mimetype        : application/octet-stream\n      filename        : RAWcooked reversibility data\n[out#0/matroska @ <ADDR>] video:106KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:1KiB muxing overhead: 1.323151%\n\nTime=<TIME> (100%)    \ninf GiB/s, nanx realtime                              \n<DATETIME> - INFO - Moving file <SANDBOX>/root/mym_111111_v01f01/mym_111111_v01f01_pm.mkv to <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv\n<DATETIME> - INFO - Moving 3 DPX files from <SANDBOX>/root/mym_111111_v01f01/PreservationMasters to <SANDBOX>/root/TO_DELETE/mym_111111_v01f01\n<DATETIME> - INFO - Removing remaining items in <SANDBOX>/root/mym_111111_v01f01/PreservationMasters except <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv\n<DATETIME> - INFO - Deleting file: <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/scanner_log.txt\n<DATETIME> - INFO - Cleanup completed for <SANDBOX>/root/mym_111111_v01f01/PreservationMasters\n<DATETIME> - INFO - Converting <SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov to MP4 as <SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, mov,mp4,m4a,3gp,3g2,mj2, from '<SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n  Duration: <TIME>, start: 0.000000, bitrate: 20286 kb/s\n  Stream #0:0[0x1]: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(progressive), 640x480, 17969 kb/s, SAR 1:1 DAR 4:3, 24 fps, 24 tbr, 12288 tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n      encoder         : Lavc prores_ks\n  Stream #0:1[0x2]: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s (default)\n    Metadata:\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\nStream mapping:\n  Stream #0:0 -> #0:0 (prores (native) -> h264 (libx264))\n  Stream #0:1 -> #0:1 (pcm_s24le (native) -> aac (native))\nPress [q] to stop, [?] for help\n[libx264 @ <ADDR>] using SAR=1/1\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.0, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=24 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 24 fps, 12288 tbn (default)\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s (default)\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:119KiB audio:29KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 1.393149%\n[libx264 @ <ADDR>] frame I:1     Avg QP:12.72  size: 10334\n[libx264 @ <ADDR>] frame P:8     Avg QP:22.73  size:  5586\n[libx264 @ <ADDR>] frame B:15    Avg QP:24.98  size:  4395\n[libx264 @ <ADDR>] consecutive B-frames:  4.2% 25.0% 37.5% 33.3%\n[libx264 @ <ADDR>] mb I  I16..4: 67.3% 18.7% 14.0%\n[libx264 @ <ADDR>] mb P  I16..4:  1.8%  5.9%  1.0%  P16..4:  9.8%  5.7%  3.2%  0.0%  0.0%    skip:72.5%\n[libx264 @ <ADDR>] mb B  I16..4:  0.1%  0.1%  1.1%  B16..8: 11.9%  3.4%  0.9%  direct: 1.7%  skip:80.9%  L0:46.4% L1:43.7% BI: 9.9%\n[libx264 @ <ADDR>] 8x8 transform intra:36.0% inter:25.6%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 16.6% 27.2% 26.4% inter: 4.1% 9.0% 7.5%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 89%  7%  4%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  7% 20% 73%  0%  0%  0%  0%  0%  0%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 21% 27%  6%  3%  3%  4%  5%  3%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 75%  9% 16%  0%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 60.2%  5.8% 21.1% 12.9%\n[libx264 @ <ADDR>] ref B L0: 70.8% 24.8%  4.4%\n[libx264 @ <ADDR>] ref B L1: 96.8%  3.2%\n[libx264 @ <ADDR>] kb/s:967.56\n[aac @ <ADDR>] Qavg: 57986.395\n<DATETIME> - INFO - Extracted data for <SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov: [PosixPath('<SANDBOX>/root/mym_111111_v01f01/Mezzanines/mym_111111_v01f01_mz.mov'), 'mym_111111_v01f01_mz.mov', 'mym_111111_v01f01_mz', 'mov', 2535823, '<TIME>', 'MPEG-4', 'PCM', 'ProRes', 1000, '<TIME>', 'film', 'mz', 'mym', 'var', '111111', None]\n<DATETIME> - INFO - Extracted data for <SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv: [PosixPath('<SANDBOX>/root/mym_111111_v01f01/PreservationMasters/mym_111111_v01f01_pm.mkv'), 'mym_111111_v01f01_pm.mkv', 'mym_111111_v01f01_pm', 'mkv', 110118, '<TIME>', 'Matroska', None, 'FFV1', 125, '<TIME>', 'film', 'pm', 'mym', 'var', '111111', None]\n<DATETIME> - INFO - Extracted data for <SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4: [PosixPath('<SANDBOX>/root/mym_111111_v01f01/ServiceCopies/mym_111111_v01f01_sc.mp4'), 'mym_111111_v01f01_sc.mp4', 'mym_111111_v01f01_sc', 'mp4', 153711, '<TIME>', 'MPEG-4', 'AAC', 'AVC', 1000, '<TIME>', 'film', 'sc', 'mym', 'var', '111111', None]\n",
+  "stdout": ""
+}

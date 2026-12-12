@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/spec.md",
+    "-o",
+    "<SANDBOX>/spec_clean.md"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "spec_clean.md": {
+      "content": "# Specs\n\n## Contents\n* [Video](#video_specs)\n* [Audio](#audio)\n<a name=\"video-specs\"></a>\n\n#### Video\n\nFilenames look like division_123456_v01_pm.mkv or division_abc_pm.mkv.\n  * tabbed item\n* starred item\n\n| Role | Codec |\n| --- | --- |\n| pm | FFV1 | extra |\n<a name=\"video-specs-15\"></a>\n\n## Audio\n    division_bad_example stays (code block)\n",
+      "size": 343,
+      "status": "created"
+    }
+  },
+  "module": "markdown_linter",
+  "stderr": "",
+  "stdout": "Issues found:\nLine 2: Missing blank line before heading: ## Contents\nLine 3: Inconsistent list style, found '-'\nLine 4: Inconsistent list style, found '-'\nLine 4: TOC references missing or unmatched anchor: audio\nLine 5: Inconsistent anchor format (should use kebab-case): video_specs\nLine 6: Missing blank line before heading: #### Video\nLine 6: Skipped heading level from 2 to 4: #### Video\nLine 8: Multiple blank lines in a row\nLine 10: Inconsistent list style, found '-'\nLine 10: Tab character used for list indentation\nLine 15: Table row column mismatch: expected 2, got 3\nLine 16: Duplicate anchor: video_specs\nLine 16: Inconsistent anchor format (should use kebab-case): video_specs\nLine 17: Missing blank line before heading: ## Audio\nLine 17: Skipped heading level from 4 to 2: ## Audio\nLine 18: Possible malformed filename example: division_bad_example stays (code block)\nLine 19: Trailing blank line at end of file\n🧼 Cleaned file written to: <SANDBOX>/spec_clean.md\n"
+}

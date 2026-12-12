@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/spec_export.csv",
+    "-p",
+    "PRJ-9",
+    "-d",
+    "<SANDBOX>/out",
+    "-v"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/spec_export_CLEAN.xlsx": {
+      "content": "## sheet: Sheet1\nArchival box barcode\tArchival box number\tFilename (reference)\tasset.fileRole\tasset.schemaVersion\tbibliographic.accessNotes\tbibliographic.barcode\tbibliographic.classmark\tbibliographic.cmsCollectionID\tbibliographic.divisionCode\tbibliographic.primaryID\tbibliographic.projectCode\tbibliographic.title\tbibliographic.vernacularDivisionCode\tcmsCollectionTitle\tsource.object.format\tsource.object.type\tsource.object.volumeNumber\tsource.subObject.faceNumber\n33433999000001\tBox 1\tmyd_100001_v01_pm\tpm\t2.0.0\t\t33433000100001\t*LT 2\tC2\tmyd\t100001\tPRJ-9\tInterview ''A''\tDAN\tAlpha Papers\tBetacam SP\tvideo cassette digital\t1\t\n33433999000002\tBox 2\tmyt_100002_v01f01_pm\tpm\t2.0.0\tn\t33433000100002\t*LT 3\tC2\tmyt\t100002\tPRJ-9\tReel\tTHE\tAlpha Papers\t16mm film, optical track\tfilm\t1\t1\n33433999000001\tBox 1\tmym_100003_v01f01_pm\tpm\t2.0.0\tline1-line2\t33433000100003\t*LT 1\tC1\tmym\t100003\tPRJ-9\tConcert- part 1\tMUS\tGamma Collection\tquarter-inch\taudio reel analog\t1\t1\n33433999000002\tBox 2\t_100004_v01_pm\tpm\t2.0.0\tn\t33433000100004\t*LT 4\tC3\t\t100004\tPRJ-9\tFilm\tXYZ\tBeta Records\t16mm film, optical sound\tfilm\t1\t\n33433999000003\tBox 3\tmao_100005_v01_pm\tpm\t2.0.0\t\t33433000100005\t*LT 5\tC3\tmao\t100005\tPRJ-9\tEphemera\tMSS\tBeta Records\t\t\t1\t\n",
+      "status": "created"
+    }
+  },
+  "module": "clean_spec_csv_to_excel",
+  "stderr": "",
+  "stdout": "spec_export_CLEAN.xlsx successfully written to <SANDBOX>/out\n"
+}

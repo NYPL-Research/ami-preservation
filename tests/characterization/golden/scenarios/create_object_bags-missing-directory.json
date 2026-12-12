@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/does_not_exist"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "create_object_bags",
+  "stderr": "<DATETIME> - CRITICAL - Source directory not found: <SANDBOX>/does_not_exist\n",
+  "stdout": ""
+}

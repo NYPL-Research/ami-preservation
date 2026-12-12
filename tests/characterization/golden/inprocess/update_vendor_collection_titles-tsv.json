@@ -1,0 +1,23 @@
+{
+  "args": [
+    "-v",
+    "<SANDBOX>/vendor.tsv",
+    "-c",
+    "<SANDBOX>/collections.tsv",
+    "-o",
+    "<SANDBOX>/out.tsv"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.tsv": {
+      "content": "bibliographic.primaryID\tbibliographic.cmsCollectionID\tcmsCollectionTitle\n100001\tC1\tTab Title\n",
+      "size": 95,
+      "status": "created"
+    }
+  },
+  "module": "update_vendor_collection_titles",
+  "stderr": "",
+  "stdout": "Detected encoding for collections CSV: ascii\nUsing delimiter '\t' for collections CSV\nDetected header columns in collections CSV: ['c #', 'c title']\nDetected encoding for vendor CSV: ascii\nUsing delimiter '\t' for vendor CSV\nVendor CSV headers: ['bibliographic.primaryID', 'bibliographic.cmsCollectionID', 'cmsCollectionTitle']\n"
+}

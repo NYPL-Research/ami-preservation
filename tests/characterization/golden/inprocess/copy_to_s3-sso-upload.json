@@ -1,0 +1,91 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags",
+    "-p",
+    "fake-profile"
+  ],
+  "calls": [
+    {
+      "aws_access_key_id": null,
+      "aws_secret_access_key": null,
+      "aws_session_token": null,
+      "op": "Session",
+      "profile_name": "fake-profile",
+      "region_name": null,
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "sts",
+      "svc": "aws"
+    },
+    {
+      "args": [],
+      "kwargs": {},
+      "op": "sts.get_caller_identity",
+      "svc": "aws"
+    },
+    {
+      "kwargs": {},
+      "op": "Session.client",
+      "service": "s3",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/myd_100001/data/ServiceCopies/myd_100001_v01_sc.json",
+      "Key": "myd_100001_v01_sc.json",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/myd_100001/data/ServiceCopies/myd_100001_v01_sc.mp4",
+      "Key": "myd_100001_v01_sc.mp4",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/mym_200002/data/EditMasters/mym_200002_v01f01_em.flac",
+      "Key": "mym_200002_v01f01_em.flac",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/mym_200002/data/EditMasters/mym_200002_v01f01_em.json",
+      "Key": "mym_200002_v01f01_em.json",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/mym_200002/data/EditMasters/mym_200002_v01f02_em.flac",
+      "Key": "mym_200002_v01f02_em.flac",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    },
+    {
+      "Bucket": "ami-carnegie-servicecopies",
+      "ExtraArgs": null,
+      "Filename": "<SANDBOX>/bags/mym_200002/data/EditMasters/mym_200002_v01f02_em.json",
+      "Key": "mym_200002_v01f02_em.json",
+      "op": "s3.upload_file",
+      "svc": "aws"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_to_s3",
+  "stderr": "",
+  "stdout": "--- MODE: Standard SSO (Bucket: ami-carnegie-servicecopies) ---\n\nProcessing: <SANDBOX>/bags\nUploading: myd_100001_v01_sc.json\nUploading: myd_100001_v01_sc.mp4\nUploading: mym_200002_v01f01_em.flac\nUploading: mym_200002_v01f01_em.json\nFailed mym_200002_v01f01_em.json: An error occurred (AccessDenied) when calling the PutObject operation: fake denied\nUploading: mym_200002_v01f02_em.flac\nUploading: mym_200002_v01f02_em.json\nFailed mym_200002_v01f02_em.json: An error occurred (AccessDenied) when calling the PutObject operation: fake denied\n\n=== Summary: <SANDBOX>/bags ===\nBags: 4 | IDs: ['100001', '200002', '300003', '400004']\nUploaded: 1 MP4, 0 WAV, 2 FLAC, 3 JSON\nEmpty/Issue Bags: ['scb_400004']\nERRORS: 2 files failed.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+    "-t",
+    "4"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "cover_video_lines",
+  "stderr": "",
+  "stdout": "You must specify either --preview (-p) or --save (-s).\n"
+}

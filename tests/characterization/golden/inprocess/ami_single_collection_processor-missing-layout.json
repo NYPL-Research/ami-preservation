@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-c",
+    "C12345"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "ami_single_collection_processor",
+  "stderr": "<DATETIME> - root - INFO - Starting AMI Collection Processor\n<DATETIME> - root - INFO - Collection ID: C12345\n<DATETIME> - root - ERROR - Configuration error: Missing required environment variables: FM_LAYOUT\n",
+  "stdout": ""
+}

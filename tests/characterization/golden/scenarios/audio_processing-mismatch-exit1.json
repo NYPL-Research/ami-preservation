@@ -1,0 +1,99 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_666666",
+    "-d",
+    "<SANDBOX>/dest"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_666666/myd_666666_v01f01_pm.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_666666/myd_666666_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_666666/myd_666666_v01f02_em.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_666666/myd_666666_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_666666/EditMasters/myd_666666_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_666666/EditMasters/myd_666666_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_666666/EditMasters/myd_666666_v01f02_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-movflags",
+        "+faststart",
+        "-ar",
+        "48000",
+        "<SANDBOX>/dest/myd_666666/ServiceCopies/myd_666666_v01f02_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_666666/EditMasters/myd_666666_v01f02_em.flac": {
+      "size": 36914,
+      "status": "created"
+    },
+    "dest/myd_666666/PreservationMasters/myd_666666_v01f01_pm.flac": {
+      "size": 36914,
+      "status": "created"
+    },
+    "dest/myd_666666/ServiceCopies/myd_666666_v01f02_sc.mp4": {
+      "size": 30797,
+      "status": "created"
+    }
+  },
+  "module": "audio_processing",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_666666\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 1, EM WAV: 1, PM FLAC: 0, EM FLAC: 0, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_666666_v01f01_pm.flac\n<DATETIME> - INFO - Moved EM file: myd_666666_v01f02_em.flac\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - ERROR - Mismatch between EM and PM FLAC files:\n<DATETIME> - ERROR -  EM files without PM: {'myd_666666_v01f02'}\n<DATETIME> - ERROR -  PM files without EM: {'myd_666666_v01f01'}\n",
+  "stdout": ""
+}

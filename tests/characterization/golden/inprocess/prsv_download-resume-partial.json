@@ -1,0 +1,143 @@
+{
+  "args": [
+    "-i",
+    "100001",
+    "-r",
+    "preservation",
+    "-o",
+    "<SANDBOX>/dl"
+  ],
+  "calls": [
+    {
+      "body": "username=fake_prsv_user&password=fake_prsv_password&tenant=FAKETENANT",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": 30,
+      "url": "https://nypl.preservica.com/api/accesstoken/login",
+      "verify": true
+    },
+    {
+      "body": "q=%7B%22fields%22%3A+%5B%7B%22name%22%3A+%22specObject.amiId%22%2C+%22values%22%3A+%5B%22100001%22%5D%7D%2C+%7B%22name%22%3A+%22xip.identifier%22%2C+%22values%22%3A+%5B%22ioCategory+AMIMedia%22%5D%7D%5D%7D&start=0&max=1&metadata=xip.title&metadata=id",
+      "headers": {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/content/search",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {
+        "Accept": "application/xml",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/entity/information-objects/io-1/representations/preservation_1",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {
+        "Accept": "application/xml",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/entity/content-objects/11111111-aaaa-bbbb-cccc-000000000001/generations/latest-active/bitstreams/1",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {
+        "Preservica-Access-Token": "fake-access-token",
+        "Range": "bytes=13-",
+        "charset": "UTF-8"
+      },
+      "op": "GET",
+      "stream": true,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/entity/content-objects/11111111-aaaa-bbbb-cccc-000000000001/generations/latest-active/bitstreams/1/content",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {
+        "Accept": "application/xml",
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/entity/content-objects/22222222-aaaa-bbbb-cccc-000000000002/generations/latest-active/bitstreams/1",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {
+        "Preservica-Access-Token": "fake-access-token",
+        "charset": "UTF-8"
+      },
+      "op": "GET",
+      "stream": true,
+      "svc": "http",
+      "timeout": [
+        10,
+        60
+      ],
+      "url": "https://nypl.preservica.com/api/entity/content-objects/22222222-aaaa-bbbb-cccc-000000000002/generations/latest-active/bitstreams/1/content",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "dl/myd_100001_v01_pm.mkv.part"
+  ],
+  "files_written": {
+    "dl/myd_100001_v01_pm.json": {
+      "content": "second file",
+      "size": 11,
+      "status": "created"
+    },
+    "dl/myd_100001_v01_pm.mkv": {
+      "size": 25,
+      "status": "created"
+    }
+  },
+  "module": "prsv_download",
+  "stderr": "<DATETIME> INFO: Authenticated successfully\n<DATETIME> INFO: Found AMI myd_100001 → IO UUID io-1\n<DATETIME> INFO: Verifying MD5 for myd_100001_v01_pm.mkv...\n<DATETIME> INFO: Download complete: myd_100001_v01_pm.mkv\n<DATETIME> INFO: Verifying MD5 for myd_100001_v01_pm.json...\n<DATETIME> INFO: Download complete: myd_100001_v01_pm.json\n",
+  "stdout": "\n100.00% | myd_100001_v01_pm.mkv\n\n100.00% | myd_100001_v01_pm.json\n"
+}

@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/jsons",
+    "-k",
+    "bibliographic.barcode"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "jsons/ServiceCopies/myd_123456_v01_sc.json": {
+      "content": "﻿{\n    \"asset\": {\n        \"referenceFilename\": \"myd_123456_v01_sc.mp4\",\n        \"fileRole\": \"sc\",\n        \"schemaVersion\": \"2.0.0\"\n    },\n    \"bibliographic\": {\n        \"primaryID\": \"123456\",\n        \"cmsItemID\": \"123456\",\n        \"cmsCollectionID\": \"12345\",\n        \"barcode\": \"33433999999999\",\n        \"divisionCode\": \"myd\",\n        \"vernacularDivisionCode\": \"DAN\",\n        \"classmark\": \"*MGZIDVD 5-1234\",\n        \"title\": \"Test Object\"\n    },\n    \"technical\": {\n        \"filename\": \"myd_123456_v01_sc\",\n        \"extension\": \"mp4\",\n        \"dateCreated\": \"<DATE>\",\n        \"fileFormat\": \"MPEG-4\",\n        \"fileSize\": {\n            \"measure\": 158911,\n            \"unit\": \"B\"\n        },\n        \"durationMilli\": {\n            \"measure\": 1001,\n            \"unit\": \"ms\"\n        },\n        \"durationHuman\": \"00:00:01.001\",\n        \"audioCodec\": \"AAC LC\",\n        \"videoCodec\": \"AVC\"\n    },\n    \"source\": {\n        \"object\": {\n            \"type\": \"video cassette analog\",\n            \"format\": \"VHS\",\n            \"volumeNumber\": 1\n        },\n        \"physicalDescription\": {\n            \"stockManufacturer\": \"Sony\",\n            \"baseMaterial\": \"polyester\",\n            \"tapeWidth\": {\n                \"measure\": 0.5,\n                \"unit\": \"in\"\n            },\n            \"oxideMaterial\": \"ferric oxide\"\n        },\n        \"audioRecording\": {\n            \"audioSoundField\": \"stereo\",\n            \"numberOfAudioTracks\": 2\n        },\n        \"contentSpecifications\": {\n            \"broadcastStandard\": \"NTSC\",\n            \"colorBW\": \"color\"\n        }\n    },\n    \"digitizationProcess\": {\n        \"playbackDevice\": {\n            \"manufacturer\": \"Sony\",\n            \"model\": \"SVO-5800\",\n            \"serialNumber\": \"12345\"\n        },\n        \"captureSoftware\": {\n            \"manufacturer\": \"Vrecord\",\n            \"productName\": \"vrecord\",\n            \"version\": \"<DATE>\",\n            \"platform\": \"macOS\"\n        },\n        \"timeBaseCorrector\": {\n            \"manufacturer\": \"DPS\",\n            \"model\": \"DPS-575\",\n            \"serialNumber\": \"575\"\n        },\n        \"analogDigitalConverter\": {\n            \"manufacturer\": \"AJA\",\n            \"model\": \"Kona LHi\",\n            \"serialNumber\": \"K1\"\n        }\n    },\n    \"digitizer\": {\n        \"operator\": {\n            \"firstName\": \"Jane\",\n            \"lastName\": \"Doe\"\n        },\n        \"organization\": {\n            \"name\": \"NYPL\",\n            \"address\": {\n                \"street1\": \"40 Lincoln Center Plaza\",\n                \"city\": \"New York\",\n                \"state\": \"NY\",\n                \"postalCode\": \"10023\"\n            }\n        }\n    }\n}",
+      "size": 2598,
+      "status": "changed"
+    }
+  },
+  "module": "json_updater",
+  "stderr": "WARNING:root:Key 'bibliographic.barcode' not found in JSON file <SANDBOX>/jsons/PreservationMasters/myd_123456_v01_pm.json\nINFO:root:Key 'bibliographic.barcode' updated in selected JSON files\n",
+  "stdout": "Enter the new value for the key 'bibliographic.barcode': "
+}

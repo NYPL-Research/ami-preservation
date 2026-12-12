@@ -1,0 +1,363 @@
+{
+  "args": [
+    "<SANDBOX>/batch",
+    "-o",
+    "<SANDBOX>/reports",
+    "--compare-pairs",
+    "-c",
+    "<SANDBOX>/qc.json"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/batch/it's quoted.WAV"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/it\\'s quoted.WAV',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/it\\'s quoted.WAV',aphasemeter=video=0",
+        "-show_entries",
+        "frame_tags=lavfi.aphasemeter.phase",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/it's quoted.WAV",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/it's quoted.WAV",
+        "-af",
+        "silencedetect=n=-40.0dB:d=0.3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/batch/myd_111111_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/myd_111111_v01f01_pm.wav',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/myd_111111_v01f01_pm.wav',aphasemeter=video=0",
+        "-show_entries",
+        "frame_tags=lavfi.aphasemeter.phase",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myd_111111_v01f01_pm.wav",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myd_111111_v01f01_pm.wav",
+        "-af",
+        "silencedetect=n=-40.0dB:d=0.3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/batch/myd_111111_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/myd_111111_v01f01_em.flac',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myd_111111_v01f01_em.flac",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myd_111111_v01f01_em.flac",
+        "-af",
+        "silencedetect=n=-40.0dB:d=0.3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav',aphasemeter=video=0",
+        "-show_entries",
+        "frame_tags=lavfi.aphasemeter.phase",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav",
+        "-af",
+        "silencedetect=n=-40.0dB:d=0.3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_format",
+        "-show_streams",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose",
+        "-show_entries",
+        "frame_tags",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-f",
+        "lavfi",
+        "-i",
+        "amovie='<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav',aphasemeter=video=0",
+        "-show_entries",
+        "frame_tags=lavfi.aphasemeter.phase",
+        "-print_format",
+        "json",
+        "-v",
+        "quiet"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav",
+        "-af",
+        "aspectralstats",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav",
+        "-af",
+        "silencedetect=n=-40.0dB:d=0.3",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "reports/audioqc_report_<STAMP>.csv": {
+      "content": "Filepath,Status,Warnings,Duration (s),Channels,Sample Rate,Bit Depth,Peak Level (dB),RMS Level (dB),LUFS Integrated,Crest Factor (dB),Phase Correlation,DC Offset Ch1,DC Offset Ch2,Spectral Centroid (Hz),Comparison File,Duration Diff (s)\n<SANDBOX>/batch/it's quoted.WAV,pass,\"Level analysis error: Command '['ffprobe', '-f', 'lavfi', '-i', \"\"amovie='<SANDBOX>/batch/it\\\\'s quoted.WAV',astats=metadata=1:reset=1:measure_perchannel=Peak_level+RMS_level+DC_offset,ebur128=metadata=1:framelog=verbose\"\", '-show_entries', 'frame_tags', '-print_format', 'json', '-v', 'quiet']' returned non-zero exit status 1.; Phase analysis error: Command '['ffprobe', '-f', 'lavfi', '-i', \"\"amovie='<SANDBOX>/batch/it\\\\'s quoted.WAV',aphasemeter=video=0\"\", '-show_entries', 'frame_tags=lavfi.aphasemeter.phase', '-print_format', 'json', '-v', 'quiet']' returned non-zero exit status 1.; Phase correlation low: 0.000\",1.000,2,44100,16,,,,,,,,,,\n<SANDBOX>/batch/myd_111111_v01f01_pm.wav,pass,Silence at start: 1.00s; Silence at end: 1.00s; LUFS too loud: -25.9 LUFS; Duration difference vs myd_111111_v01f01_em.flac: 1.00s; LUFS difference vs EM: -4.2 LUFS,3.000,2,96000,24,-23.95,-51.27,-25.9,27.3,1.000,0.0001,0.0001,,myd_111111_v01f01_em.flac,1.00\n<SANDBOX>/batch/myd_111111_v01f01_em.flac,pass,LUFS too loud: -21.8 LUFS; LUFS difference vs PM: 4.2 LUFS,2.000,1,48000,16,-18.06,-21.07,-21.8,3.0,,0.0004,,,myd_111111_v01f01_pm.wav,-1.00\n<SANDBOX>/batch/sub/myd_222222_v01f01_pm.wav,pass,LUFS too loud: -21.8 LUFS; Phase correlation low: 0.001; LUFS difference vs EM: -20.0 LUFS,2.000,2,96000,24,-18.06,-24.08,-21.8,6.0,0.001,0.0007,0.0000,,myd_222222_v01f01_em.wav,0.00\n<SANDBOX>/batch/sub/myd_222222_v01f01_em.wav,pass,LUFS too loud: -1.8 LUFS; Phase correlation low: 0.001; DC offset on channel 1: 0.0048; DC offset on channel 2: 0.0028; LUFS difference vs PM: 20.0 LUFS,2.000,2,96000,24,-1.15,-4.17,-1.8,3.0,0.001,0.0048,0.0028,,myd_222222_v01f01_pm.wav,0.00\n",
+      "size": 2676,
+      "status": "created"
+    }
+  },
+  "module": "qc_audio",
+  "stderr": "",
+  "stdout": "Found 5 files to analyze\nFound 2 PM/EM pairs and 1 standalone files\n[1/1] Analyzing: it's quoted.WAV\n[Pair 1/2] Analyzing: myd_111111_v01f01_pm.wav <-> myd_111111_v01f01_em.flac\n[Pair 2/2] Analyzing: myd_222222_v01f01_pm.wav <-> myd_222222_v01f01_em.wav\n\n======================================================================\nAnalysis complete!\nTotal files analyzed: 5\nFiles with warnings: 5\nFailed analyses: 0\n\nReport saved to: <SANDBOX>/reports/audioqc_report_<STAMP>.csv\n======================================================================\n"
+}

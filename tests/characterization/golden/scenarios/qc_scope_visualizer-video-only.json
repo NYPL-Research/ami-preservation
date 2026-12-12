@@ -1,0 +1,59 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/myh_123456_v01_pm.mkv"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mpv",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "a",
+        "<SANDBOX>/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "v",
+        "<SANDBOX>/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mpv",
+        "--autofit=40%",
+        "--geometry=+0+0",
+        "<SANDBOX>/myh_123456_v01_pm.mkv",
+        "--lavfi-complex=[vid1]format=yuv420p,split=2[vid1a][vid1b];[vid1a]scale=480:324,setsar=1,signalstats=out=brng:c=<ADDR>,format=yuv420p[vid_scaled];[vid1b]scale=480:162,waveform=filter=lowpass:scale=ire:graticule=green:intensity=0.2:flags=numbers+dots[wave];[vid_scaled][wave]vstack=inputs=2[vo]"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "qc_scope_visualizer",
+  "stderr": "",
+  "stdout": "Executing command:\nmpv --autofit=40% --geometry=+0+0 <SANDBOX>/myh_123456_v01_pm.mkv --lavfi-complex=[vid1]format=yuv420p,split=2[vid1a][vid1b];[vid1a]scale=480:324,setsar=1,signalstats=out=brng:c=<ADDR>,format=yuv420p[vid_scaled];[vid1b]scale=480:162,waveform=filter=lowpass:scale=ire:graticule=green:intensity=0.2:flags=numbers+dots[wave];[vid_scaled][wave]vstack=inputs=2[vo]\n"
+}

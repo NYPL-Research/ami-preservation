@@ -1,0 +1,29 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch",
+    "-o",
+    "<SANDBOX>/json",
+    "--skip-json-validation"
+  ],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "filemaker_to_json_validator",
+  "stderr": "<DATETIME> - ERROR - DB connection failed: fake: connection refused\n<DATETIME> - ERROR - Failed to connect to database\n",
+  "stdout": ""
+}

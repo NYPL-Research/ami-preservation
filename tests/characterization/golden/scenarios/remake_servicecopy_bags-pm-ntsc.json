@@ -1,0 +1,78 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/bags"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/bags/bag1/data/PreservationMasters/myh_123456_v01_pm.mkv",
+        "-filter_complex",
+        "[0:v]idet,bwdif=1,crop=720:480:0:4,setdar=4/3[v]",
+        "-map",
+        "[v]",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-map",
+        "0:a:0",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "48000",
+        "<SANDBOX>/bags/bag1/data/ServiceCopies/myh_123456_v01_sc.temp.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "bags/bag1/bag-info.txt": {
+      "content": "Bag-Software-Agent: fixture\nBagging-Date: <DATE>\nPayload-Oxum: 1754888.2\n",
+      "size": 77,
+      "status": "changed"
+    },
+    "bags/bag1/data/ServiceCopies/myh_123456_v01_sc.mp4": {
+      "size": 225037,
+      "status": "changed"
+    },
+    "bags/bag1/manifest-md5.txt": {
+      "content": "fd3742ac503290fd4492eda4347f2263  data/PreservationMasters/myh_123456_v01_pm.mkv\n67ea1854c2724e8eee47f952634c73ab data/ServiceCopies/myh_123456_v01_sc.mp4\n",
+      "size": 155,
+      "status": "changed"
+    },
+    "bags/bag1/tagmanifest-md5.txt": {
+      "content": "<DATE-DEPENDENT>  bag-info.txt\n9e5ad981e0d29adc278f6a294b8c2aca  bagit.txt\n0d81d00d76260c0a6b79d34482246616  manifest-md5.txt\n",
+      "size": 142,
+      "status": "changed"
+    }
+  },
+  "module": "remake_servicecopy_bags",
+  "stderr": "<DATETIME> - INFO - Processing BagIt bag: <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Transcoding SC from PM: myh_123456_v01_pm.mkv → myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Updated manifest-md5.txt\n<DATETIME> - INFO - Calculated Payload-Oxum: 1754888.2\n<DATETIME> - INFO - Updated tagmanifest-md5.txt\n<DATETIME> - INFO - Successfully processed 1 files in <SANDBOX>/bags/bag1\n<DATETIME> - INFO - Processing complete: 1 bags processed, 0 errors\n",
+  "stdout": ""
+}

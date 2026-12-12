@@ -1,0 +1,14 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/batch",
+    "--dev-server"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "check_fm_media_records",
+  "stderr": "Found 5 media files in <SANDBOX>/batch\nMissing one of FM_SERVER/FM_DEV_SERVER, AMI_DATABASE, AMI_DATABASE_USERNAME, or AMI_DATABASE_PASSWORD in env.\n",
+  "stdout": ""
+}

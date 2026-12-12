@@ -1,0 +1,35 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/src/myd_222222",
+    "-d",
+    "<SANDBOX>/dest",
+    "--sc-workers",
+    "1"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "flac",
+        "--best",
+        "--preserve-modtime",
+        "--verify",
+        "<SANDBOX>/src/myd_222222/myd_222222_v01f01_pm.wav",
+        "-o",
+        "<SANDBOX>/dest/myd_222222/myd_222222_v01f01_pm.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {
+    "dest/myd_222222/PreservationMasters/myd_222222_v01f01_pm.flac": {
+      "size": 21309,
+      "status": "created"
+    }
+  },
+  "module": "audio_processing_parallel",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_222222\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 1, EM WAV: 0, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_222222_v01f01_pm.flac\n<DATETIME> - INFO - Generating Service Copies (parallel)...\n<DATETIME> - WARNING - No FLAC files found in <SANDBOX>/dest/myd_222222/EditMasters to generate Service Copies from.\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - ERROR - Mismatch between EM and PM FLAC files:\n<DATETIME> - ERROR -  PM files without EM: {'myd_222222_v01f01'}\n",
+  "stdout": ""
+}

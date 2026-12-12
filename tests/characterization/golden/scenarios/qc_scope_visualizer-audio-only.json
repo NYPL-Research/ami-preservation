@@ -1,0 +1,61 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/myh_123456_s01_pm.wav",
+    "--showspectrum-stop",
+    "8000"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mpv",
+        "--version"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "a",
+        "<SANDBOX>/myh_123456_s01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "quiet",
+        "-print_format",
+        "json",
+        "-show_streams",
+        "-select_streams",
+        "v",
+        "<SANDBOX>/myh_123456_s01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mpv",
+        "--autofit=60%",
+        "--geometry=+0+0",
+        "<SANDBOX>/myh_123456_s01_pm.wav",
+        "--lavfi-complex=[aid1]asplit=5[a1][a2][a3][a4][ao];[a2]ebur128=video=1:meter=18[ebur_raw][ebur_audio];[ebur_audio]anullsink;[ebur_raw]scale=320x240[ebur];[a1]avectorscope=s=320x240:scale=sqrt:draw=dot:rc=40,format=yuv420p[vec];[a3]showspectrum=s=640x240:slide=1:mode=combined:color=viridis:scale=cbrt:fscale=lin:start=0:stop=8000[spec];[a4]showvolume=w=640:h=50:f=0.5:dm=1[vol];[vec][ebur]hstack=inputs=2[top];[spec][vol]vstack=inputs=2[bottom];[top][bottom]vstack=inputs=2[vo]"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "qc_scope_visualizer",
+  "stderr": "",
+  "stdout": "Executing command:\nmpv --autofit=60% --geometry=+0+0 <SANDBOX>/myh_123456_s01_pm.wav --lavfi-complex=[aid1]asplit=5[a1][a2][a3][a4][ao];[a2]ebur128=video=1:meter=18[ebur_raw][ebur_audio];[ebur_audio]anullsink;[ebur_raw]scale=320x240[ebur];[a1]avectorscope=s=320x240:scale=sqrt:draw=dot:rc=40,format=yuv420p[vec];[a3]showspectrum=s=640x240:slide=1:mode=combined:color=viridis:scale=cbrt:fscale=lin:start=0:stop=8000[spec];[a4]showvolume=w=640:h=50:f=0.5:dm=1[vol];[vec][ebur]hstack=inputs=2[top];[spec][vol]vstack=inputs=2[bottom];[top][bottom]vstack=inputs=2[vo]\n"
+}

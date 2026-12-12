@@ -1,0 +1,20 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/latin1.csv",
+    "-d",
+    "<SANDBOX>/out.xlsx"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.xlsx": {
+      "content": "## sheet: Original CSV\nref_ami_id\tid_barcode\tformat_3\tname_d_calc\tid_barcode.1\tux_loc_active_d\n100001\t33433000100001\tVHS\tBox 1\t33433999000001\tReCAP\n100002\t33433000100002\tVHS\tBox 1\t33433999000001\tReCAP\n100003\t33433000100003\tU-matic\tBox 2\t33433999000002\tOffsite\n100003\t33433000100003\tU-matic\tBox 2\t33433999000002\tOffsite\n100004\t33433000100004\tDAT\tBox 3\tnan\tShelf\nx\ty\tCafé\tBox é\t1\tLoc\n## sheet: Summary\nTotal number of objects\tCount of unique boxes\t\t\n5\t\t\t\n\t4\t\t\n\t\t\t\nFormat\tCount\t \t\nVHS\t2\t\t\nU-matic\t2\t\t\nDAT\t1\t\t\nCafé\t1\t\t\n\t\t\t\nname_d_calc\tid_barcode.1\tux_loc_active_d\tid_barcode.1_unique_count\nBox 1\t33433999000001\tReCAP\t1\nBox 2\t33433999000002\tOffsite\t1\nBox 3\tnan\tShelf\t1\nBox é\t1\tLoc\t1\n",
+      "status": "created"
+    }
+  },
+  "module": "spec_csv_summary_to_excel",
+  "stderr": "",
+  "stdout": ""
+}

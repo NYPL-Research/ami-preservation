@@ -1,0 +1,59 @@
+{
+  "args": [
+    "-a",
+    "<SANDBOX>/bags",
+    "-p",
+    "<REPO>/ami_scripts/MediaconchPolicies",
+    "-go",
+    "-v",
+    "5"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_PM.xml",
+        "<SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_video_SC.xml",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "mediaconch",
+        "-p",
+        "<REPO>/ami_scripts/MediaconchPolicies/2024_audio_analog.xml",
+        "<SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac",
+        "-fx"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_checker",
+  "stderr": "ERROR - \u001b[1mJSON invalid\u001b[0m: <SANDBOX>/bags/456789/data/EditMasters/myd_456789_v01_em.flac\nERROR - \u001b[1mJSON not found\u001b[0m: <SANDBOX>/bags/456789/data/PreservationMasters/myd_456789_v01_pm.flac\n",
+  "stdout": "\nSearching for AMI assets...\n\nAnalyzing JSONs...\n\nAssigning MediaConch policies for eligible assets...\nINFO - \u001b[1mineligible assets will be skipped\u001b[0m (no policy for the following type/format/role combos):\n\n\u001b[1mdata optical disc -- CD-ROM -- pm (policy = None)\u001b[0m:\n<SANDBOX>/bags/345678/data/PreservationMasters/myd_345678_v01_pm.mkv\n\nRunning MediaConch commands in subprocess...\nResults:\n\n\u001b[1mfail\u001b[0m:\nfail! <SANDBOX>/bags/123456/data/PreservationMasters/myd_123456_v01_pm.mkv\n   --  fail: [and] 2024_video_PM\n   --    pass: Audio/BitDepth is 24\n   --    fail: Audio/Format is FLAC [actual = PCM]\n   --    pass: Audio/SamplingRate is 48000\n   --    pass: General/FileExtension is mkv\n   --    pass: General/Format is Matroska\n   --    pass: General/Format_Version is 4 or greater\n   --    fail: general unique id exists\n   --    fail: mmt: SegmentUID is present?\n   --    pass: mmt: SeekHead is present?\n   --    pass: mmt: Duration is greater than zero?\n   --    pass: Video/BitDepth is 10\n   --    pass: Video/ChromaSubsampling is 4:2:2\n   --    pass: Video/ColorSpace is YUV\n   --    pass: Video/colour_range is Limited\n   --    pass: Video/Compression_Mode is Lossless\n   --    pass: Video/extra/ErrorDetectionType is Per slice\n   --    pass: Video/Format is FFV1\n   --    pass: Video/Format_Settings_GOP is N=1\n   --    fail: Video/Format_Settings_SliceCount is 24 [actual = 4]\n   --    pass: Video/Format_Version is 3.4 or greater\n   --    pass: Video/FrameRate_Mode is CFR\n   --    pass: Video/ScanType is Interlaced\n   --    fail: Video/transfer_characteristics is BT.709\n   --    pass: Video/Width is 720\n   --    fail: [or] NTSC or PAL specs\n   --      fail: [and] NTSC specs\n   --        fail: Video/colour_primaries is BT.601 NTSC\n   --        pass: Video/FrameRate is 29.970\n   --        pass: Video/Height is 486\n   --        fail: Video/matrix_coefficients is BT.601\n   --        pass: Video/ScanOrder is BFF\n   --        pass: Video/Standard is NTSC\n   --        pass: [or] NTSC DAR + PAR (various settings)\n   --          fail: [and] NTSC DAR + PAR: old 4:3 settings\n   --            fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 0.900 [actual = 0.909]\n   --          pass: [and] NTSC DAR + PAR: new 4:3 settings\n   --            pass: Video/DisplayAspectRatio is 1.347\n   --            pass: Video/PixelAspectRatio is 0.909\n   --      fail: [and] PAL specs\n   --        fail: Video/colour_primaries is BT.601 PAL\n   --        fail: Video/FrameRate is 25.000 [actual = 29.970]\n   --        fail: Video/Height is 576 [actual = 486]\n   --        fail: Video/matrix_coefficients is BT.470 System B/G\n   --        fail: Video/ScanOrder is TFF [actual = BFF]\n   --        fail: Video/Standard is PAL [actual = NTSC]\n   --        fail: [or] PAL DAR + PAR (various settings)\n   --          fail: [and] PAL DAR + PAR: old 4:3 settings\n   --            fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.067 [actual = 0.909]\n   --          fail: [and] PAL DAR + PAR: new 4:3 settings\n   --            fail: Video/DisplayAspectRatio is 1.364 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.091 [actual = 0.909]\n   --          fail: [and] PAL DAR + PAR: new 16:9 settings\n   --            fail: Video/DisplayAspectRatio is 1.818 [actual = 1.347]\n   --            fail: Video/PixelAspectRatio is 1.455 [actual = 0.909]\nfail! <SANDBOX>/bags/123456/data/ServiceCopies/myd_123456_v01_sc.mp4\n   --  fail: [and] 2024_video_SC\n   --    pass: Audio/Channels is 2\n   --    pass: Audio/Format is AAC\n   --    pass: Audio/SamplingRate is 48000\n   --    pass: General/FileExtension is mp4\n   --    pass: General/Format is MPEG-4\n   --    pass: Video/BitDepth is 8\n   --    pass: Video/ChromaSubsampling is 4:2:0\n   --    pass: Video/CodecID is avc1\n   --    pass: Video/ColorSpace is YUV\n   --    fail: Video/colour_range is Limited\n   --    pass: Video/Format is AVC\n   --    pass: Video/ScanType is Progressive\n   --    pass: Video/Width is 720\n   --    pass: [or] NTSC or PAL specs\n   --      pass: [and] NTSC specs\n   --        pass: [or] NTSC specs v1/2/3\n   --          pass: [and] NTSC specs v1/2\n   --            pass: Video/FrameRate is 29.970\n   --            pass: Video/Height is 486\n   --            pass: [or] NTSC DAR + PAR v1/2\n   --              fail: [and] NTSC DAR + PAR 4:3 v1\n   --                fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 0.900 [actual = 0.909]\n   --              pass: [and] NTSC DAR + PAR 4:3 v2\n   --                pass: Video/DisplayAspectRatio is 1.347\n   --                pass: Video/PixelAspectRatio is 0.909\n   --          fail: [and] NTSC specs v3\n   --            fail: Video/FrameRate is 59.940 [actual = 29.970]\n   --            fail: Video/Height is 480 [actual = 486]\n   --            fail: [or] NTSC DAR + PAR v3\n   --              fail: [and] NTSC DAR + PAR 4:3 v3\n   --                fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 0.889 [actual = 0.909]\n   --              fail: [and] NTSC DAR + PAR 4:3 v3 -- TEMP ALLOW FOR FILES CREATED BEFORE <DATE>\n   --                pass: General/File_Modified_Date is less than <DATETIME> UTC\n   --                fail: Video/DisplayAspectRatio is 1.364 [actual = 1.347]\n   --                pass: Video/PixelAspectRatio is 0.909\n   --      fail: [and] PAL specs\n   --        fail: [or] PAL specs v1/2/3\n   --          fail: [and] PAL specs v1/2\n   --            fail: Video/FrameRate is 25.000 [actual = 29.970]\n   --            fail: Video/Height is 576 [actual = 486]\n   --            fail: [or] PAL DAR + PAR v1/2\n   --              fail: [and] PAL DAR + PAR 4:3 v1\n   --                fail: Video/DisplayAspectRatio is 1.333 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 1.067 [actual = 0.909]\n   --              fail: [and] PAL DAR + PAR 4:3 v2\n   --                fail: Video/DisplayAspectRatio is 1.364 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 1.091 [actual = 0.909]\n   --          fail: [and] PAL DAR + PAR v3\n   --            fail: Video/FrameRate is 50.000 [actual = 29.970]\n   --            fail: Video/Height is 576 [actual = 486]\n   --            fail: [or] PAL DAR v3\n   --              fail: [and] PAL DAR + PAR 4:3 v3\n   --                fail: Video/DisplayAspectRatio is 1.364 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 1.091 [actual = 0.909]\n   --              fail: [and] PAL DAR + PAR 16:9 v3\n   --                fail: Video/DisplayAspectRatio is 1.818 [actual = 1.347]\n   --                fail: Video/PixelAspectRatio is 1.455 [actual = 0.909]\nfail! <SANDBOX>/bags/234567/data/EditMasters/myd_234567_v01_em.flac\n   --  fail: [and] 2024_audio_analog\n   --    pass: General/FileExtension is flac\n   --    pass: General/Format is FLAC\n   --    pass: Audio/Format is FLAC\n   --    fail: Audio/BitDepth is 24 [actual = 16]\n   --    fail: Audio/SamplingRate is 96000 [actual = 48000]\nfail! <SANDBOX>/bags/234567/data/PreservationMasters/myd_234567_v01_pm.flac\n   --  fail: [and] 2024_audio_analog\n   --    pass: General/FileExtension is flac\n   --    pass: General/Format is FLAC\n   --    pass: Audio/Format is FLAC\n   --    fail: Audio/BitDepth is 24 [actual = 16]\n   --    pass: Audio/SamplingRate is 96000\n\n\nSummary for <SANDBOX>/bags:\n\n7 AMI assets found and sorted for MediaConch eligibility:\n\t4 eligible\n\t1 ineligible\n\t2 problems encountered during sorting: see ERRORs logged above\n\n4 MediaConch checks run for eligible assets:\n\t0 pass\n\t0 info\n\t0 warn\n\t4 fail\n\n"
+}

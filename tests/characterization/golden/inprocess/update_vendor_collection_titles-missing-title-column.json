@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-v",
+    "<SANDBOX>/bad_vendor.csv",
+    "-c",
+    "<SANDBOX>/bad_collections.csv",
+    "-o",
+    "<SANDBOX>/out.csv"
+  ],
+  "calls": [],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "update_vendor_collection_titles",
+  "stderr": "Warning: Unexpected header format in collections CSV.\nError: 'cmsCollectionTitle' column not found in vendor CSV.\n",
+  "stdout": "Detected encoding for collections CSV: ascii\nUsing delimiter ',' for collections CSV\nDetected header columns in collections CSV: ['number', 'title']\nDetected encoding for vendor CSV: ascii\nUsing delimiter ',' for vendor CSV\nVendor CSV headers: ['bibliographic.primaryID', 'bibliographic.cmsCollectionID']\n"
+}

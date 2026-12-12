@@ -1,0 +1,61 @@
+{
+  "args": [
+    "-f",
+    "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+    "-o",
+    "<SANDBOX>/out",
+    "-t",
+    "00:00:00",
+    "00:00:02",
+    "--mp4"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-ss",
+        "0",
+        "-to",
+        "2",
+        "-i",
+        "<SANDBOX>/in/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:v",
+        "-map",
+        "0:a",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "yadif,fade=t=in:st=0:d=2,fade=t=out:st=0:d=2",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320000",
+        "-ar",
+        "48000",
+        "-af",
+        "afade=t=in:st=0:d=2,afade=t=out:st=0:d=2",
+        "<SANDBOX>/out/myh_123456_v01_pm_trim.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/myh_123456_v01_pm_trim.mp4": {
+      "size": 135009,
+      "status": "created"
+    }
+  },
+  "module": "trim_and_transcode",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/in/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 12347 kb/s\n  Stream #0:0: Video: ffv1, yuv422p10le(tv, bottom coded first (swapped)), 720x480, SAR 10:11 DAR 15:11, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> h264 (libx264))\n  Stream #0:1 -> #0:1 (pcm_s24le (native) -> aac (native))\nPress [q] to stop, [?] for help\n[libx264 @ <ADDR>] using SAR=10/11\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.0, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/out/myh_123456_v01_pm_trim.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 720x480 [SAR 10:11 DAR 15:11], q=2-31, 29.97 fps, 30k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n  Stream #0:1: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n      DURATION        : <TIME>\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:85KiB audio:43KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.716870%\n[libx264 @ <ADDR>] frame I:2     Avg QP:15.51  size:   657\n[libx264 @ <ADDR>] frame P:19    Avg QP:18.49  size:  2169\n[libx264 @ <ADDR>] frame B:39    Avg QP:20.13  size:  1136\n[libx264 @ <ADDR>] consecutive B-frames:  6.7% 13.3% 20.0% 60.0%\n[libx264 @ <ADDR>] mb I  I16..4: 75.3% 24.7%  0.0%\n[libx264 @ <ADDR>] mb P  I16..4: 13.1% 22.8%  0.3%  P16..4: 12.7%  2.3%  1.6%  0.0%  0.0%    skip:47.3%\n[libx264 @ <ADDR>] mb B  I16..4:  1.9%  7.1%  0.0%  B16..8: 13.0%  1.0%  0.2%  direct: 7.2%  skip:69.5%  L0:36.1% L1:49.8% BI:14.1%\n[libx264 @ <ADDR>] 8x8 transform intra:61.2% inter:78.7%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 4.1% 20.7% 5.5% inter: 4.8% 16.7% 2.9%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 87%  8%  5%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 22% 12% 64%  1%  0%  0%  1%  0%  0%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 26% 23% 38%  1%  2%  1%  2%  1%  5%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 76%  9% 14%  0%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:100.0% UV:94.7%\n[libx264 @ <ADDR>] ref P L0: 74.9%  8.2%  8.6%  7.2%  1.2%\n[libx264 @ <ADDR>] ref B L0: 88.0% 10.0%  2.1%\n[libx264 @ <ADDR>] ref B L1: 98.5%  1.5%\n[libx264 @ <ADDR>] kb/s:346.91\n[aac @ <ADDR>] Qavg: 64907.863\n",
+  "stdout": ""
+}

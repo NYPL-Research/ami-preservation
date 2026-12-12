@@ -1,0 +1,57 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-prod-fake/lists?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-qc-fake/lists?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-prod-fake/cards?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-qc-fake/cards?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/MDR_Active_Report_2025-03-14_1030.csv": {
+      "content": "Project Type,MDR Project,Completion %,Total Cards in Project,Board,List,Card Count,Card Names\nSingle-Card,MDR200,0%,1,Production,Capture,1,MDR200 single\nSingle-Card,MDR400,0%,1,Production,To Do,1,MDR400 only\nMulti-Card,MDR300,77%,9,Production,To Do,1,MDR300 Box 1\nMulti-Card,MDR300,77%,9,Production,Unknown List,1,MDR300 Box 2\nMulti-Card,MDR300,77%,9,QC,QC Done,2,\"MDR300 Box 3, MDR300 Box 4\"\nMulti-Card,MDR300,77%,9,QC,QC Inbox,5,\"MDR300 Box 5, MDR300 Box 6, MDR300 Box 7, MDR300 Box 8, MDR300 Box 9\"\nMulti-Card,MDR100,25%,4,Production,To Do,1,MDR100 Box 1\nMulti-Card,MDR100,25%,4,Production,ON HOLD - vendor,1,MDR100 Box 2\nMulti-Card,MDR100,25%,4,Production,Capture,1,MDR100 Box 3\nMulti-Card,MDR100,25%,4,QC,QC Inbox,1,MDR100 Box 4\n",
+      "size": 745,
+      "status": "created"
+    }
+  },
+  "module": "trello_mdr_aggregator",
+  "stderr": "",
+  "stdout": "Fetching Board Data... this takes a few seconds.\n\n\u001b[1m=== SINGLE-CARD PROJECTS (ONE-OFFS) ===\u001b[0m\n\n\u001b[1mProject MDR200:\u001b[0m [\u001b[91m0% in QC\u001b[0m] - 1 Total Cards\n  \u001b[94m[Production Board]\u001b[0m\n    - 1 cards in 'Capture' [\u001b[2mMDR200 single\u001b[0m]\n----------------------------------------\n\u001b[1mProject MDR400:\u001b[0m [\u001b[91m0% in QC\u001b[0m] - 1 Total Cards\n  \u001b[94m[Production Board]\u001b[0m\n    - 1 cards in 'To Do' [\u001b[2mMDR400 only\u001b[0m]\n----------------------------------------\n\u001b[1m=== MULTI-BOX PROJECTS (RANKED BY % IN QC) ===\u001b[0m\n\n\u001b[1mProject MDR300:\u001b[0m [\u001b[93m77% in QC\u001b[0m] - 9 Total Cards\n  \u001b[94m[Production Board]\u001b[0m\n    - 1 cards in 'To Do' [\u001b[2mMDR300 Box 1\u001b[0m]\n    - 1 cards in 'Unknown List' [\u001b[2mMDR300 Box 2\u001b[0m]\n  \u001b[92m[QC Board]\u001b[0m\n    - 2 cards in 'QC Done' [\u001b[2mMDR300 Box 3, MDR300 Box 4\u001b[0m]\n    - 5 cards in 'QC Inbox' [\u001b[2mMDR300 Box 5, MDR300 Box 6, MDR300 Box 7, MDR300 Box 8, MDR300 Box 9\u001b[0m]\n----------------------------------------\n\u001b[1mProject MDR100:\u001b[0m [\u001b[91m25% in QC\u001b[0m] - 4 Total Cards\n  \u001b[94m[Production Board]\u001b[0m\n    - 1 cards in 'To Do' [\u001b[2mMDR100 Box 1\u001b[0m]\n    \u001b[91m- 1 cards in 'ON HOLD - vendor' [MDR100 Box 2]\u001b[0m\n    - 1 cards in 'Capture' [\u001b[2mMDR100 Box 3\u001b[0m]\n  \u001b[92m[QC Board]\u001b[0m\n    - 1 cards in 'QC Inbox' [\u001b[2mMDR100 Box 4\u001b[0m]\n----------------------------------------\n\n\u001b[1mSUMMARY: 4 Active Projects Displayed (2 Single / 2 Multi) | 0 Completed Hidden | 15 Total Cards\u001b[0m\n\n\u001b[92m✓ CSV Successfully saved to: <SANDBOX>/home/Desktop/MDR_Active_Report_2025-03-14_1030.csv\u001b[0m\n\n"
+}

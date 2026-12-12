@@ -1,0 +1,17 @@
+{
+  "args": [
+    "-d",
+    "<SANDBOX>/policies",
+    "-r",
+    "No such rule",
+    "-v",
+    "x"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "mediaconch_policy_rule_updater",
+  "stderr": "",
+  "stdout": "Processing <SANDBOX>/policies/2024_audio_analog.xml...\nRule not found, skipping <SANDBOX>/policies/2024_audio_analog.xml\nProcessing <SANDBOX>/policies/2024_video_PM.xml...\nRule not found, skipping <SANDBOX>/policies/2024_video_PM.xml\nProcessing <SANDBOX>/policies/2024_video_SC.xml...\nRule not found, skipping <SANDBOX>/policies/2024_video_SC.xml\n\n=== Summary ===\nUpdated 0 policies:\nDid not update 3 policies (rule not found):\n  - <SANDBOX>/policies/2024_audio_analog.xml\n  - <SANDBOX>/policies/2024_video_PM.xml\n  - <SANDBOX>/policies/2024_video_SC.xml\n"
+}

@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/spec.md"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "markdown_linter",
+  "stderr": "",
+  "stdout": "✅ Your file is all good. No formatting issues found!\n"
+}

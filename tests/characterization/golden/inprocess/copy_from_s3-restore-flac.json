@@ -1,0 +1,38 @@
+{
+  "args": [
+    "-n",
+    "<SANDBOX>/numbers.csv",
+    "-i",
+    "<SANDBOX>/bucket.txt",
+    "-d",
+    "<SANDBOX>/dest",
+    "-b",
+    "fake-bucket",
+    "-p",
+    "fake-profile",
+    "-e",
+    "flac",
+    "-m",
+    "restore"
+  ],
+  "calls": [
+    {
+      "cmd": "aws s3api restore-object --bucket fake-bucket --key mym_100002_v01f01_em.flac --restore-request Days=5 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc"
+    },
+    {
+      "cmd": "aws s3api restore-object --bucket fake-bucket --key mym_100002_v01f02_em.flac --restore-request Days=5 --profile fake-profile",
+      "op": "run",
+      "shell": true,
+      "svc": "proc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "copy_from_s3",
+  "stderr": "",
+  "stdout": "Numbers not found in the input CSV (AWS Bucket List): ['200003', '100001', '999999']\nInitiating restore: aws s3api restore-object --bucket fake-bucket --key mym_100002_v01f01_em.flac --restore-request Days=5 --profile fake-profile\nInitiating restore: aws s3api restore-object --bucket fake-bucket --key mym_100002_v01f02_em.flac --restore-request Days=5 --profile fake-profile\nRestore initiated for 2 files, representing 1 unique objects.\n"
+}

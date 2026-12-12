@@ -1,0 +1,20 @@
+{
+  "args": [
+    "--input_csv",
+    "<SANDBOX>/input.csv",
+    "-d",
+    "SCH"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/Digitized_AMI_Items_SCH_September_2023_to_present.pdf": {
+      "content": "PDF pages: 6\n",
+      "status": "created"
+    }
+  },
+  "module": "ami_collections_digitization_reporter",
+  "stderr": "",
+  "stdout": "Using input CSV: <SANDBOX>/input.csv\nPDF report generated successfully: <SANDBOX>/home/Desktop/Digitized_AMI_Items_SCH_September_2023_to_present.pdf\n"
+}

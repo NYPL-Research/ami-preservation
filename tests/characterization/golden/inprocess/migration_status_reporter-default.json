@@ -1,0 +1,48 @@
+{
+  "args": [],
+  "calls": [
+    {
+      "driver": "com.filemaker.jdbc.Driver",
+      "driver_args": [
+        "fake_jdbc_user",
+        "fake_jdbc_password"
+      ],
+      "jars": "<SANDBOX>/home/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar",
+      "libs": null,
+      "op": "connect",
+      "svc": "jdbc",
+      "url": "jdbc:filemaker://fm-prod.fake.invalid/FAKE_AMIDB"
+    },
+    {
+      "op": "cursor",
+      "svc": "jdbc"
+    },
+    {
+      "op": "execute",
+      "params": null,
+      "sql": "SELECT \"bibliographic.primaryID\", \"__migrationExceptions\", \"__captureIssueNote\", \"__captureIssueCategory\", \"issue\", \"issue.Type\", \"digitizer.operator.lastName\", \"source.object.format\", \"source.object.type\" FROM tbl_metadata",
+      "svc": "jdbc"
+    },
+    {
+      "op": "fetchall",
+      "rows": 6,
+      "svc": "jdbc"
+    },
+    {
+      "op": "close",
+      "svc": "jdbc"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "home/Desktop/migration_status_2025-03-14.csv": {
+      "content": "bibliographic.primaryID,source.object.type,source.object.format,__migrationExceptions,issue.Type,issue,__captureIssueCategory,__captureIssueNote,digitizer.operator.lastName\n470016,video cassette analog,VHS,Migration failed,,,Physical damage; Physical damage; Sticky shed,tape shed; stuck,Smith\n470019,audio grooved disc,Lacquer disc,Will not retry,Format,,,,Lee\n470018,video cassette analog,Betacam SP,,Content,Dropouts,,,Jones\n470020,audio cassette analog,Audio cassette,,,,Audio issue,,Lee\n",
+      "size": 492,
+      "status": "created"
+    }
+  },
+  "module": "migration_status_reporter",
+  "stderr": "",
+  "stdout": "Connection to AMIDB successful!\nNow Fetching Data (Expect 2-3 minutes)\nData fetched successfully!\nTotal records fetched: 6\nProcessed record for primaryID 470016:\n  bibliographic.primaryID __migrationExceptions __captureIssueNote issue issue.Type digitizer.operator.lastName source.object.format     source.object.type                         __captureIssueCategory\n0                  470016      Migration failed   tape shed; stuck  None       None                       Smith                  VHS  video cassette analog  Physical damage; Physical damage; Sticky shed\nData exported successfully to <SANDBOX>/home/Desktop/migration_status_2025-03-14.csv\n"
+}

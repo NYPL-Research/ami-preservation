@@ -1,0 +1,21 @@
+{
+  "args": [
+    "-s",
+    "<SANDBOX>/jsons",
+    "-d",
+    "<SANDBOX>/out.csv"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out.csv": {
+      "content": "asset.referenceFilename,asset.fileRole,asset.schemaVersion,bibliographic.primaryID,bibliographic.cmsItemID,bibliographic.cmsCollectionID,bibliographic.barcode,bibliographic.divisionCode,bibliographic.vernacularDivisionCode,bibliographic.classmark,bibliographic.title,technical.filename,technical.extension,technical.dateCreated,technical.fileFormat,technical.fileSize.measure,technical.fileSize.unit,technical.durationMilli.measure,technical.durationMilli.unit,technical.durationHuman,technical.audioCodec,source.object.type,source.object.format,source.object.volumeNumber,source.physicalDescription.stockManufacturer,source.physicalDescription.baseMaterial,source.audioRecording.audioSoundField,source.audioRecording.numberOfAudioTracks,digitizationProcess.playbackDevice.manufacturer,digitizationProcess.playbackDevice.model,digitizationProcess.playbackDevice.serialNumber,digitizationProcess.captureSoftware.manufacturer,digitizationProcess.captureSoftware.productName,digitizationProcess.captureSoftware.version,digitizationProcess.captureSoftware.platform,digitizer.operator.firstName,digitizer.operator.lastName,digitizer.organization.name,digitizer.organization.address.street1,digitizer.organization.address.city,digitizer.organization.address.state,digitizer.organization.address.postalCode,technical.videoCodec,source.physicalDescription.tapeWidth.measure,source.physicalDescription.tapeWidth.unit,source.physicalDescription.oxideMaterial,source.contentSpecifications.broadcastStandard,source.contentSpecifications.colorBW,digitizationProcess.timeBaseCorrector.manufacturer,digitizationProcess.timeBaseCorrector.model,digitizationProcess.timeBaseCorrector.serialNumber,digitizationProcess.analogDigitalConverter.manufacturer,digitizationProcess.analogDigitalConverter.model,digitizationProcess.analogDigitalConverter.serialNumber\nmyd_234567_v01_pm.flac,pm,2.0.0,234567,234567,12345,33433123456789,myd,DAN,*MGZIDVD 5-1234,Test Object,myd_234567_v01_pm,flac,<DATE>,FLAC,34019,B,1000,ms,00:00:01.000,FLAC,audio reel analog,quarter-inch open-reel audio,1,Sony,polyester,stereo,2,Sony,SVO-5800,12345,Vrecord,vrecord,<DATE>,macOS,Jane,Doe,NYPL,40 Lincoln Center Plaza,New York,NY,10023,,,,,,,,,,,,\nmyd_234567_v01_em.flac,em,2.0.0,234567,234567,12345,33433123456789,myd,DAN,*MGZIDVD 5-1234,Test Object,myd_234567_v01_em,flac,<DATE>,FLAC,21485,B,1000,ms,00:00:01.000,FLAC,audio reel analog,quarter-inch open-reel audio,1,Sony,polyester,stereo,2,Sony,SVO-5800,12345,Vrecord,vrecord,<DATE>,macOS,Jane,Doe,NYPL,40 Lincoln Center Plaza,New York,NY,10023,,,,,,,,,,,,\nmyd_123456_v01_pm.mkv,pm,2.0.0,123456,123456,12345,33433123456789,myd,DAN,*MGZIDVD 5-1234,Test Object,myd_123456_v01_pm,mkv,<DATE>,Matroska,1529851,B,1001,ms,00:00:01.001,PCM,video cassette analog,VHS,1,Sony,polyester,stereo,2,Sony,SVO-5800,12345,Vrecord,vrecord,<DATE>,macOS,Jane,Doe,NYPL,40 Lincoln Center Plaza,New York,NY,10023,FFV1,0.5,in,ferric oxide,NTSC,color,DPS,DPS-575,575,AJA,Kona LHi,K1\nmyd_123456_v01_sc.mp4,sc,2.0.0,123456,123456,12345,33433123456789,myd,DAN,*MGZIDVD 5-1234,Test Object,myd_123456_v01_sc,mp4,<DATE>,MPEG-4,158911,B,1001,ms,00:00:01.001,AAC LC,video cassette analog,VHS,1,Sony,polyester,stereo,2,Sony,SVO-5800,12345,Vrecord,vrecord,<DATE>,macOS,Jane,Doe,NYPL,40 Lincoln Center Plaza,New York,NY,10023,AVC,0.5,in,ferric oxide,NTSC,color,DPS,DPS-575,575,AJA,Kona LHi,K1\n",
+      "size": 3395,
+      "status": "created"
+    }
+  },
+  "module": "json_to_csv",
+  "stderr": "",
+  "stdout": "Could not decode JSON from file: <SANDBOX>/jsons/broken/myd_999999_v01_pm.json\n"
+}

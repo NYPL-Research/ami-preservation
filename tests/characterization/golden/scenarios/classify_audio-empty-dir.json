@@ -1,0 +1,13 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/empty"
+  ],
+  "commands": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "classify_audio",
+  "stderr": "Database IP not set in environment variables.\nContinuing in offline mode (Analysis Only).\nScanning directory: <SANDBOX>/empty\nNo media files found.\n",
+  "stdout": ""
+}

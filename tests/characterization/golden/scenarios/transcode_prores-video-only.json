@@ -1,0 +1,45 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/in/myh_444444_v01_mz.mov",
+    "-o",
+    "<SANDBOX>/out"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-n",
+        "-i",
+        "<SANDBOX>/in/myh_444444_v01_mz.mov",
+        "-map",
+        "0:v",
+        "-map",
+        "0:a?",
+        "-c:v",
+        "prores_ks",
+        "-profile:v",
+        "3",
+        "-c:a",
+        "pcm_s24le",
+        "-ar",
+        "48000",
+        "-stats",
+        "<SANDBOX>/out/myh_444444_v01_mz_prores.mov"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "out/myh_444444_v01_mz_prores.mov": {
+      "size": 2988783,
+      "status": "created"
+    }
+  },
+  "module": "transcode_prores",
+  "stderr": "Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '<SANDBOX>/in/myh_444444_v01_mz.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n  Duration: <TIME>, start: 0.000000, bitrate: 24156 kb/s\n  Stream #0:0[0x1]: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(bottom coded first (swapped)), 720x486, 24149 kb/s, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 30k tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n      encoder         : Lavc prores_ks\nStream mapping:\n  Stream #0:0 -> #0:0 (prores (native) -> prores (prores_ks))\nPress [q] to stop, [?] for help\nOutput #0, mov, to '<SANDBOX>/out/myh_444444_v01_mz_prores.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(tv, progressive), 720x486 [SAR 10:11 DAR 400:297], q=2-31, 200 kb/s, 29.97 fps, 30k tbn (default)\n    Metadata:\n      encoder         : Lavc62.11.100 prores_ks\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n[out#0/mov @ <ADDR>] video:2918KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.031360%\n",
+  "stdout": "Found 1 files to process.\n\nProcessing: myh_444444_v01_mz.mov -> myh_444444_v01_mz_prores.mov\n------------------------------------------------------------\n"
+}

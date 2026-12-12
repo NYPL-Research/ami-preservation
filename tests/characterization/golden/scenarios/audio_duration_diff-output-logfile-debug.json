@@ -1,0 +1,109 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/batch",
+    "-o",
+    "<SANDBOX>/report.csv",
+    "--log-file",
+    "<SANDBOX>/run.log",
+    "--log-level",
+    "DEBUG"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_111111/PreservationMasters/myd_111111_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_111111/EditMasters/myd_111111_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_222222/myd_222222_v01f01_PM.FLAC"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_222222/myd_222222_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_444444/myd_444444_v01f01_pm.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/batch/myd_444444/myd_444444_v01f01_em.wav"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {
+    "report.csv": {
+      "content": "base,pm_path,pm_duration_seconds,em_path,em_duration_seconds,duration_diff_seconds\nmyd_111111_v01f01,<SANDBOX>/batch/myd_111111/PreservationMasters/myd_111111_v01f01_pm.wav,2.000,<SANDBOX>/batch/myd_111111/EditMasters/myd_111111_v01f01_em.flac,1.500,-0.500\nmyd_222222_v01f01,<SANDBOX>/batch/myd_222222/myd_222222_v01f01_PM.FLAC,1.000,<SANDBOX>/batch/myd_222222/myd_222222_v01f01_em.wav,1.000,0.000\nmyd_444444_v01f01,<SANDBOX>/batch/myd_444444/myd_444444_v01f01_pm.wav,,<SANDBOX>/batch/myd_444444/myd_444444_v01f01_em.wav,1.000,\n",
+      "size": 1222,
+      "status": "created"
+    },
+    "run.log": {
+      "content": "<DATETIME> INFO: Starting comparison in directory: <SANDBOX>/batch\n<DATETIME> DEBUG: Found PM: <SANDBOX>/batch/myd_333333/myd_333333_v01f01_pm.wav\n<DATETIME> DEBUG: Found PM: <SANDBOX>/batch/myd_222222/myd_222222_v01f01_PM.FLAC\n<DATETIME> DEBUG: Found EM: <SANDBOX>/batch/myd_222222/myd_222222_v01f01_em.wav\n<DATETIME> DEBUG: Found PM: <SANDBOX>/batch/myd_111111/PreservationMasters/myd_111111_v01f01_pm.wav\n<DATETIME> DEBUG: Found EM: <SANDBOX>/batch/myd_111111/EditMasters/myd_111111_v01f01_em.flac\n<DATETIME> DEBUG: Found EM: <SANDBOX>/batch/myd_444444/myd_444444_v01f01_em.wav\n<DATETIME> DEBUG: Found PM: <SANDBOX>/batch/myd_444444/myd_444444_v01f01_pm.wav\n<DATETIME> INFO: Processing base (1/3): myd_111111_v01f01\n<DATETIME> INFO:   Durations -> PM: <SECONDS>, EM: <SECONDS>, Diff: -<SECONDS>\n<DATETIME> INFO: Processing base (2/3): myd_222222_v01f01\n<DATETIME> INFO:   Durations -> PM: <SECONDS>, EM: <SECONDS>, Diff: <SECONDS>\n<DATETIME> INFO: Processing base (3/3): myd_444444_v01f01\n<DATETIME> WARNING: Could not read duration for myd_444444_v01f01: pm_dur=None, em_dur=1.0\n<DATETIME> INFO: Done. CSV written to: <SANDBOX>/report.csv\n",
+      "size": 2355,
+      "status": "created"
+    }
+  },
+  "module": "audio_duration_diff",
+  "stderr": "",
+  "stdout": "WARNING: Failed to get duration for <SANDBOX>/batch/myd_444444/myd_444444_v01f01_pm.wav: Command '['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', '<SANDBOX>/batch/myd_444444/myd_444444_v01f01_pm.wav']' returned non-zero exit status 1.\n"
+}
