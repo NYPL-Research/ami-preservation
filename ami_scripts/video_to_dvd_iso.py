@@ -205,7 +205,7 @@ def main():
     parser.add_argument("-t", "--title", default="MyDVDTitle", help="DVD Title for the ISO image (default: MyDVDTitle)")    
     args = parser.parse_args()
     
-    input_file = args.input
+    input_file = os.path.abspath(args.input)  # the script changes into the input's folder below
     dvd_title = args.title
 
     if not os.path.exists(input_file):

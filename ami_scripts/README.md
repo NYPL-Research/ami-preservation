@@ -611,7 +611,6 @@ video_to_dvd_iso -i /path/to/myd_123456_v01_sc.mp4 -t MY_TITLE
 | `-t`, `--title` | DVD volume title for the ISO image. Default: `MyDVDTitle`. |
 
 Notes:
-- Use a full (absolute) path for `-i`, or run the command from the file's own folder: the script changes into the file's folder before reading it, so other relative paths fail.
 - Very long videos get a low video bitrate; the script warns when it falls below 1000 kb/s.
 
 ## Audio
@@ -957,7 +956,6 @@ json_validator -m /path/to/ami-metadata -i /path/to/json/folder
 | `-i`, `--input` | **Required.** Folder of JSON files to validate. |
 
 Notes:
-- Use full (absolute) paths for `-i`: the script switches into the schema folder before validating, so relative JSON paths are not found.
 - Only the object types and film formats the script knows about are matched to a schema; a JSON with any other type is not validated correctly.
 
 ### json_updater.py
@@ -1341,7 +1339,7 @@ clean_spec_csv_to_excel -i /path/to/spec_export.csv -w WORKORDER_ID -p PROJECT_C
 
 | Option | What it does |
 |---|---|
-| `-i`, `--input` | **Required.** SPEC export to clean (a CSV file, despite the help text saying XLSX). |
+| `-i`, `--input` | **Required.** SPEC export to clean (a CSV file). |
 | `-w`, `--workorder` | Work order ID to add to every row. |
 | `-p`, `--projectcode` | **Required.** Project code to add to every row. |
 | `-o`, `--output` | Folder for the cleaned Excel file. |

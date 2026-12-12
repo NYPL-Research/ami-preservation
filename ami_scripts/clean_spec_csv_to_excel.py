@@ -18,7 +18,7 @@ from ami_scripts.common import trello
 def get_args():
     parser = argparse.ArgumentParser(description='Prep SPEC CSV for Import into AMIDB')
     parser.add_argument('-i', '--input',
-                        help='path to the source XLSX', required=True)
+                        help='path to the source CSV (SPEC export)', required=True)
     parser.add_argument('-w', '--workorder',
                         help='Work Order ID to apply to new XLSX', required=False)
     parser.add_argument('-p', '--projectcode',

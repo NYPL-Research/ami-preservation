@@ -27,8 +27,9 @@ def get_directory(args):
         test_directory2 = os.listdir(args.metadata)
     except OSError:
         exit('please retry with a valid directory')
-    source_directory = args.input
-    metadata_directory = args.metadata
+    # Absolute paths: validation changes into the schema folder, which would break relative ones
+    source_directory = os.path.abspath(args.input)
+    metadata_directory = os.path.abspath(args.metadata)
 
     return source_directory, metadata_directory
 

@@ -49,3 +49,7 @@ SCENARIOS = [
     {'name': f'{M}-bad-directory', 'module': M, 'setup': lambda sb: fb.copy_schemas(sb / 'ami-metadata'),
      'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-i', str(sb / 'nope')]},
 ]
+
+# Relative paths (the harness runs scripts from the sandbox folder).
+SCENARIOS.append({'name': f'{M}-relative-paths', 'module': M, 'setup': _jsons,
+                  'args': lambda sb: ['-m', 'ami-metadata', '-i', 'jsons']})

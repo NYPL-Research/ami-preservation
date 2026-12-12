@@ -26,3 +26,7 @@ SCENARIOS = [
     {'name': 'video_to_dvd_iso-missing-input', 'module': 'video_to_dvd_iso', 'setup': lambda sb: None,
      'args': lambda sb: ['-i', str(sb / 'in' / 'nope.mkv')]},
 ]
+
+# Relative input path (the harness runs scripts from the sandbox folder).
+SCENARIOS.append({'name': 'video_to_dvd_iso-relative-input', 'module': 'video_to_dvd_iso', 'setup': _video(fx.NTSC_480),
+                  'args': lambda sb: ['-i', 'in/myd_123456_v01_sc.mkv']})

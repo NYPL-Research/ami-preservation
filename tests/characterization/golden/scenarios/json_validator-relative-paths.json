@@ -1,0 +1,61 @@
+{
+  "args": [
+    "-m",
+    "ami-metadata",
+    "-i",
+    "jsons"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ajv",
+        "validate",
+        "-s",
+        "../schema/digitized_videocassetteanalog.json",
+        "-r",
+        "../schema/fields.json",
+        "-d",
+        "<SANDBOX>/jsons/PreservationMasters/myd_123456_v01_pm.json",
+        "--all-errors",
+        "--errors=json"
+      ],
+      "cwd": "<SANDBOX>/ami-metadata/versions/2.0/schema"
+    },
+    {
+      "argv": [
+        "ajv",
+        "validate",
+        "-s",
+        "../schema/digitized_audioreelanalog.json",
+        "-r",
+        "../schema/fields.json",
+        "-d",
+        "<SANDBOX>/jsons/PreservationMasters/myd_234567_v01_pm.json",
+        "--all-errors",
+        "--errors=json"
+      ],
+      "cwd": "<SANDBOX>/ami-metadata/versions/2.0/schema"
+    },
+    {
+      "argv": [
+        "ajv",
+        "validate",
+        "-s",
+        "../schema/digitized_videocassettedigital.json",
+        "-r",
+        "../schema/fields.json",
+        "-d",
+        "<SANDBOX>/jsons/Digital/myd_345678_v01_pm.json",
+        "--all-errors",
+        "--errors=json"
+      ],
+      "cwd": "<SANDBOX>/ami-metadata/versions/2.0/schema"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "json_validator",
+  "stderr": "<SANDBOX>/jsons/PreservationMasters/myd_234567_v01_pm.json invalid\n[\n  {\n    \"instancePath\": \"/technical\",\n    \"schemaPath\": \"#/properties/technical/required\",\n    \"keyword\": \"required\",\n    \"params\": {\n      \"missingProperty\": \"durationHuman\"\n    },\n    \"message\": \"must have required property 'durationHuman'\"\n  }\n]\n<SANDBOX>/jsons/Digital/myd_345678_v01_pm.json invalid\n[\n  {\n    \"instancePath\": \"/digitizationProcess\",\n    \"schemaPath\": \"#/properties/digitizationProcess/additionalProperties\",\n    \"keyword\": \"additionalProperties\",\n    \"params\": {\n      \"additionalProperty\": \"analogDigitalConverter\"\n    },\n    \"message\": \"must NOT have additional properties\"\n  }\n]\n",
+  "stdout": "\nCounts by Type:\n\nCounter({'video cassette analog': 1, 'audio reel analog': 1, 'video cassette digital': 1})\n\n\nJSON Validation:\n\n<SANDBOX>/jsons/PreservationMasters/myd_123456_v01_pm.json valid\n"
+}
