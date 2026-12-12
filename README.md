@@ -64,7 +64,7 @@ Once the system tools are installed, use `pip` to install the NYPL AMI Preservat
 
 - Download the project from GitHub  
 - Install all required Python packages (e.g., `pandas`, `boto3`, etc.)  
-- Make all 60+ scripts available as runnable commands in your terminal  
+- Make 77 scripts available as runnable commands in your terminal (same names as the .py files)  
 
 ```bash
 python3 -m pip install -v git+https://github.com/NYPL/ami-preservation
@@ -92,5 +92,5 @@ You’re all set! You can now run any script as a direct command.
 Try running one with the `--help` flag to verify it’s working:
 
 ```bash
-validate-ami-bags --help
+validate_ami_bags --help
 ```
