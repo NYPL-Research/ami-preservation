@@ -7,6 +7,7 @@ nothing it did not mean to change. They do not judge whether the behavior is rig
 python3 tests/characterization/run.py check              # compare current behavior with the snapshots
 python3 tests/characterization/run.py check -k video     # only snapshots whose name contains "video"
 python3 tests/characterization/run.py record -k NAME     # re-record after an intended, reviewed change
+AMICHAR_RUN_AS_FILE=1 python3 tests/characterization/run.py check   # run scripts as plain files (python3 x.py)
 ```
 
 * **Help snapshots** (`golden/help/`): `--help` output of every argparse script.

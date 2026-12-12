@@ -158,8 +158,15 @@ def run_script(module: str, args: list[str], sandbox: Path, *, stdin: str | None
                     'TZ': 'America/New_York'})
     run_env.update(env or {})
     run_env['PATH'] = f"{work / 'shims'}{os.pathsep}{run_env.get('PATH', os.environ['PATH'])}"
-    run_env['PYTHONPATH'] = str(REPO)
-    proc = subprocess.run([sys.executable, '-m', f'ami_scripts.{module}', *args], cwd=sandbox,
+    if os.environ.get('AMICHAR_RUN_AS_FILE'):
+        # Run the way staff often do: `python3 ami_scripts/<module>.py`, with nothing on
+        # PYTHONPATH, to prove each script can still import the shared ami_scripts.common code.
+        run_env.pop('PYTHONPATH', None)
+        command = [sys.executable, str(REPO / 'ami_scripts' / f'{module}.py'), *args]
+    else:
+        run_env['PYTHONPATH'] = str(REPO)
+        command = [sys.executable, '-m', f'ami_scripts.{module}', *args]
+    proc = subprocess.run(command, cwd=sandbox,
                           env=run_env, input=stdin, stdin=None if stdin is not None else subprocess.DEVNULL,
                           capture_output=True, text=True, timeout=timeout)
     norm = Normalizer(sandbox, extra_patterns)
