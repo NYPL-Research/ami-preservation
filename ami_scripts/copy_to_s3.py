@@ -10,6 +10,12 @@ import warnings
 import tempfile
 import sys
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import aws
+
 try:
     import boto3
     from botocore.exceptions import ClientError, NoCredentialsError, ProfileNotFound, TokenRetrievalError, SSOTokenLoadError
@@ -20,7 +26,7 @@ except ImportError:
     sys.exit(1)
 
 # Default hardcoded bucket for standard workflow
-DEFAULT_BUCKET = 'ami-carnegie-servicecopies'
+DEFAULT_BUCKET = aws.SERVICE_COPY_BUCKET
 
 def get_args():
     parser = argparse.ArgumentParser(description='Copy SC Video and EM Audio to AWS')
@@ -103,9 +109,7 @@ def get_s3_client(args):
 
         else:
             # Standard SSO Logic
-            session = boto3.Session(profile_name=args.profile)
-            sts = session.client('sts')
-            sts.get_caller_identity()
+            session = aws.sso_session(args.profile)
             print(f"--- MODE: Standard SSO (Bucket: {DEFAULT_BUCKET}) ---")
             return session.client('s3'), DEFAULT_BUCKET
 

@@ -30,6 +30,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     from pathlib import Path as _Path
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
+from ami_scripts.common import aws
 
 try:
     from fmrest import Server
@@ -124,7 +125,7 @@ class AWSChecker:
     """Handles S3 bulk inventory building and dataframe augmentation."""
     def __init__(self, profile_name: Optional[str] = None):
         self.profile_name = profile_name
-        self.bucket_name = 'ami-carnegie-servicecopies'
+        self.bucket_name = aws.SERVICE_COPY_BUCKET
         self.s3_client = None
         self.inventory = defaultdict(list)
 
@@ -139,9 +140,7 @@ class AWSChecker:
 
         logging.info("Authenticating with AWS...")
         try:
-            session = boto3.Session(profile_name=self.profile_name)
-            sts = session.client('sts')
-            sts.get_caller_identity() # Verify auth
+            session = aws.sso_session(self.profile_name)
             self.s3_client = session.client('s3')
             logging.info(f"AWS Authenticated. Profile: {session.profile_name}")
         except Exception as e:
