@@ -5,9 +5,9 @@ MP4 has a JSON sidecar, the sidecar's dateCreated comes from the new MP4's mtime
 md5 lands in manifest-md5.txt, which would change daily. So sidecar updating is characterized
 separately, on an SC whose mtime is pinned and which the script does not re-encode.
 
-Not covered: -p auto. detect_ltc_in_channel() runs `ffmpeg ... pipe:1 | ltcdump -` with the
-ffmpeg stderr=PIPE never drained; on this machine (macOS, ffmpeg 8, ltcdump from libltc) the
-pipeline hangs indefinitely even for a 1 s file (reproduced outside the harness).
+-p auto runs `ffmpeg ... pipe:1 | ltcdump -`. It used to hang because ffmpeg's stderr was a pipe
+that was never read; it is now discarded. remake_servicecopy_bags-pm-pan-auto (with a timeout)
+guards against that coming back.
 """
 from pathlib import Path
 import fixtures as fx
@@ -69,8 +69,7 @@ SCENARIOS = [
     # PAL recipe; -p left → volumedetect analysis, left-only stream panned to centre; verbose.
     {'name': 'remake_servicecopy_bags-pm-pal-pan-left', 'module': 'remake_servicecopy_bags', 'setup': _pm_pal_left,
      'args': _args('-p', 'left', '-v')},
-    # -p right on right-only audio → "Right-only audio. Panning to center." (-p auto is NOT covered: its
-    # ffmpeg | ltcdump pipeline deadlocks — see module docstring.)
+    # -p right on right-only audio → "Right-only audio. Panning to center."
     {'name': 'remake_servicecopy_bags-pm-pan-right', 'module': 'remake_servicecopy_bags', 'setup': _pm_right,
      'args': _args('-p', 'right')},
     # Unknown resolution warning branch (HD PM).
@@ -88,3 +87,8 @@ SCENARIOS = [
     {'name': 'remake_servicecopy_bags-missing-dir', 'module': 'remake_servicecopy_bags', 'setup': lambda sb: None,
      'args': _args()},
 ]
+
+# -p auto: LTC probe of each channel (ffmpeg | ltcdump), then volume analysis; must finish quickly.
+SCENARIOS.append({'name': 'remake_servicecopy_bags-pm-pan-auto', 'module': 'remake_servicecopy_bags',
+                  'setup': _pm_right, 'args': _args('-p', 'auto'), 'timeout': 180})
+

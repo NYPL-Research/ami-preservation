@@ -265,7 +265,6 @@ remake_servicecopy_bags -i /path/to/bags --source pm -p auto
 | `-v`, `--verbose` | Show detailed debug logging, including the ffmpeg commands. |
 
 Notes:
-- Known issue: `-p auto` can hang.
 - In the current code, `left`, `right` and `center` all behave the same way: each channel's volume is measured and a silent channel is replaced with the other one. Only `auto` adds LTC detection.
 
 ### hflip_film_packages.py

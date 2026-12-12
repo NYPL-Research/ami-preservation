@@ -123,7 +123,8 @@ def detect_ltc_in_channel(input_file: Path, stream_index: int, channel: str,
 
     try:
         # Run FFmpeg -> ltcdump pipeline
-        with subprocess.Popen(ffmpeg_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) as ffmpeg_proc:
+        # ffmpeg's stderr is discarded: an unread stderr pipe fills up and stalls the ffmpeg | ltcdump pipeline
+        with subprocess.Popen(ffmpeg_cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as ffmpeg_proc:
             with subprocess.Popen(ltcdump_cmd, stdin=ffmpeg_proc.stdout, 
                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, 
                                 text=True) as ltcdump_proc:
