@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -27,9 +28,11 @@ def _cached(name: str, params: dict, build) -> Path:
     target = CACHE / f'{Path(name).stem}-{key}{suffix}'
     if not target.exists():
         CACHE.mkdir(exist_ok=True)
-        tmp = target.with_name(target.name + '.part' + suffix)
+        # Unique temp name per process: parallel runs may build the same fixture at once;
+        # the atomic rename means whichever finishes last wins with identical content.
+        tmp = target.with_name(f'{target.stem}.part{os.getpid()}{suffix}')
         build(tmp)
-        tmp.rename(target)
+        os.replace(tmp, target)
     return target
 
 
