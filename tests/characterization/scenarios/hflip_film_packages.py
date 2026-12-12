@@ -13,6 +13,7 @@ Mezzanine/Service Copy JSON sidecars are omitted for the same reason (their date
 from the freshly re-encoded file's mtime and would change manifest-md5.txt daily); the PM
 sidecar is included with a pinned PM mtime.
 """
+import shutil
 from pathlib import Path
 import fixtures as fx
 import fixtures_video_extra as fxe
@@ -58,3 +59,12 @@ DISABLED_SCENARIOS = [
 # Re-enabled after the harness normalization upgrade (progress lines, fps=, temp names, dates).
 SCENARIOS = SCENARIOS + DISABLED_SCENARIOS
 DISABLED_SCENARIOS = []
+
+# ffmpeg fails on the Service Copy (after the Mezzanine flip succeeded): the bag must be left
+# exactly as it was, with no temp files, no JSON edits and no rebagging.
+_REAL_FFMPEG = shutil.which('ffmpeg')
+SCENARIOS.append(
+    {'name': 'hflip_film_packages-ffmpeg-fails-bag-untouched', 'module': 'hflip_film_packages', 'setup': _setup,
+     'args': lambda sb: ['-i', str(sb / 'bags')],
+     'fake_tools': {'ffmpeg': f'case "${{@: -1}}" in *.temp.mp4) echo "simulated failure" >&2; exit 1;; esac\nexec "{_REAL_FFMPEG}" "$@"'}})
+

@@ -20,7 +20,21 @@ from ami_scripts.common import ffmpeg
 def is_bag(directory):
     return all(os.path.exists(os.path.join(directory, fname)) for fname in ['bag-info.txt', 'bagit.txt', 'manifest-md5.txt', 'tagmanifest-md5.txt'])
 
+def _encode_flipped(filepath, temp_filepath, command):
+    """Run ffmpeg to write the flipped copy to temp_filepath. True if it produced a file."""
+    result = subprocess.run(command)
+    ok = result.returncode == 0 and os.path.isfile(temp_filepath) and os.path.getsize(temp_filepath) > 0
+    if not ok:
+        print(f"ERROR: ffmpeg failed to flip {filepath} (exit code {result.returncode}); original left untouched.")
+    return ok
+
+
 def hflip_videos(directory):
+    """Write a horizontally flipped copy of each mz.mov / sc.mp4 next to it (<name>.temp.<ext>).
+
+    Originals are not touched here: see replace_originals(). Returns [(original, temp, ok)].
+    """
+    jobs = []
     for root, dirs, files in os.walk(directory):
         for file in files:
             filepath = os.path.join(root, file)
@@ -38,9 +52,7 @@ def hflip_videos(directory):
                     "-c:a", "copy",
                     temp_filepath
                 ]
-                subprocess.run(command)
-                os.remove(filepath)
-                os.rename(temp_filepath, filepath)
+                jobs.append((filepath, temp_filepath, _encode_flipped(filepath, temp_filepath, command)))
 
             elif file.endswith('sc.mp4'):
                 print(f"Processing sc.mp4 file: {filepath}")
@@ -53,12 +65,24 @@ def hflip_videos(directory):
                     "-c:a", "copy",
                     temp_filepath
                 ]
-                subprocess.run(command)
-                os.remove(filepath)
-                os.rename(temp_filepath, filepath)
+                jobs.append((filepath, temp_filepath, _encode_flipped(filepath, temp_filepath, command)))
 
             else:
                 print(f"Skipping unknown file type: {filepath}")
+    return jobs
+
+
+def replace_originals(jobs):
+    """Move every flipped copy over its original (only called when all flips succeeded)."""
+    for filepath, temp_filepath, _ok in jobs:
+        os.replace(temp_filepath, filepath)
+
+
+def discard_flipped(jobs):
+    """Delete any flipped copies that were written, leaving the originals as they were."""
+    for _filepath, temp_filepath, _ok in jobs:
+        if os.path.exists(temp_filepath):
+            os.remove(temp_filepath)
 
 def modify_json(directory):
     append_text = "Film scanned with incorrect horizontal orientation; FFmpeg hflip filter used to flip Mezzanine and Service Copies (Preservation Master files left untouched)."
@@ -155,6 +179,7 @@ def main():
     parser.add_argument('-i', '--input', required=True, help='Directory containing BagIt packages')
     args = parser.parse_args()
 
+    skipped = 0
     for bag in os.listdir(args.input):
         bag_path = os.path.join(args.input, bag)
         if os.path.isdir(bag_path) and is_bag(bag_path):
@@ -164,11 +189,23 @@ def main():
             print(f"Checking directory: {mezzanine_dir}")
             print(f"Checking directory: {servicecopy_dir}")
 
-            hflip_videos(mezzanine_dir)
-            hflip_videos(servicecopy_dir)
+            jobs = hflip_videos(mezzanine_dir) + hflip_videos(servicecopy_dir)
+            failed = [filepath for filepath, _temp, ok in jobs if not ok]
+            if failed:
+                # All or nothing: a half-flipped bag would no longer match its manifest.
+                discard_flipped(jobs)
+                print(f"ERROR: {len(failed)} file(s) in {bag_path} could not be flipped. "
+                      f"Nothing in this bag was changed; skipping it.")
+                skipped += 1
+                continue
+            replace_originals(jobs)
 
             modify_json(os.path.join(bag_path, 'data'))
             unbag_and_rebag(bag_path)
+
+    if skipped:
+        print(f"{skipped} bag(s) skipped because a flip failed; see errors above.")
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

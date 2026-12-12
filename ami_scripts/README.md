@@ -285,7 +285,7 @@ hflip_film_packages -i /path/to/bags
 | `-i`, `--input` | **Required.** Folder containing the BagIt bags. |
 
 Notes:
-- Mezzanine and Service Copy files are replaced in place. The original is deleted before the flipped file is renamed into place, so if ffmpeg fails for a file, that file is lost. Work on a copy if in doubt.
+- Flipped copies are written to temporary files first. Only if every flip in a bag succeeds are the originals replaced, the JSON updated and the bag remade. If any flip fails, the bag is left exactly as it was, the error is shown, and the script exits with status 1.
 - The flip note is added to every JSON in the bag, including the Preservation Master JSON.
 
 ### cover_video_lines.py

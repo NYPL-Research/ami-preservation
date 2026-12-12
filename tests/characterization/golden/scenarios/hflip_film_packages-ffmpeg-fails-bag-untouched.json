@@ -1,0 +1,52 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/bags"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov",
+        "-vf",
+        "hflip",
+        "-c:v",
+        "prores",
+        "-profile:v",
+        "3",
+        "-c:a",
+        "copy",
+        "<SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov.temp.mov"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/mym_123456_v01f01_sc.mp4",
+        "-vf",
+        "hflip",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-c:a",
+        "copy",
+        "<SANDBOX>/bags/123456/data/ServiceCopies/mym_123456_v01f01_sc.mp4.temp.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 1,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "hflip_film_packages",
+  "stderr": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, mov,mp4,m4a,3gp,3g2,mj2, from '<SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n  Duration: <TIME>, start: 0.000000, bitrate: 20286 kb/s\n  Stream #0:0[0x1]: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(progressive), 640x480, 17969 kb/s, SAR 1:1 DAR 4:3, 24 fps, 24 tbr, 12288 tbn (default)\n    Metadata:\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n      encoder         : Lavc prores_ks\n  Stream #0:1[0x2]: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s (default)\n    Metadata:\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\nStream mapping:\n  Stream #0:0 -> #0:0 (prores (native) -> prores (native))\n  Stream #0:1 -> #0:1 (copy)\nPress [q] to stop, [?] for help\nOutput #0, mov, to '<SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov.temp.mov':\n  Metadata:\n    major_brand     : qt  \n    minor_version   : 512\n    compatible_brands: qt  \n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: prores (HQ) (apch / <ADDR>), yuv422p10le(tv, progressive), 640x480 [SAR 1:1 DAR 4:3], q=2-31, 200 kb/s, 24 fps, 12288 tbn (default)\n    Metadata:\n      encoder         : Lavc62.11.100 prores\n      handler_name    : VideoHandler\n      vendor_id       : FFMP\n  Stream #0:1: Audio: pcm_s24le (in24 / 0x34326E69), 48000 Hz, stereo, s32 (24 bit), 2304 kb/s (default)\n    Metadata:\n      handler_name    : SoundHandler\n      vendor_id       : [0][0][0][0]\n[out#0/mov @ <ADDR>] video:1823KiB audio:281KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.074820%\nsimulated failure\n",
+  "stdout": "Checking directory: <SANDBOX>/bags/123456/data/Mezzanines\nChecking directory: <SANDBOX>/bags/123456/data/ServiceCopies\nChecking file: <SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov\nProcessing mz.mov file: <SANDBOX>/bags/123456/data/Mezzanines/mym_123456_v01f01_mz.mov\nChecking file: <SANDBOX>/bags/123456/data/ServiceCopies/mym_123456_v01f01_sc.mp4\nProcessing sc.mp4 file: <SANDBOX>/bags/123456/data/ServiceCopies/mym_123456_v01f01_sc.mp4\nERROR: ffmpeg failed to flip <SANDBOX>/bags/123456/data/ServiceCopies/mym_123456_v01f01_sc.mp4 (exit code 1); original left untouched.\nERROR: 1 file(s) in <SANDBOX>/bags/123456 could not be flipped. Nothing in this bag was changed; skipping it.\n1 bag(s) skipped because a flip failed; see errors above.\n"
+}
