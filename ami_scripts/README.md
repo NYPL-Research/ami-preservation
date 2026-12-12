@@ -395,7 +395,6 @@ trim_colorbars -i /path/to/files -o /path/to/trimmed --dry-run
 | `--trim-padding` | Extra seconds to trim after the detected end of bars. Default: 0.0. |
 
 Notes:
-- Known issue: `--max-head-scan` currently has no effect.
 - Use `--dry-run` first to check the detected trim points.
 
 ### transcode_prores.py

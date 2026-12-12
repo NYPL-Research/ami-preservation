@@ -58,3 +58,7 @@ SCENARIOS = [
     {'name': 'trim_colorbars-missing-input', 'module': 'trim_colorbars', 'setup': lambda sb: None,
      'args': lambda sb: ['-i', str(sb / 'nope.mkv')]},
 ]
+
+# --max-head-scan shorter than the bars: detection stops before the bars end (option now takes effect).
+SCENARIOS.append({'name': 'trim_colorbars-dry-run-short-scan', 'module': 'trim_colorbars', 'setup': _bars_mkv,
+                  'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '--dry-run', '--max-head-scan', '2']})

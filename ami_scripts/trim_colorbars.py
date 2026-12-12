@@ -340,7 +340,7 @@ def process_file(input_path: Path, output_dir: Optional[Path], exact_trim: bool,
     )
 
     try:
-        content_start = detect_head_colorbars(input_path, info, min_bar_duration=MIN_BAR_DURATION, detailed=True)
+        content_start = detect_head_colorbars(input_path, info, MAX_HEAD_SCAN, min_bar_duration=MIN_BAR_DURATION, detailed=True)
     except Exception as exc:
         log.error(f"  Detection failed for {input_path.name}: {exc}")
         return False
