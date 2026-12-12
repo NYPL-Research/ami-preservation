@@ -86,14 +86,14 @@ def main():
         description="Compare MediaConch policies by extracting rules and values across policies."
     )
     parser.add_argument(
-        "-d", "--directory", required=True, help="Directory containing XML files"
+        "-i", "--input", required=True, help="Directory containing XML files"
     )
     parser.add_argument(
         "-o", "--output", required=True, help="Output file (CSV or Excel format)"
     )
     args = parser.parse_args()
 
-    policies_names, policies_data = process_directory(args.directory)
+    policies_names, policies_data = process_directory(args.input)
 
     # Create DataFrame for comparison
     df = generate_comparison_dataframe(policies_names, policies_data)

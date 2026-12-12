@@ -22,11 +22,11 @@ def _plain(sb: Path):
 SCENARIOS = [
     # RAWcooked MKV → "no issue detected" → success count.
     {'name': 'rawcooked_check_mkv-rawcooked-file', 'module': 'rawcooked_check_mkv', 'setup': _rawcooked,
-     'args': lambda sb: ['-d', str(sb / 'in')], 'env': fxe.RAWCOOKED_ENV},
+     'args': lambda sb: ['-i', str(sb / 'in')], 'env': fxe.RAWCOOKED_ENV},
     # Plain FFV1 MKV (no RAWcooked attachment): counted as neither success nor failure; -p 100.
     {'name': 'rawcooked_check_mkv-plain-ffv1', 'module': 'rawcooked_check_mkv', 'setup': _plain,
-     'args': lambda sb: ['-d', str(sb / 'in'), '-p', '100'], 'env': fxe.RAWCOOKED_ENV},
+     'args': lambda sb: ['-i', str(sb / 'in'), '-p', '100'], 'env': fxe.RAWCOOKED_ENV},
     # No MKVs: the script forces number_to_process=1 and random.sample raises ValueError (exit 1).
     {'name': 'rawcooked_check_mkv-empty-dir', 'module': 'rawcooked_check_mkv',
-     'setup': lambda sb: (sb / 'in').mkdir(), 'args': lambda sb: ['-d', str(sb / 'in')]},
+     'setup': lambda sb: (sb / 'in').mkdir(), 'args': lambda sb: ['-i', str(sb / 'in')]},
 ]

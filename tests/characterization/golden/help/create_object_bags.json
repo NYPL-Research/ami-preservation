@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: create_object_bags.py [-h] -d DIRECTORY\n\nMove files into object dirs and bag\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        path to the directory of object files\n"
+  "stdout": "usage: create_object_bags.py [-h] -i INPUT\n\nMove files into object dirs and bag\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        path to the directory of object files\n"
 }

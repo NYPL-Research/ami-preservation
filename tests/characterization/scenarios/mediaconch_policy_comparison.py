@@ -19,7 +19,7 @@ def _setup(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-csv', 'module': M, 'setup': _setup, 'env': ENV,
-     'args': lambda sb: ['-d', str(sb / 'policies'), '-o', str(sb / 'comparison.csv')]},
+     'args': lambda sb: ['-i', str(sb / 'policies'), '-o', str(sb / 'comparison.csv')]},
     {'name': f'{M}-unsupported-ext', 'module': M, 'setup': _setup, 'env': ENV,
-     'args': lambda sb: ['-d', str(sb / 'policies'), '-o', str(sb / 'comparison.txt')]},
+     'args': lambda sb: ['-i', str(sb / 'policies'), '-o', str(sb / 'comparison.txt')]},
 ]

@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: audio_to_mp4_converter.py [-h] -d DIRECTORY [-f {mp4,mp3}]\n\nConvert .wav or .flac files to .mp4 or .mp3 using ffmpeg.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory to process.\n  -f {mp4,mp3}, --format {mp4,mp3}\n                        Output format: mp4 (default) or mp3.\n"
+  "stdout": "usage: audio_to_mp4_converter.py [-h] -i INPUT [-f {mp4,mp3}]\n\nConvert .wav or .flac files to .mp4 or .mp3 using ffmpeg.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Directory to process.\n  -f {mp4,mp3}, --format {mp4,mp3}\n                        Output format: mp4 (default) or mp3.\n"
 }

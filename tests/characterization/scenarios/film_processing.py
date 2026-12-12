@@ -37,13 +37,13 @@ def _mixed(sb: Path):
 SCENARIOS = [
     # DPX sequence → rawcooked MKV, DPX moved to TO_DELETE, leftovers deleted, MZ → SC; CSV report.
     {'name': 'film_processing-dpx-csv', 'extra_patterns': [(r',\d{2}:\d{2}:\d{2},', ',<CREATED-TIME>,')], 'module': 'film_processing', 'setup': _dpx,
-     'args': lambda sb: ['-d', str(sb / 'root'), '-o', str(sb / 'report.csv')], 'env': fxe.RAWCOOKED_ENV},
+     'args': lambda sb: ['-i', str(sb / 'root'), '-o', str(sb / 'report.csv')], 'env': fxe.RAWCOOKED_ENV},
     # WAV, FLAC, MKV (with/without MZ), missing/empty PM folders; CSV report.
     {'name': 'film_processing-mixed-csv', 'extra_patterns': [(r',\d{2}:\d{2}:\d{2},', ',<CREATED-TIME>,')], 'module': 'film_processing', 'setup': _mixed,
-     'args': lambda sb: ['-d', str(sb / 'root'), '-o', str(sb / 'report.csv')]},
+     'args': lambda sb: ['-i', str(sb / 'root'), '-o', str(sb / 'report.csv')]},
     # Same tree without -o: processing only.
     {'name': 'film_processing-mixed-no-csv', 'module': 'film_processing', 'setup': _mixed,
-     'args': lambda sb: ['-d', str(sb / 'root')]},
+     'args': lambda sb: ['-i', str(sb / 'root')]},
     {'name': 'film_processing-missing-dir', 'module': 'film_processing', 'setup': lambda sb: None,
-     'args': lambda sb: ['-d', str(sb / 'nope')]},
+     'args': lambda sb: ['-i', str(sb / 'nope')]},
 ]

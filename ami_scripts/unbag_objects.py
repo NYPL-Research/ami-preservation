@@ -8,7 +8,7 @@ import shutil
 def get_args():
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(description='Undo object-level packaging and bagging')
-    parser.add_argument('-d', '--directory',
+    parser.add_argument('-i', '--input',
                         help='path to the directory of object bags', required=True)
     args = parser.parse_args()
     return args
@@ -16,7 +16,7 @@ def get_args():
 
 def get_directory(args):
     """Get source directory from arguments."""
-    source_directory = Path(args.directory)
+    source_directory = Path(args.input)
     if not source_directory.exists():
         exit('please retry with a valid directory of media files')
 

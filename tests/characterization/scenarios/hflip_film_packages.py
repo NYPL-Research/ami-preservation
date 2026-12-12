@@ -47,12 +47,12 @@ def _bag_without_data(sb: Path):
 
 SCENARIOS = [
     {'name': 'hflip_film_packages-bag-without-data', 'module': 'hflip_film_packages', 'setup': _bag_without_data,
-     'args': lambda sb: ['-d', str(sb / 'bags')]},
+     'args': lambda sb: ['-i', str(sb / 'bags')]},
 ]
 
 DISABLED_SCENARIOS = [
     {'name': 'hflip_film_packages-bag', 'module': 'hflip_film_packages', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'bags')]},
+     'args': lambda sb: ['-i', str(sb / 'bags')]},
 ]
 
 # Re-enabled after the harness normalization upgrade (progress lines, fps=, temp names, dates).

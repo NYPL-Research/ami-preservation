@@ -44,7 +44,7 @@ def _upload_fails_for_json(service, op, kwargs):
 
 
 def _args(*extra):
-    return lambda sb: ['-d', str(sb / 'bags'), *extra]
+    return lambda sb: ['-i', str(sb / 'bags'), *extra]
 
 
 M = 'copy_to_s3'
@@ -68,5 +68,5 @@ SCENARIOS = [
      'services': {'aws': fail(ClientError({'Error': {'Code': 'ExpiredToken', 'Message': 'fake expired'}}, 'GetCallerIdentity'))}},
     {'name': f'{M}-profile-not-found', 'module': M, 'setup': _setup, 'args': _args(),
      'services': {'aws_session': fail(ProfileNotFound(profile='default'))}},
-    {'name': f'{M}-invalid-directory', 'module': M, 'args': lambda sb: ['-d', str(sb / 'nope')]},
+    {'name': f'{M}-invalid-directory', 'module': M, 'args': lambda sb: ['-i', str(sb / 'nope')]},
 ]

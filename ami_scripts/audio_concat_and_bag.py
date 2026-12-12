@@ -117,7 +117,7 @@ def main():
     parser = argparse.ArgumentParser(description='Process and repackage audio files into BagIt format.')
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('-b', '--bag', help='Path to a single bag directory to process', type=str)
-    group.add_argument('-d', '--directory', help='Path to a directory containing multiple bags to process', type=str)
+    group.add_argument('-i', '--input', help='Path to a directory containing multiple bags to process', type=str)
     parser.add_argument('-o', '--output', help='Output directory for concatenated and re-bagged files', required=True)
 
     args = parser.parse_args()
@@ -129,9 +129,9 @@ def main():
         process_directory(args.bag, args.output)
         # Call create_bag at the bag base directory level
         create_bag(os.path.join(args.output, os.path.basename(args.bag)))
-    elif args.directory:
+    elif args.input:
         # Retrieve all subdirectories, sort them, and process each one
-        subdirs = sorted([subdir for subdir in Path(args.directory).iterdir() if subdir.is_dir()])
+        subdirs = sorted([subdir for subdir in Path(args.input).iterdir() if subdir.is_dir()])
         for subdir in subdirs:
             process_directory(str(subdir), args.output)
             # Call create_bag at the bag base directory level

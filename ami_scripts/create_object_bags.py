@@ -53,7 +53,7 @@ def get_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description='Move files into object dirs and bag')
     # CHANGED: -s/--source to -d/--directory
-    parser.add_argument('-d', '--directory',
+    parser.add_argument('-i', '--input',
                         help='path to the directory of object files', required=True)
     args = parser.parse_args()
     return args
@@ -330,7 +330,7 @@ def main():
     
     try:
         # CHANGED: arguments.source to arguments.directory
-        source_directory = Path(arguments.directory)
+        source_directory = Path(arguments.input)
         if not source_directory.is_dir():
             logging.critical(f'Source directory not found: {source_directory}')
             return

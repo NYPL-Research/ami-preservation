@@ -1,6 +1,6 @@
 {
   "args": [
-    "-d",
+    "-i",
     "<SANDBOX>/policies",
     "-r",
     "No such rule",

@@ -60,13 +60,13 @@ def main():
     p = argparse.ArgumentParser(
         description="Check FileMaker for every media file in a directory"
     )
-    p.add_argument('-d', '--directory', required=True,
+    p.add_argument('-i', '--input', required=True,
                    help="Root path to crawl for media files")
     filemaker.add_dev_server_flag(p)
     args = p.parse_args()
 
     # 1) build list of all media files
-    root = Path(args.directory)
+    root = Path(args.input)
     if not root.is_dir():
         logging.error(f"{root!r} is not a directory.")
         sys.exit(1)

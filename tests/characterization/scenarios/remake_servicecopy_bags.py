@@ -59,7 +59,7 @@ def _sidecar(sb):
 
 
 def _args(*extra):
-    return lambda sb: ['-d', str(sb / 'bags'), *extra]
+    return lambda sb: ['-i', str(sb / 'bags'), *extra]
 
 
 SCENARIOS = [

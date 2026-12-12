@@ -79,15 +79,15 @@ def _empty(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-directory-metadata', 'module': M, 'setup': _mixed, 'env': fb.TQDM_ENV,
-     'args': lambda sb: ['-d', str(sb / 'bags'), '--metadata']},
+     'args': lambda sb: ['-i', str(sb / 'bags'), '--metadata']},
     {'name': f'{M}-directory-structure-only', 'module': M, 'setup': _mixed, 'env': fb.TQDM_ENV,
-     'args': lambda sb: ['-d', str(sb / 'bags')]},
+     'args': lambda sb: ['-i', str(sb / 'bags')]},
     {'name': f'{M}-bagpaths', 'module': M, 'setup': _single, 'env': fb.TQDM_ENV,
      'args': lambda sb: ['-b', str(sb / 'bags/123456'), str(sb / 'bags/678901'), '--metadata']},
     {'name': f'{M}-slow-corrupt', 'module': M, 'setup': _corrupt, 'env': fb.TQDM_ENV,
      'args': lambda sb: ['-b', str(sb / 'bags/234567'), '--slow']},
     {'name': f'{M}-logfile-quiet', 'module': M, 'setup': lambda sb: _mixed(sb, part_bag=False), 'env': fb.TQDM_ENV,
-     'args': lambda sb: ['-d', str(sb / 'bags'), '--metadata', '-q', '--log', str(sb / 'validation.log')]},
+     'args': lambda sb: ['-i', str(sb / 'bags'), '--metadata', '-q', '--log', str(sb / 'validation.log')]},
     {'name': f'{M}-no-bags', 'module': M, 'setup': _empty, 'env': fb.TQDM_ENV,
-     'args': lambda sb: ['-d', str(sb / 'nothing_here')]},
+     'args': lambda sb: ['-i', str(sb / 'nothing_here')]},
 ]

@@ -17,7 +17,7 @@ def _isos(sb: Path):
 
 SCENARIOS = [
     {'name': 'iso_checker-mixed', 'module': 'iso_checker', 'setup': _isos,
-     'args': lambda sb: ['-d', str(sb / 'isos')]},
+     'args': lambda sb: ['-i', str(sb / 'isos')]},
     {'name': 'iso_checker-no-isos', 'module': 'iso_checker', 'setup': lambda sb: (sb / 'empty').mkdir(),
-     'args': lambda sb: ['-d', str(sb / 'empty')]},
+     'args': lambda sb: ['-i', str(sb / 'empty')]},
 ]

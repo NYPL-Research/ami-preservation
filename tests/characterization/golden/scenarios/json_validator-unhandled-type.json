@@ -2,7 +2,7 @@
   "args": [
     "-m",
     "<SANDBOX>/ami-metadata",
-    "-d",
+    "-i",
     "<SANDBOX>/jsons"
   ],
   "commands": [],

@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: iso_checker.py [-h] -d DIRECTORY\n\nProcess .iso files using Isolyzer.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory containing .iso files\n"
+  "stdout": "usage: iso_checker.py [-h] -i INPUT\n\nProcess .iso files using Isolyzer.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Directory containing .iso files\n"
 }

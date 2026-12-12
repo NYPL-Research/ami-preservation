@@ -597,7 +597,7 @@ def main() -> None:
     )
     
     parser.add_argument(
-        '-d', '--directory', 
+        '-i', '--input', 
         required=True,
         type=Path,
         help='Directory containing BagIt packages'
@@ -629,7 +629,7 @@ def main() -> None:
     if args.verbose:
         logging.getLogger().setLevel(logging.DEBUG)
     
-    top_dir = args.directory
+    top_dir = args.input
     
     if not top_dir.exists():
         logger.error(f"Directory not found: {top_dir}")

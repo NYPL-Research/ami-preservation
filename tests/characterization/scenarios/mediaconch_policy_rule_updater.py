@@ -13,8 +13,8 @@ def _setup(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-update-all-fields', 'module': M, 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'policies'), '-r', 'Video/Width is 720',
+     'args': lambda sb: ['-i', str(sb / 'policies'), '-r', 'Video/Width is 720',
                          '-n', 'Video/Width is 720 or 1920', '-o', '>=', '-v', '720']},
     {'name': f'{M}-rule-not-found', 'module': M, 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'policies'), '-r', 'No such rule', '-v', 'x']},
+     'args': lambda sb: ['-i', str(sb / 'policies'), '-r', 'No such rule', '-v', 'x']},
 ]

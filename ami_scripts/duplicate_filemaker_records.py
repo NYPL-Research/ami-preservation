@@ -35,7 +35,7 @@ log.setup(plain=True)
 
 # Parse command-line arguments
 parser = argparse.ArgumentParser(description='Script to duplicate FileMaker records for media derivatives.')
-parser.add_argument('-d', '--directory', required=True, help='Path to the directory containing media files.')
+parser.add_argument('-i', '--input', required=True, help='Path to the directory containing media files.')
 filemaker.add_dev_server_flag(parser)
 args = parser.parse_args()
 
@@ -609,7 +609,7 @@ def duplicate_records(conn, file_groups):
             continue
 
 def main():
-    directory = args.directory
+    directory = args.input
     conn = connect_to_database()
     if not conn:
         return

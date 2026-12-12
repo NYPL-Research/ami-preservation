@@ -155,7 +155,7 @@ This script processes audio files within a directory, concatenates FLAC files, u
 
 ```python3 audio_concat_and_bag.py -b /path/to/bag -o /path/to/output_directory```
 
-```python3 audio_concat_and_bag.py -d /path/to/directory_of_bags -o /path/to/output_directory```
+```python3 audio_concat_and_bag.py -i /path/to/directory_of_bags -o /path/to/output_directory```
 
 Usage:
 
@@ -164,7 +164,7 @@ Required Arguments:
 
 Mutually Exclusive Options:
 * -b, --bag: Path to a single bag directory to process.
-* -d, --directory: Path to a directory containing multiple bags to process.
+* -i, --input: Path to a directory containing multiple bags to process.
 
 The script performs the following steps:
 
@@ -200,7 +200,7 @@ Please note that this script requires Python 3.6 or higher.
 
 This script converts .wav or .flac audio files to .mp4 or .mp3 formats using FFmpeg. It processes all audio files within a specified directory, converting them to the desired output format with appropriate audio encoding settings.
 
-```python3 audio_to_mp4_converter.py -d <directory_path> -f <output_format>```
+```python3 audio_to_mp4_converter.py -i <directory_path> -f <output_format>```
 
 Script Functionality:
 
@@ -271,7 +271,7 @@ Key Features:
 
 This script copies specific files (Service Copy Videos and Edit Master Audio) from a given directory of BagIt bags to an AWS S3 bucket.
 
-```python3 copy_to_s3.py -d /path/to/directory/of/bags OR additional /path/to/directory/of/bags```
+```python3 copy_to_s3.py -i /path/to/directory/of/bags OR additional /path/to/directory/of/bags```
 
 This script performs the following steps:
 
@@ -381,10 +381,10 @@ This script performs the following steps:
 
 This script duplicates FileMaker database records for MP4 derivatives based on corresponding ISO records. It identifies and processes files in a specified directory, extracts metadata from the original ISO records, and inserts new records for the MP4 derivatives.
 
-```python3 duplicate_filemaker_records.py -d <directory_path> [--dev-server]```
+```python3 duplicate_filemaker_records.py -i <directory_path> [--dev-server]```
 
 Arguments:
-* -d, --directory: (Required) Path to the directory containing ISO and MP4 files.
+* -i, --input: (Required) Path to the directory containing ISO and MP4 files.
 * --dev-server: (Optional) Connect to the DEV server instead of the production server.
 
 This script performs the following steps:
@@ -430,7 +430,7 @@ This script performs the following steps:
 
 This script converts a FileMaker merge file to JSON files and validates them against JSON schema files.
 
-```python3 filemaker_to_json_validator.py -s /path/to/source/filemaker_merge_file.mer -d /path/to/output/json_directory -m /path/to/schema_files_directory```
+```python3 filemaker_to_json_validator.py -i /path/to/batch_directory -o /path/to/output/json_directory [-m /path/to/ami-metadata] [--dev-server]```
 
 Upon completion, the script will generate JSON files in the specified output directory, count the JSON files by type, and validate the JSON files against the schema files, printing the validation results.
 
@@ -449,7 +449,7 @@ This script performs the following steps:
 
 This script processes media files from motion picture film digitization. It automates the conversion of DPX image sequences to MKV files using RAWcooked, converts Mezzanine files (MOV) to MP4 files, and handles full coat mag audio film files by converting WAV files to FLAC files.
 
-```python3 film_processing.py -d /path/to/input_directory```
+```python3 film_processing.py -i /path/to/input_directory```
 
 This script performs the following steps:
 
@@ -494,7 +494,7 @@ Key Features:
 
 This script is specifically designed for processing BagIt packages, flipping the horizontal orientation of video files and updating corresponding JSON metadata to reflect changes. It targets 'mz.mov' and 'sc.mp4' files for flipping, leaves 'pm' files untouched, and adjusts metadata in JSON files accordingly.
 
-```python3 hflip_film_packages.py -d /path/to/BagIt_directories```
+```python3 hflip_film_packages.py -i /path/to/BagIt_directories```
 
 This script performs the following steps:
 
@@ -507,7 +507,7 @@ This script performs the following steps:
 
 This script processes .iso files using Isolyzer, a tool for validating ISO images. It analyzes the file system types, checks the image size consistency, and generates a detailed report of the findings.
 
-```python3 iso_checker.py -d /path/to/iso/files```
+```python3 iso_checker.py -i /path/to/iso/files```
 
 This script performs the following steps:
 
@@ -655,7 +655,7 @@ This script performs the following steps:
 
 This script offers a robust solution for validating a directory of JSON files against predefined JSON schemas. It ensures that each JSON file adheres to the expected structure and data types specified by the schema, identifying and reporting any discrepancies.
 
-```python3 json_validator.py -m /path/to/json_schemas -d /path/to/json_directory```
+```python3 json_validator.py -m /path/to/json_schemas -i /path/to/json_directory```
 
 This script performs the following steps:
 
@@ -817,7 +817,7 @@ This script performs the following steps:
 
 This script facilitates the batch verification of MKV files using RAWcooked. It is designed to randomly select a specified percentage of MKV files within a directory for processing, offering a practical approach for quality assurance over large collections.
 
-```python3 rawcooked_check_mkv.py -d <directory> [-p <percentage>]```
+```python3 rawcooked_check_mkv.py -i <directory> [-p <percentage>]```
 
 This script performs the following steps:
 
@@ -984,7 +984,7 @@ This script performs the following steps:
 
 This script undoes object-level packaging and bagging by moving files to their respective subfolders (PreservationMasters, ServiceCopies, and EditMasters) and cleaning up empty directories.
 
-```python3 unbag_objects.py -d /path/to/object/bags```
+```python3 unbag_objects.py -i /path/to/object/bags```
 
 This script performs the following steps:
 
@@ -1000,7 +1000,7 @@ This script performs the following steps:
 
 This script is a tool for validating AMI (Audio/Moving Image) bags. These bags contain JSON metadata and various types of media files, organized into a structured BagIt format. The script ensures that the bags conform to specific structural, content, and metadata requirements.
 
-```python3 validate_ami_bags.py -d /path/to/bag_directory OR -b /path/to/bag [--metadata] [--slow] [-log]```
+```python3 validate_ami_bags.py -i /path/to/bag_directory OR -b /path/to/bag [--metadata] [--slow] [-log]```
 
 1. Validation of Bag Structure:
     * Checks for the presence of required directories and files.
@@ -1021,12 +1021,12 @@ This script is a tool for validating AMI (Audio/Moving Image) bags. These bags c
 
 This script processes video and audio files in a specified directory. It converts .mkv and .dv files to .mp4, processes .mov files, generates .framemd5 files, renames files, moves files into appropriate subdirectories, transcribes audio to VTT format using the Whisper tool (optional), and extracts MediaInfo to save it in a CSV file (optional).
 
-```python3 video_processing.py -d DIRECTORY [-t] [-o OUTPUT]```
+```python3 video_processing.py -i DIRECTORY [-t] [-o OUTPUT]```
 
 This script performs the following steps:
 
 1. Parse command-line arguments:
-* Input directory containing video and audio files (-d or --directory)
+* Input directory containing video and audio files (-i or --input)
 * Flag to transcribe audio using the Whisper tool (-t or --transcribe, optional)
 * Path to save extracted MediaInfo as CSV (-o or --output, optional)
 2. Check if the input directory is valid. If not, exit with an error message.

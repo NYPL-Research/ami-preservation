@@ -119,12 +119,12 @@ def main():
     # Set up argument parsing
     parser = argparse.ArgumentParser(description="Process .iso files using Isolyzer.")
     parser.add_argument(
-        "-d", "--directory", required=True, help="Directory containing .iso files"
+        "-i", "--input", required=True, help="Directory containing .iso files"
     )
     args = parser.parse_args()
 
     # Process the ISO files in the specified directory
-    process_isos(args.directory)
+    process_isos(args.input)
 
 
 if __name__ == "__main__":

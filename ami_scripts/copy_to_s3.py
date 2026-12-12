@@ -33,7 +33,7 @@ def get_args():
     parser = argparse.ArgumentParser(description='Copy SC Video and EM Audio to AWS')
 
     parser.add_argument(
-        '-d', '--directories',
+        '-i', '--input',
         nargs='+',
         required=True,
         help='One or more bag directories to be processed.'
@@ -353,7 +353,7 @@ def main():
     
     s3_client, active_bucket = get_s3_client(args)
 
-    for directory in args.directories:
+    for directory in args.input:
         print(f"\nProcessing: {directory}")
         summary = process_single_directory(directory, args, s3_client, active_bucket)
         print_summary(args, summary)

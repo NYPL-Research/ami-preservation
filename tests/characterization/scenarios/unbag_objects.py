@@ -20,7 +20,7 @@ def _bags(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-two-bags', 'module': M, 'setup': _bags,
-     'args': lambda sb: ['-d', str(sb / 'shipment')]},
+     'args': lambda sb: ['-i', str(sb / 'shipment')]},
     {'name': f'{M}-missing-directory', 'module': M, 'setup': lambda sb: None,
-     'args': lambda sb: ['-d', str(sb / 'nope')]},
+     'args': lambda sb: ['-i', str(sb / 'nope')]},
 ]

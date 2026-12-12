@@ -65,18 +65,18 @@ def _ajv_one_invalid(cmd, kwargs):
 
 
 def _args(*extra):
-    return lambda sb: ['-d', str(sb / 'batch'), '-o', str(sb / 'json'), *extra]
+    return lambda sb: ['-i', str(sb / 'batch'), '-o', str(sb / 'json'), *extra]
 
 
 SCENARIOS = [
     {'name': 'filemaker_to_json_validator-validate-ok', 'module': 'filemaker_to_json_validator',
      'setup': lambda sb: _setup(sb, mystery=False),
-     'args': lambda sb: ['-d', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata')], 'env': FM_ENV, 'services': {'jdbc': JDBC, 'proc': _ajv_ok}},
+     'args': lambda sb: ['-i', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata')], 'env': FM_ENV, 'services': {'jdbc': JDBC, 'proc': _ajv_ok}},
     {'name': 'filemaker_to_json_validator-unknown-type-moves', 'module': 'filemaker_to_json_validator', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata')],
+     'args': lambda sb: ['-i', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata')],
      'env': FM_ENV, 'services': {'jdbc': JDBC, 'proc': _ajv_ok}},
     {'name': 'filemaker_to_json_validator-validate-invalid-moves', 'module': 'filemaker_to_json_validator',
-     'setup': _setup, 'args': lambda sb: ['-d', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata'),
+     'setup': _setup, 'args': lambda sb: ['-i', str(sb / 'batch'), '-o', str(sb / 'json'), '-m', str(sb / 'ami-metadata'),
                                           '--dev-server'],
      'env': FM_ENV, 'services': {'jdbc': JDBC, 'proc': _ajv_one_invalid}},
     {'name': 'filemaker_to_json_validator-skip-validation', 'module': 'filemaker_to_json_validator', 'setup': _setup,

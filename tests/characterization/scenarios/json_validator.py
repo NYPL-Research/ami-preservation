@@ -43,9 +43,9 @@ def _unhandled(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-mixed', 'module': M, 'setup': _jsons,
-     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-d', str(sb / 'jsons')]},
+     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-i', str(sb / 'jsons')]},
     {'name': f'{M}-unhandled-type', 'module': M, 'setup': _unhandled,
-     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-d', str(sb / 'jsons')]},
+     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-i', str(sb / 'jsons')]},
     {'name': f'{M}-bad-directory', 'module': M, 'setup': lambda sb: fb.copy_schemas(sb / 'ami-metadata'),
-     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-d', str(sb / 'nope')]},
+     'args': lambda sb: ['-m', str(sb / 'ami-metadata'), '-i', str(sb / 'nope')]},
 ]

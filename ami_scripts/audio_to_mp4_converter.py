@@ -43,12 +43,12 @@ def process_directory(directory, output_format):
 
 def main():
     parser = argparse.ArgumentParser(description="Convert .wav or .flac files to .mp4 or .mp3 using ffmpeg.")
-    parser.add_argument("-d", "--directory", required=True, help="Directory to process.")
+    parser.add_argument("-i", "--input", required=True, help="Directory to process.")
     parser.add_argument("-f", "--format", choices=["mp4", "mp3"], default="mp4", help="Output format: mp4 (default) or mp3.")
     
     args = parser.parse_args()
     
-    process_directory(args.directory, args.format)
+    process_directory(args.input, args.format)
 
 if __name__ == "__main__":
     main()

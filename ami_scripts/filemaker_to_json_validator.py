@@ -746,7 +746,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Fetch FileMaker records by filename and emit record-level JSON"
     )
-    parser.add_argument('-d', '--directory', required=True,
+    parser.add_argument('-i', '--input', required=True,
                         help="Root folder containing your PM/EM/SC/MZ subdirs")
     parser.add_argument('-o', '--output', required=True,
                         help="Where to write the JSON files")
@@ -790,7 +790,7 @@ def main():
             return 1
         
         # Process files
-        data_root = Path(args.directory)
+        data_root = Path(args.input)
         output_root = Path(args.output)
         
         # Find all media files

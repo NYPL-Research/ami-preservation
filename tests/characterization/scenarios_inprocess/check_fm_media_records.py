@@ -19,14 +19,14 @@ JDBC = jdbc_rules((r'SELECT COUNT\(\*\) FROM tbl_metadata', _count))
 
 SCENARIOS = [
     {'name': 'check_fm_media_records-prod', 'module': 'check_fm_media_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch')], 'env': FM_ENV, 'services': {'jdbc': JDBC}},
+     'args': lambda sb: ['-i', str(sb / 'batch')], 'env': FM_ENV, 'services': {'jdbc': JDBC}},
     {'name': 'check_fm_media_records-dev', 'module': 'check_fm_media_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch'), '--dev-server'], 'env': FM_ENV, 'services': {'jdbc': JDBC}},
+     'args': lambda sb: ['-i', str(sb / 'batch'), '--dev-server'], 'env': FM_ENV, 'services': {'jdbc': JDBC}},
     {'name': 'check_fm_media_records-missing-env', 'module': 'check_fm_media_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch'), '--dev-server'], 'env': without(FM_ENV, 'FM_DEV_SERVER')},
+     'args': lambda sb: ['-i', str(sb / 'batch'), '--dev-server'], 'env': without(FM_ENV, 'FM_DEV_SERVER')},
     {'name': 'check_fm_media_records-not-a-dir', 'module': 'check_fm_media_records',
-     'args': lambda sb: ['-d', str(sb / 'nope')], 'env': FM_ENV},
+     'args': lambda sb: ['-i', str(sb / 'nope')], 'env': FM_ENV},
     {'name': 'check_fm_media_records-connect-fails', 'module': 'check_fm_media_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch')], 'env': FM_ENV,
+     'args': lambda sb: ['-i', str(sb / 'batch')], 'env': FM_ENV,
      'services': {'jdbc_connect': fail(RuntimeError('fake: connection refused'))}},
 ]

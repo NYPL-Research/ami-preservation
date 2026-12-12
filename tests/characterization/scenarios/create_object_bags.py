@@ -50,11 +50,11 @@ def _collision(sb: Path):
 
 SCENARIOS = [
     {'name': f'{M}-loose-files', 'module': M, 'setup': _loose,
-     'args': lambda sb: ['-d', str(sb.resolve() / 'batch')]},
+     'args': lambda sb: ['-i', str(sb.resolve() / 'batch')]},
     {'name': f'{M}-collision', 'module': M, 'setup': _collision,
-     'args': lambda sb: ['-d', str(sb.resolve() / 'batch')]},
+     'args': lambda sb: ['-i', str(sb.resolve() / 'batch')]},
     {'name': f'{M}-missing-directory', 'module': M, 'setup': lambda sb: None,
-     'args': lambda sb: ['-d', str(sb.resolve() / 'does_not_exist')]},
+     'args': lambda sb: ['-i', str(sb.resolve() / 'does_not_exist')]},
     {'name': f'{M}-empty-directory', 'module': M, 'setup': lambda sb: (sb / 'batch').mkdir(),
-     'args': lambda sb: ['-d', str(sb.resolve() / 'batch')]},
+     'args': lambda sb: ['-i', str(sb.resolve() / 'batch')]},
 ]

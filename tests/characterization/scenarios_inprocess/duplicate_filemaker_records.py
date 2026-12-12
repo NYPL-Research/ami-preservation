@@ -66,12 +66,12 @@ def _jdbc(insert=None):
 
 SCENARIOS = [
     {'name': 'duplicate_filemaker_records-prod', 'module': 'duplicate_filemaker_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch')], 'env': FM_ENV, 'services': {'jdbc': _jdbc()}},
+     'args': lambda sb: ['-i', str(sb / 'batch')], 'env': FM_ENV, 'services': {'jdbc': _jdbc()}},
     {'name': 'duplicate_filemaker_records-dev-insert-errors', 'module': 'duplicate_filemaker_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch'), '--dev-server'], 'env': FM_ENV,
+     'args': lambda sb: ['-i', str(sb / 'batch'), '--dev-server'], 'env': FM_ENV,
      'services': {'jdbc': _jdbc(_insert_failing_for_em)}},
     {'name': 'duplicate_filemaker_records-connect-fails', 'module': 'duplicate_filemaker_records', 'setup': _setup,
-     'args': lambda sb: ['-d', str(sb / 'batch')], 'env': without(FM_ENV, 'AMI_DATABASE_PASSWORD'),
+     'args': lambda sb: ['-i', str(sb / 'batch')], 'env': without(FM_ENV, 'AMI_DATABASE_PASSWORD'),
      'services': {'jdbc_connect': fail(RuntimeError('fake: login failed'))}},
     {'name': 'duplicate_filemaker_records-no-args', 'module': 'duplicate_filemaker_records', 'args': [], 'env': FM_ENV},
 ]

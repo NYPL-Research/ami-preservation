@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: json_validator.py [-h] -m METADATA -d DIRECTORY\n\nValidate a directory of JSON files\n\noptions:\n  -h, --help            show this help message and exit\n  -m METADATA, --metadata METADATA\n                        path to the directory of JSON schema files\n  -d DIRECTORY, --directory DIRECTORY\n                        path to the directory of JSON\n"
+  "stdout": "usage: json_validator.py [-h] -m METADATA -i INPUT\n\nValidate a directory of JSON files\n\noptions:\n  -h, --help            show this help message and exit\n  -m METADATA, --metadata METADATA\n                        path to the directory of JSON schema files\n  -i INPUT, --input INPUT\n                        path to the directory of JSON\n"
 }

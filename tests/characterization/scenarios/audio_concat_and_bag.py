@@ -54,5 +54,5 @@ SCENARIOS = [
     {'name': 'audio_concat_and_bag-single-bag', 'module': M, 'setup': _single,
      'args': lambda sb: ['-b', str(sb / 'in' / 'myd_123456_v01f01'), '-o', str(sb / 'out')]},
     {'name': 'audio_concat_and_bag-directory', 'module': M, 'setup': _multi,
-     'args': lambda sb: ['-d', str(sb / 'in'), '-o', str(sb / 'out')]},
+     'args': lambda sb: ['-i', str(sb / 'in'), '-o', str(sb / 'out')]},
 ]

@@ -46,13 +46,13 @@ def process_files(files, percentage):
 
 def main():
     parser = argparse.ArgumentParser(description="Process a given percentage of MKV files in a directory with rawcooked.")
-    parser.add_argument('-d', '--directory', type=str, required=True, help="Directory containing MKV files.")
+    parser.add_argument('-i', '--input', type=str, required=True, help="Directory containing MKV files.")
     parser.add_argument('-p', '--percentage', type=int, default=10, help="Percentage of MKV files to process.")
     
     args = parser.parse_args()
 
     check_rawcooked()
-    files = traverse_directory(args.directory)
+    files = traverse_directory(args.input)
     process_files(files, args.percentage)
 
 if __name__ == "__main__":

@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: duplicate_filemaker_records.py [-h] -d DIRECTORY [--dev-server]\n\nScript to duplicate FileMaker records for media derivatives.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Path to the directory containing media files.\n  --dev-server          Use the development server (FM_DEV_SERVER) instead of\n                        production (FM_SERVER)\n"
+  "stdout": "usage: duplicate_filemaker_records.py [-h] -i INPUT [--dev-server]\n\nScript to duplicate FileMaker records for media derivatives.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Path to the directory containing media files.\n  --dev-server          Use the development server (FM_DEV_SERVER) instead of\n                        production (FM_SERVER)\n"
 }

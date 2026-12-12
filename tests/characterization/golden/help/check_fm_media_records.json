@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: check_fm_media_records.py [-h] -d DIRECTORY [--dev-server]\n\nCheck FileMaker for every media file in a directory\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Root path to crawl for media files\n  --dev-server          Use the development server (FM_DEV_SERVER) instead of\n                        production (FM_SERVER)\n"
+  "stdout": "usage: check_fm_media_records.py [-h] -i INPUT [--dev-server]\n\nCheck FileMaker for every media file in a directory\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Root path to crawl for media files\n  --dev-server          Use the development server (FM_DEV_SERVER) instead of\n                        production (FM_SERVER)\n"
 }

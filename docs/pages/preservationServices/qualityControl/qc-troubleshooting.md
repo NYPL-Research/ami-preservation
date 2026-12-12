@@ -151,7 +151,7 @@ trash .filename
 6. Validate directory/bag to check if removal of system file resulted in a valid bag:
 
 ```bash
-validate_ami_bags.py --quiet -d path/to/directory
+validate_ami_bags.py --quiet -i path/to/directory
 ```
 
 ## Irreparable Errors

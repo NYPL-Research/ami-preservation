@@ -13,21 +13,21 @@ def get_args():
     parser = argparse.ArgumentParser(description='Validate a directory of JSON files')
     parser.add_argument('-m', '--metadata',
                         help = 'path to the directory of JSON schema files', required=True)
-    parser.add_argument('-d', '--directory',
+    parser.add_argument('-i', '--input',
                         help = 'path to the directory of JSON', required=True)
     args = parser.parse_args()
     return args
 
 def get_directory(args):
     try:
-        test_directory = os.listdir(args.directory)
+        test_directory = os.listdir(args.input)
     except OSError:
         exit('please retry with a valid directory')
     try:
         test_directory2 = os.listdir(args.metadata)
     except OSError:
         exit('please retry with a valid directory')
-    source_directory = args.directory
+    source_directory = args.input
     metadata_directory = args.metadata
 
     return source_directory, metadata_directory

@@ -42,12 +42,12 @@ def _bars(sb: Path):
 
 
 def _args(*extra):
-    return lambda sb: ['-d', str(sb / 'batch'), *extra]
+    return lambda sb: ['-i', str(sb / 'batch'), *extra]
 
 
 SCENARIOS = [
     {'name': 'video_processing-ntsc-csv', 'module': 'video_processing', 'setup': _ntsc,
-     'args': lambda sb: ['-d', str(sb / 'batch'), '-o', str(sb / 'mediainfo.csv')]},
+     'args': lambda sb: ['-i', str(sb / 'batch'), '-o', str(sb / 'mediainfo.csv')]},
     {'name': 'video_processing-pal-left-16x9', 'module': 'video_processing', 'setup': _pal_left,
      'args': _args('-p', 'left', '--force-16x9')},
     {'name': 'video_processing-auto-pan', 'module': 'video_processing', 'setup': _auto_pan,

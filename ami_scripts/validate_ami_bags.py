@@ -1684,7 +1684,7 @@ def _make_parser() -> argparse.ArgumentParser:
     :return: An ArgumentParser object with all relevant arguments.
     """
     parser = argparse.ArgumentParser(description="Check if an AMI bag (JSON only) meets specifications")
-    parser.add_argument("-d", "--directory", nargs='+', help="Path to a directory full of bags")
+    parser.add_argument("-i", "--input", nargs='+', help="Path to a directory full of bags")
     parser.add_argument("-b", "--bagpath", nargs='+', default=None, help="Path to a single bag")
     parser.add_argument("--slow", action='store_false', help="Recalculate hashes (very slow)")
     parser.add_argument(
@@ -1919,8 +1919,8 @@ def main() -> None:
     log_checks(args)
 
     results = []
-    if args.directory:
-        for d in args.directory:
+    if args.input:
+        for d in args.input:
             res = process_directory(d, args)
             if res:
                 results.append(res)

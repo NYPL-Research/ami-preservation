@@ -59,13 +59,13 @@ def main():
         description="Update rules in MediaConch policies.\n\n"
                     "NOTE: You may need to use quotes in bash for arguments that contain spaces or special characters.\n"
                     "For example:\n"
-                    "./mediaconch_policy_rule_updater.py -d /path/to/xml/files \\\n"
+                    "./mediaconch_policy_rule_updater.py -i /path/to/xml/files \\\n"
                     "-r \"Video/extra[1]/MaxSlicesCount is 24 or greater\" \\\n"
                     "-n \"Video/extra[1]/MaxSlicesCount is 48 or greater\" \\\n"
                     "-o \"=\" -v \"48\""
     )
     parser.add_argument(
-        "-d", "--directory", required=True, help="Directory containing XML files"
+        "-i", "--input", required=True, help="Directory containing XML files"
     )
     parser.add_argument(
         "-r", "--rule", required=True, 
@@ -85,7 +85,7 @@ def main():
     )
     args = parser.parse_args()
 
-    updated_policies, non_updated_policies = process_directory(args.directory, args.rule, args.name, args.operator, args.value)
+    updated_policies, non_updated_policies = process_directory(args.input, args.rule, args.name, args.operator, args.value)
 
     # Report summary at the end
     print("\n=== Summary ===")

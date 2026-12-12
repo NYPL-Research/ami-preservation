@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: unbag_objects.py [-h] -d DIRECTORY\n\nUndo object-level packaging and bagging\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        path to the directory of object bags\n"
+  "stdout": "usage: unbag_objects.py [-h] -i INPUT\n\nUndo object-level packaging and bagging\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        path to the directory of object bags\n"
 }

@@ -267,7 +267,7 @@ def main():
     log.setup()
     
     parser = argparse.ArgumentParser(description='Process media files from motion picture film digitization.')
-    parser.add_argument('-d', '--directory', dest='input_dir', required=True, help='Path to the root directory containing the media files.')
+    parser.add_argument('-i', '--input', dest='input_dir', required=True, help='Path to the root directory containing the media files.')
     parser.add_argument('-o', '--output', dest='output_csv', required=False, help='Path to save the CSV with MediaInfo.')
     args = parser.parse_args()
 

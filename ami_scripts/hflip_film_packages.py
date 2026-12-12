@@ -152,11 +152,11 @@ def unbag_and_rebag(directory):
 
 def main():
     parser = argparse.ArgumentParser(description='Process BagIt packages.')
-    parser.add_argument('-d', '--directory', required=True, help='Directory containing BagIt packages')
+    parser.add_argument('-i', '--input', required=True, help='Directory containing BagIt packages')
     args = parser.parse_args()
 
-    for bag in os.listdir(args.directory):
-        bag_path = os.path.join(args.directory, bag)
+    for bag in os.listdir(args.input):
+        bag_path = os.path.join(args.input, bag)
         if os.path.isdir(bag_path) and is_bag(bag_path):
             mezzanine_dir = os.path.join(bag_path, 'data', 'Mezzanines')
             servicecopy_dir = os.path.join(bag_path, 'data', 'ServiceCopies')

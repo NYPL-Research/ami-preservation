@@ -25,9 +25,9 @@ def _collision(sb: Path):
 
 SCENARIOS = [
     {'name': 'audio_to_mp4_converter-mp4-default', 'module': M, 'setup': _mixed,
-     'args': lambda sb: ['-d', str(sb / 'audio')]},
+     'args': lambda sb: ['-i', str(sb / 'audio')]},
     {'name': 'audio_to_mp4_converter-mp3', 'module': M, 'setup': _mixed,
-     'args': lambda sb: ['-d', str(sb / 'audio'), '-f', 'mp3']},
+     'args': lambda sb: ['-i', str(sb / 'audio'), '-f', 'mp3']},
     {'name': 'audio_to_mp4_converter-same-stem-collision', 'module': M, 'setup': _collision,
-     'args': lambda sb: ['-d', str(sb / 'audio')], 'stdin': 'n\n'},
+     'args': lambda sb: ['-i', str(sb / 'audio')], 'stdin': 'n\n'},
 ]

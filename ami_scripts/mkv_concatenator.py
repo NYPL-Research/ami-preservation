@@ -13,7 +13,7 @@ def parse_args():
         description='Concatenate MKV video files using ffmpeg concat demuxer'
     )
     parser.add_argument(
-        '-d', '--directory',
+        '-i', '--input',
         required=True,
         help='Directory containing source MKV files'
     )
@@ -72,7 +72,7 @@ def concatenate(input_dir: str, output_path: str) -> None:
 
 def main():
     args = parse_args()
-    input_dir, output_path = validate_paths(args.directory, args.output)
+    input_dir, output_path = validate_paths(args.input, args.output)
     concatenate(input_dir, output_path)
 
 if __name__ == '__main__':

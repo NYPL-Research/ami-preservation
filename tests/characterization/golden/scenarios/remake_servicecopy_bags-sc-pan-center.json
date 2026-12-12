@@ -1,6 +1,6 @@
 {
   "args": [
-    "-d",
+    "-i",
     "<SANDBOX>/bags",
     "--source",
     "sc",

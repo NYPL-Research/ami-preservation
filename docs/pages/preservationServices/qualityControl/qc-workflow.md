@@ -112,7 +112,7 @@ The following handbook will provide step-by-step instructions for carrying out o
   * Due to the time required to validate a directory of Vendor bags, its best to let validate_ami_bags.py run overnight.  
 
 ```
-python3 /path/to/ami-preservation/ami_scripts/validate_ami_bags.py -d /Volumes/driveID/ --metadata --slow
+python3 /path/to/ami-preservation/ami_scripts/validate_ami_bags.py -i /Volumes/driveID/ --metadata --slow
 ```
   * Review any Bags that report as "not ready for ingest"
 
@@ -123,7 +123,7 @@ or...just validate JSON using one of two options:
   * Use ```json_validator.py``` in ami-scripts to confirm JSON files comply with [NYPL metadata specifications](https://nypl.github.io/ami-preservation/pages/ami-metadata.html). 
 
 ```
-/path/to/ami-preservation/ami-scripts/json_validator.py -m /path/to/ami-metadata -d /Volumes/DRIVE-ID
+/path/to/ami-preservation/ami-scripts/json_validator.py -m /path/to/ami-metadata -i /Volumes/DRIVE-ID
 ```
 or
 
@@ -145,7 +145,7 @@ python3 /path/to/ami-preservation/ami-scripts/mediaconch_checker.py -p /path/to/
   * **FILM PMs ONLY**:
   * Check a selection of PMs for RAWCooked reversability:
   ```
-  /path/to/ami-preservation/ami-scripts/rawcooked_check_mkv.py -d /Volumes/DRIVE-ID -p 20
+  /path/to/ami-preservation/ami-scripts/rawcooked_check_mkv.py -i /Volumes/DRIVE-ID -p 20
   ```
 
 ## Wrap Up...

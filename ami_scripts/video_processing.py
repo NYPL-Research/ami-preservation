@@ -631,7 +631,7 @@ def extract_track_info(media_info, path, project_code_pattern, valid_extensions)
 
 def main():
     parser = argparse.ArgumentParser(description="Process video files in a specified directory and optionally extract MediaInfo.")
-    parser.add_argument("-d", "--directory", type=str, required=True, help="Input directory containing video files.")
+    parser.add_argument("-i", "--input", type=str, required=True, help="Input directory containing video files.")
     parser.add_argument("-t", "--transcribe", action="store_true", help="Transcribe the audio of the MKV files to VTT format using the Whisper tool.")
     parser.add_argument("-o", "--output", help="Path to save csv (optional). If provided, MediaInfo extraction will be performed.", required=False)
     parser.add_argument("-m", "--model", default='medium', choices=['tiny', 'base', 'small', 'medium', 'large'], help='The Whisper model to use')
@@ -644,7 +644,7 @@ def main():
 
     log.setup()
 
-    input_dir = pathlib.Path(args.directory)
+    input_dir = pathlib.Path(args.input)
 
     if not input_dir.is_dir():
         LOGGER.error(f"Error: {input_dir} is not a valid directory.")

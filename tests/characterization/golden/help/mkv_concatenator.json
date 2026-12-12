@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: mkv_concatenator.py [-h] -d DIRECTORY -o OUTPUT\n\nConcatenate MKV video files using ffmpeg concat demuxer\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory containing source MKV files\n  -o OUTPUT, --output OUTPUT\n                        Output file path (including filename, should end with\n                        .mkv)\n"
+  "stdout": "usage: mkv_concatenator.py [-h] -i INPUT -o OUTPUT\n\nConcatenate MKV video files using ffmpeg concat demuxer\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Directory containing source MKV files\n  -o OUTPUT, --output OUTPUT\n                        Output file path (including filename, should end with\n                        .mkv)\n"
 }

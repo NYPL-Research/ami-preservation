@@ -3,5 +3,5 @@
   "exit_code": 0,
   "files_written": {},
   "stderr": "",
-  "stdout": "usage: mediaconch_policy_comparison.py [-h] -d DIRECTORY -o OUTPUT\n\nCompare MediaConch policies by extracting rules and values across policies.\n\noptions:\n  -h, --help            show this help message and exit\n  -d DIRECTORY, --directory DIRECTORY\n                        Directory containing XML files\n  -o OUTPUT, --output OUTPUT\n                        Output file (CSV or Excel format)\n"
+  "stdout": "usage: mediaconch_policy_comparison.py [-h] -i INPUT -o OUTPUT\n\nCompare MediaConch policies by extracting rules and values across policies.\n\noptions:\n  -h, --help            show this help message and exit\n  -i INPUT, --input INPUT\n                        Directory containing XML files\n  -o OUTPUT, --output OUTPUT\n                        Output file (CSV or Excel format)\n"
 }
