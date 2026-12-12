@@ -10,7 +10,7 @@ def _src(sb: Path):
 
 
 def _args(*extra, end='00:00:02'):
-    return lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-o', str(sb / 'out'),
+    return lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-o', str(sb / 'out'),
                        '-t', '00:00:00', end, *extra]
 
 
@@ -23,6 +23,6 @@ SCENARIOS = [
      'args': _args('--mp4', '--HD', end='00:00:01')},
     # Clip shorter than the 2 s fade: fade-out start clamps to 0.
     {'name': 'trim_and_transcode-short-clip', 'module': 'trim_and_transcode', 'setup': _src,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-o', str(sb / 'out'),
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-o', str(sb / 'out'),
                          '-t', '00:00:01', '00:00:02', '--mp4']},
 ]

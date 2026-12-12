@@ -138,7 +138,7 @@ def generate_mpv_command(file_path, audio_stream_count, is_audio_only, is_video_
 
 def main():
     parser = argparse.ArgumentParser(description="Process video or audio with MPV and FFmpeg filters.")
-    parser.add_argument('-f', '--file', required=True, help="Path to the media file")
+    parser.add_argument('-i', '--input', required=True, help="Path to the media file")
     parser.add_argument('--showspectrum-stop', type=int, default=20000,
                         help="Set the upper frequency limit for showspectrum (default=20000).")
     # NEW FLAG
@@ -151,8 +151,8 @@ def main():
     check_mpv_installed()
 
     # Count streams
-    audio_stream_count = get_audio_stream_count(args.file)
-    video_stream_count = get_video_stream_count(args.file)
+    audio_stream_count = get_audio_stream_count(args.input)
+    video_stream_count = get_video_stream_count(args.input)
 
     # If we literally have no streams, bail
     if audio_stream_count == 0 and video_stream_count == 0:
@@ -178,7 +178,7 @@ def main():
         is_video_only = False
 
     mpv_command = generate_mpv_command(
-        file_path=args.file,
+        file_path=args.input,
         audio_stream_count=audio_stream_count,
         is_audio_only=is_audio_only,
         is_video_only=is_video_only,

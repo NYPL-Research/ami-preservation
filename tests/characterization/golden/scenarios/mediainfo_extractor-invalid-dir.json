@@ -1,6 +1,6 @@
 {
   "args": [
-    "-d",
+    "-i",
     "nope",
     "-o",
     "out.csv"

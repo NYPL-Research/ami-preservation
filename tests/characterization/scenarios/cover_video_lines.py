@@ -22,18 +22,18 @@ def _dir(sb: Path):
 
 SCENARIOS = [
     {'name': 'cover_video_lines-file-top-bottom', 'module': 'cover_video_lines', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-t', '8', '-b', '6', '-s']},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-t', '8', '-b', '6', '-s']},
     {'name': 'cover_video_lines-file-top-only', 'module': 'cover_video_lines', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-t', '4', '-s']},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-t', '4', '-s']},
     # No lines requested: filter chain is just yadif.
     {'name': 'cover_video_lines-dir-no-lines', 'module': 'cover_video_lines', 'setup': _dir,
-     'args': lambda sb: ['-d', str(sb / 'in'), '-s']},
+     'args': lambda sb: ['-i', str(sb / 'in'), '-s']},
     # Preview with ffplay (recorded by a stub into ffplay.calls.txt); --save is ignored when previewing.
     {'name': 'cover_video_lines-preview', 'module': 'cover_video_lines', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-b', '6', '-p', '-s']},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-b', '6', '-p', '-s']},
     {'name': 'cover_video_lines-preview-no-lines', 'module': 'cover_video_lines', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-p']},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-p']},
     # Neither --preview nor --save: message only.
     {'name': 'cover_video_lines-no-mode', 'module': 'cover_video_lines', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv'), '-t', '4']},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv'), '-t', '4']},
 ]

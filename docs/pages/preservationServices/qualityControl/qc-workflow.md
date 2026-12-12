@@ -156,7 +156,7 @@ python3 /path/to/ami-preservation/ami-scripts/mediaconch_checker.py -p /path/to/
 ## Extract MediaInfo
   * After manual QC is complete and all assets are approved, run mediainfo_extractor.py
   ```
-  python3 /path/to/ami-preservation/ami_scripts/mediainfo_extractor.py -d /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
+  python3 /path/to/ami-preservation/ami_scripts/mediainfo_extractor.py -i /Volumes/DRIVE-ID -o /path/to/destination/folder/WorkOrderID.csv
   ```
   * For Vendor deliverables, fill out the projectID and workOrderID columns and copy the entire CSV log into the "mediaInfo" tab in the project sheet
    * Update QC status and check Due date in Trello Card; Move the Trello Card to the passed list

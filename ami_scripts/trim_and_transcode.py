@@ -89,7 +89,7 @@ def main():
     parser = argparse.ArgumentParser(
         description="Trim and transcode to ProRes or MP4, with optional HD up-res & pillarbox."
     )
-    parser.add_argument("-f", "--file", required=True,
+    parser.add_argument("-i", "--input", required=True,
                         help="Input media file")
     parser.add_argument("-o", "--output", required=True,
                         help="Output directory")
@@ -110,7 +110,7 @@ def main():
     end_sec   = to_seconds(args.timestamp[1])
 
     transcode_file(
-        input_file=args.file,
+        input_file=args.input,
         output_dir=args.output,
         start_time=start_sec,
         end_time=end_sec,

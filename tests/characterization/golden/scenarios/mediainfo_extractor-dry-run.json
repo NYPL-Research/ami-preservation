@@ -1,6 +1,6 @@
 {
   "args": [
-    "-d",
+    "-i",
     "drive",
     "-o",
     "out.csv",

@@ -66,18 +66,18 @@ def _loose_vendor_nobags(sb: Path):
 
 SCENARIOS = [
     {'name': 'mediainfo_extractor-loose-csv', 'module': 'mediainfo_extractor', 'setup': _loose,
-     'args': lambda sb: ['-d', 'drive', '-o', 'out.csv']},
+     'args': lambda sb: ['-i', 'drive', '-o', 'out.csv']},
     {'name': 'mediainfo_extractor-vendor-bags-csv', 'module': 'mediainfo_extractor', 'setup': _bags,
-     'args': lambda sb: ['-d', 'vendor', '-v', '-o', 'vendor.csv']},
+     'args': lambda sb: ['-i', 'vendor', '-v', '-o', 'vendor.csv']},
     {'name': 'mediainfo_extractor-vendor-no-bags-csv', 'module': 'mediainfo_extractor',
-     'setup': _loose_vendor_nobags, 'args': lambda sb: ['-d', 'vendor', '-v', '-o', 'vendor.csv']},
+     'setup': _loose_vendor_nobags, 'args': lambda sb: ['-i', 'vendor', '-v', '-o', 'vendor.csv']},
     {'name': 'mediainfo_extractor-dry-run', 'module': 'mediainfo_extractor', 'setup': _loose,
-     'args': lambda sb: ['-d', 'drive', '-o', 'out.csv', '--dry-run']},
+     'args': lambda sb: ['-i', 'drive', '-o', 'out.csv', '--dry-run']},
     {'name': 'mediainfo_extractor-no-media', 'module': 'mediainfo_extractor',
-     'setup': lambda sb: (sb / 'empty').mkdir(), 'args': lambda sb: ['-d', 'empty', '-o', 'out.csv']},
+     'setup': lambda sb: (sb / 'empty').mkdir(), 'args': lambda sb: ['-i', 'empty', '-o', 'out.csv']},
     {'name': 'mediainfo_extractor-invalid-dir', 'module': 'mediainfo_extractor', 'setup': lambda sb: None,
-     'args': lambda sb: ['-d', 'nope', '-o', 'out.csv']},
+     'args': lambda sb: ['-i', 'nope', '-o', 'out.csv']},
     # -f/--file is accepted but unused: with no -d the script crashes on Path(None)
-    {'name': 'mediainfo_extractor-file-flag-only', 'module': 'mediainfo_extractor', 'setup': _loose,
-     'args': lambda sb: ['-f', 'drive/MDR000123/PreservationMasters/myd_123456_v01_pm.mkv', '-o', 'out.csv']},
+    {'name': 'mediainfo_extractor-file-path-input', 'module': 'mediainfo_extractor', 'setup': _loose,
+     'args': lambda sb: ['-i', 'drive/MDR000123/PreservationMasters/myd_123456_v01_pm.mkv', '-o', 'out.csv']},
 ]

@@ -47,7 +47,7 @@ def _dir(sb: Path):
 
 
 def _f(name, *extra):
-    return lambda sb: ['-f', str(sb / 'in' / name), *extra]
+    return lambda sb: ['-i', str(sb / 'in' / name), *extra]
 
 
 DISABLED_SCENARIOS = [
@@ -68,12 +68,12 @@ DISABLED_SCENARIOS = [
      'args': _f('myd_567890_v01_sc.mp4', '--asset'), 'timeout': 900},
     # Directory mode: MP4 + MOV processed in sorted order, MKV ignored.
     {'name': 'prepend_title_cards-directory', 'module': 'prepend_title_cards', 'setup': _dir,
-     'args': lambda sb: ['-d', str(sb / 'in')]},
+     'args': lambda sb: ['-i', str(sb / 'in')]},
 ]
 
 SCENARIOS = [
     {'name': 'prepend_title_cards-empty-directory', 'module': 'prepend_title_cards',
-     'setup': lambda sb: (sb / 'in').mkdir(), 'args': lambda sb: ['-d', str(sb / 'in')]},
+     'setup': lambda sb: (sb / 'in').mkdir(), 'args': lambda sb: ['-i', str(sb / 'in')]},
     {'name': 'prepend_title_cards-no-args', 'module': 'prepend_title_cards', 'setup': lambda sb: None,
      'args': lambda sb: []},
 ]

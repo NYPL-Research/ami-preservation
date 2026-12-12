@@ -134,14 +134,9 @@ def create_argument_parser() -> argparse.ArgumentParser:
         description="Extract MediaInfo from video and audio files"
     )
     parser.add_argument(
-        "-d", "--directory",
+        "-i", "--input",
         help="Path to folder containing media files",
-        required=False
-    )
-    parser.add_argument(
-        "-f", "--file", 
-        help="Path to individual media file",
-        required=False
+        required=True
     )
     parser.add_argument(
         "-o", "--output",
@@ -690,7 +685,7 @@ class MediaInfoExtractor:
     def run(self, args: argparse.Namespace) -> None:
         """Main execution method."""
         # Validate input directory
-        top_directory = Path(args.directory)
+        top_directory = Path(args.input)
         if not top_directory.is_dir():
             logging.error('Invalid directory path')
             return

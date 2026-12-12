@@ -1,6 +1,6 @@
 {
   "args": [
-    "-f",
+    "-i",
     "<SANDBOX>/in/mao_234567_v01_mz.mov",
     "-a"
   ],

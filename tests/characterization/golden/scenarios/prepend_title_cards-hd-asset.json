@@ -1,6 +1,6 @@
 {
   "args": [
-    "-f",
+    "-i",
     "<SANDBOX>/in/myd_567890_v01_sc.mp4",
     "--asset"
   ],

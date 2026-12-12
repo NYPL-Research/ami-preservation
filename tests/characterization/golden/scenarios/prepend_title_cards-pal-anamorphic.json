@@ -1,6 +1,6 @@
 {
   "args": [
-    "-f",
+    "-i",
     "<SANDBOX>/in/xyz_456789_v01_mz.mov"
   ],
   "commands": [

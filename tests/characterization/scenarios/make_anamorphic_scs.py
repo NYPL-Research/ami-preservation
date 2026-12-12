@@ -20,10 +20,10 @@ def _dir(sb: Path):
 
 SCENARIOS = [
     {'name': 'make_anamorphic_scs-file', 'module': 'make_anamorphic_scs', 'setup': _one,
-     'args': lambda sb: ['-f', str(sb / 'in' / f'{PM}.mkv')]},
+     'args': lambda sb: ['-i', str(sb / 'in' / f'{PM}.mkv')]},
     # Directory: only .mkv files processed; output to -o directory.
     {'name': 'make_anamorphic_scs-dir-outdir', 'module': 'make_anamorphic_scs', 'setup': _dir,
-     'args': lambda sb: ['-d', str(sb / 'in'), '-o', str(sb / 'out')]},
+     'args': lambda sb: ['-i', str(sb / 'in'), '-o', str(sb / 'out')]},
     {'name': 'make_anamorphic_scs-no-input', 'module': 'make_anamorphic_scs', 'setup': lambda sb: None,
      'args': lambda sb: []},
 ]

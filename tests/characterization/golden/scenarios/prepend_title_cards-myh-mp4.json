@@ -1,6 +1,6 @@
 {
   "args": [
-    "-f",
+    "-i",
     "<SANDBOX>/in/myh_123456_v01_sc.mp4"
   ],
   "commands": [

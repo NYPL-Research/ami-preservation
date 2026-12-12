@@ -288,7 +288,7 @@ This script performs the following steps:
 
 This script allows users to cover specified numbers of lines at the top or bottom of a video with a black bar using FFmpeg. The script can either preview the changes in real time using FFplay or save the processed video to a file.
 
-```python3 cover_video_lines.py [-d <directory_path> | -f <video_file>] [-t <top_lines>] [-b <bottom_lines>] [-p] [-s]```
+```python3 cover_video_lines.py -i <video_file_or_directory> [-t <top_lines>] [-b <bottom_lines>] [-p] [-s]```
 
 Script Functionality:
 
@@ -669,7 +669,7 @@ This script performs the following steps:
 ### make_anamorphic_scs.py
 This script processes MKV videos to create anamorphic service copies using FFmpeg. The script can handle a single MKV file or all MKV files in a specified directory, outputting the processed files in a specified directory or the same directory as the input files.
 
-```python3 make_anamorphic_scs.py [-f <input_file>] [-d <input_directory>] [-o <output_directory>]```
+```python3 make_anamorphic_scs.py -i <mkv_file_or_directory> [-o <output_directory>]```
 
 This script performs the following steps:
 1. Uses argparse to handle command-line options for specifying a single input file or a directory of files to process and an optional output directory.
@@ -714,20 +714,19 @@ Key Features:
 
 ### mediainfo_extractor.py
 
-This script extracts MediaInfo from a collection of video or audio files in a specified directory or a single file and saves the extracted data to a CSV file. It also supports processing BagIt packages with sidecar JSON metadata.
+This script extracts MediaInfo from a collection of video or audio files in a specified directory and saves the extracted data to a CSV file. It also supports processing BagIt packages with sidecar JSON metadata.
 
-```python3 mediainfo_extractor.py [-d /path/to/media/directory] [-f /path/to/media/file] -o /path/to/output/csv [-v]```
+```python3 mediainfo_extractor.py -i /path/to/media/directory -o /path/to/output/csv [-v] [--dry-run]```
 
 Options:
 
-* -d, --directory: Path to the directory containing media files. This can include BagIt packages if the -v flag is used.
-* -f, --file: Path to a single media file.
+* -i, --input: Path to the directory containing media files. This can include BagIt packages if the -v flag is used.
 * -o, --output: Path to save the output CSV file. This is a required argument.
 * -v, --vendor: Optional. Process files as BagIt packages with sidecar JSON metadata.
 
 This script performs the following steps:
 
-1. Parse the input arguments to obtain the directory, file, and output paths.
+1. Parse the input arguments to obtain the directory and output paths.
 2. Determine the media files to examine based on the input directory or file.
 3. For each media file, retrieve its MediaInfo using the pymediainfo library.
 4. Extract the relevant track information from the MediaInfo.
@@ -780,12 +779,11 @@ This script performs the following steps:
 
 This script automates the process of prepending title cards to video or audio files. It selects title cards based on predefined criteria related to the file's content and, if specified, appends asset IDs and timecodes directly to the media file.
 
-```python3 prepend_title_cards.py [-f FILE] [-d DIRECTORY] [-a]```
+```python3 prepend_title_cards.py -i <video_file_or_directory> [-a]```
 
 Arguments:
 
-* -f, --file: Path to a single video or audio file.
-* -d, --directory: Path to a directory containing multiple media files.
+* -i, --input: A single video file, or a directory of MP4/MOV files.
 * -a, --asset: Extract and add asset ID from the filename, along with a timecode overlay to the final video.
 
 This script performs the following steps:
@@ -800,7 +798,7 @@ This script performs the following steps:
 
 This script is designed to provide a detailed audio and video visualization for media files using MPV and FFmpeg filters. It supports both video and audio files, and offers customizable spectrum visualizations. The script automatically detects the number of audio and video streams in the media file, configures appropriate visualizations, and processes the file for quality control (QC) review.
 
-```python3 qc_scope_visualizer.py -f <media_file> --showspectrum-stop <upper_frequency_limit>```
+```python3 qc_scope_visualizer.py -i <media_file> --showspectrum-stop <upper_frequency_limit>```
 
 This script performs the following steps:
 
@@ -969,7 +967,7 @@ Key Functionalities:
 
 This script facilitates the trimming and transcoding of media files. Users can specify start and end times for the desired output, along with input and output files. The script leverages ffmpeg to perform these tasks efficiently.
 
-```python3 trim_and_transcode.py -f <input_file> -o <output_directory> -t <start_time> <end_time>```
+```python3 trim_and_transcode.py -i <input_file> -o <output_directory> -t <start_time> <end_time>```
 
 This script performs the following steps:
 

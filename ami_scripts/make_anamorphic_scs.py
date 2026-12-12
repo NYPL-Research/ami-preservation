@@ -34,21 +34,20 @@ def process_video(input_file, output_dir):
 def main():
     # Setup argument parser
     parser = argparse.ArgumentParser(description="Process MKV videos to anamorphic service copies.")
-    parser.add_argument('-f', '--file', type=str, help="Single MKV file to process.")
-    parser.add_argument('-d', '--directory', type=str, help="Directory containing MKV files to process.")
+    parser.add_argument('-i', '--input', type=str, help="An MKV file, or a directory of MKV files.")
     parser.add_argument('-o', '--output', type=str, help="Optional output directory for the processed files.")
 
     args = parser.parse_args()
 
     # Check the input options
-    if args.file:
-        process_video(args.file, args.output)
-    elif args.directory:
+    if args.input and os.path.isdir(args.input):
         # Process each MKV file in the directory
-        for filename in os.listdir(args.directory):
+        for filename in os.listdir(args.input):
             if filename.endswith('.mkv'):  # Only accept MKV files
-                file_path = os.path.join(args.directory, filename)
+                file_path = os.path.join(args.input, filename)
                 process_video(file_path, args.output)
+    elif args.input:
+        process_video(args.input, args.output)
     else:
         print("No input file or directory specified.")
         parser.print_help()

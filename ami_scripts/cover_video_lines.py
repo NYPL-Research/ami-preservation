@@ -46,9 +46,7 @@ def process_video(input_file, top_lines, bottom_lines, preview, save):
 
 def main():
     parser = argparse.ArgumentParser(description="Cover top or bottom lines of video files with black.")
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("-d", "--directory", help="Directory of video files.")
-    group.add_argument("-f", "--file", help="Path to a single video file.")
+    parser.add_argument("-i", "--input", required=True, help="A video file, or a directory of video files.")
     parser.add_argument("-t", "--top", type=int, default=0, help="Number of lines to cover at the top.")
     parser.add_argument("-b", "--bottom", type=int, default=0, help="Number of lines to cover at the bottom.")
     parser.add_argument("-p", "--preview", action="store_true", help="Preview the result using FFplay.")
@@ -60,10 +58,10 @@ def main():
         print("You must specify either --preview (-p) or --save (-s).")
         return
 
-    if args.directory:
-        video_files = [os.path.join(args.directory, f) for f in os.listdir(args.directory) if f.endswith(('.mp4', '.mov', '.avi', '.mkv'))]
-    elif args.file:
-        video_files = [args.file]
+    if os.path.isdir(args.input):
+        video_files = [os.path.join(args.input, f) for f in os.listdir(args.input) if f.endswith(('.mp4', '.mov', '.avi', '.mkv'))]
+    else:
+        video_files = [args.input]
 
     for video_file in video_files:
         process_video(video_file, args.top, args.bottom, args.preview, args.save)

@@ -239,24 +239,23 @@ def process_video(video_path, asset_flag=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Prepend title card(s) to a video file.")
-    parser.add_argument('-f', '--file', help='Path to the video file.')
-    parser.add_argument('-d', '--directory', help='Path to a directory containing video files.')
+    parser.add_argument('-i', '--input', help='A video file, or a directory of video files.')
     parser.add_argument('-a', '--asset', action='store_true',
                         help='Extract asset ID from the filename and overlay drawtext (asset ID and timecode).')
     args = parser.parse_args()
 
-    if args.file:
-        process_video(args.file, asset_flag=args.asset)
-    elif args.directory:
+    if args.input and os.path.isdir(args.input):
         # Process both MP4 and MOV files.
         video_files = sorted(
-            glob.glob(os.path.join(args.directory, "*.mp4")) +
-            glob.glob(os.path.join(args.directory, "*.mov"))
+            glob.glob(os.path.join(args.input, "*.mp4")) +
+            glob.glob(os.path.join(args.input, "*.mov"))
         )
         if not video_files:
             print("No MP4 or MOV files found in the specified directory.")
         for video_file in video_files:
             process_video(video_file, asset_flag=args.asset)
+    elif args.input:
+        process_video(args.input, asset_flag=args.asset)
     else:
         parser.print_help()
 
