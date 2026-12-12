@@ -555,7 +555,6 @@ iso_transcoder_cat_mkvmerge -i /path/to/isos -o /path/to/ServiceCopies
 | `-f`, `--force-concat` | Join all VOBs from all title sets into a single MP4. |
 
 Notes:
-- Known issue: `-s`/`--split` does not work currently.
 - Images are mounted under `~/iso_mounts`, and that folder is deleted after each image is unmounted.
 - If mounting fails, the summary suggests running with sudo.
 

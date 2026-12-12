@@ -197,9 +197,9 @@ def transcode_vobs(iso_path, output_directory, split, force_concat):
                 output_file = output_directory / f"{iso_basename}f01r{str(disc_count).zfill(2)}_sc.mp4"
                 logging.info(f"Transcoding VOB file {vob_file} to {output_file}")
                 channel_layout = get_channel_layout(vob_file)
-                resolution = get_resolution(tmp_vob_file.name)
+                resolution = get_resolution(vob_file)
 
-                ffmpeg_command = build_ffmpeg_command(tmp_vob_file.name, output_file, channel_layout)
+                ffmpeg_command = build_ffmpeg_command(vob_file, output_file, channel_layout)
 
                 try:
                     subprocess.run(ffmpeg_command, check=True)
