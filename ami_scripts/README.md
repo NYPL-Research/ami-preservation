@@ -751,7 +751,6 @@ classify_audio -i /path/to/PreservationMasters --update
 | `--dev-server` | Use the development server (`FM_DEV_SERVER`) instead of production (`FM_SERVER`). |
 
 Notes:
-- Known issue: `--show-stats` crashes currently.
 - `--update` changes live database records.
 
 ### librosa_trim_loudnorm.py

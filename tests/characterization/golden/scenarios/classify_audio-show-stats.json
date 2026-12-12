@@ -58,10 +58,10 @@
       "cwd": "<SANDBOX>"
     }
   ],
-  "exit_code": 1,
+  "exit_code": 0,
   "files_deleted": [],
   "files_written": {},
   "module": "classify_audio",
-  "stderr": "Database IP not set in environment variables.\nContinuing in offline mode (Analysis Only).\nFound 1 file(s) to process.\n\n[1/1] myd_999999_v01f01_pm.wav\n  Result: mono\n  Total Audio Tracks: 2\n  ⚠️  Ch1/Ch2 Pair Analysis: corr=1.000\n  Channel Stats (dBFS):\nTraceback (most recent call last):\n  File \"ami_scripts/classify_audio.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/classify_audio.py\", line <N>, in main\n    logger.info(f\"    Ch{ch}: RMS={s.get('rms', -inf):.1f}  Peak={s.get('peak', -inf):.1f}\")\nNameError: name 'inf' is not defined. Did you mean: 'int'?\n",
+  "stderr": "Database IP not set in environment variables.\nContinuing in offline mode (Analysis Only).\nFound 1 file(s) to process.\n\n[1/1] myd_999999_v01f01_pm.wav\n  Result: mono\n  Total Audio Tracks: 2\n  ⚠️  Ch1/Ch2 Pair Analysis: corr=1.000\n  Channel Stats (dBFS):\n    Ch1: RMS=-21.1  Peak=-18.1\n    Ch2: RMS=-21.1  Peak=-18.1\n----------------------------------------------------------------------\n\n======================================================================\nBATCH ANALYSIS COMPLETE\n======================================================================\nTotal Files: 1\n  Exact Matches:      1\n  New Configurations: 0\n  Errors:             0\n----------------------------------------------------------------------\nConfiguration Frequency:\n  [  1] (100.0%)  mono\n",
   "stdout": ""
 }

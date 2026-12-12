@@ -43,7 +43,7 @@ SCENARIOS = [
      'setup': lambda sb: fxa.noisy_tone(sb / 'myd_888888_v01f01_pm.wav', seconds=2, silence_head=1.5,
                                         stereo_mode='stereo'),
      'args': lambda sb: ['-i', str(sb / 'myd_888888_v01f01_pm.wav'), *SMALL, '--debug'], 'env': OFFLINE},
-    {'name': 'classify_audio-show-stats-crash', 'module': M,
+    {'name': 'classify_audio-show-stats', 'module': M,
      'setup': lambda sb: fx.audio(sb / 'myd_999999_v01f01_pm.wav', seconds=1, rate=48000),
      'args': lambda sb: ['-i', str(sb / 'myd_999999_v01f01_pm.wav'), *SMALL, '--show-stats', '--no-ltc'],
      'env': OFFLINE},

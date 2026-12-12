@@ -935,7 +935,7 @@ def main():
             logger.info("  Channel Stats (dBFS):")
             for ch in sorted(data["stats"].keys()):
                 s = data["stats"][ch]
-                logger.info(f"    Ch{ch}: RMS={s.get('rms', -inf):.1f}  Peak={s.get('peak', -inf):.1f}")
+                logger.info(f"    Ch{ch}: RMS={s.get('rms', float('-inf')):.1f}  Peak={s.get('peak', float('-inf')):.1f}")
 
         # DB Update
         if conn or args.update:
