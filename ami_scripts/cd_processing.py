@@ -504,10 +504,8 @@ def process_minidiscs(root: Path, prefix: str, make_edit: bool) -> list[Path]:
     pm_dir = root / "PreservationMasters"
     em_dir = root / "EditMasters"
     processed_dir = root / "Processed"
-    for d in (pm_dir, processed_dir):
-        d.mkdir(exist_ok=True)
-    if make_edit:
-        em_dir.mkdir(exist_ok=True)
+    # Folders are created only once a MiniDisc package is found, so runs without MiniDiscs
+    # (e.g. split mode on a PreservationMasters folder) leave no empty folders behind.
 
     pm_files: list[Path] = []
 
@@ -522,6 +520,8 @@ def process_minidiscs(root: Path, prefix: str, make_edit: bool) -> list[Path]:
             continue
 
         print(f"\nDetected MiniDisc package in {disc_dir.name}")
+        for d in (pm_dir, processed_dir):
+            d.mkdir(exist_ok=True)
 
         # rename CSV like we do for CUE
         if csv_files:
@@ -545,6 +545,7 @@ def process_minidiscs(root: Path, prefix: str, make_edit: bool) -> list[Path]:
 
     # if requested, run two-pass loudnorm Edit Masters using existing create_edit_master
     if make_edit and pm_files:
+        em_dir.mkdir(exist_ok=True)
         print("\nNow creating MiniDisc Edit Masters with loudnorm…")
         for pm in pm_files:
             create_edit_master(pm, em_dir)

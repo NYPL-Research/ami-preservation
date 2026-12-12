@@ -871,7 +871,6 @@ cd_processing -i /path/to/PreservationMasters -s
 Notes:
 - After a disc is processed, its original folder is moved into a `Processed` folder inside the input folder.
 - Folders whose names are not six-digit IDs are skipped.
-- `PreservationMasters` and `Processed` folders are created inside the input folder in both modes, including split mode.
 
 ## Bags, JSON metadata, and quality control
 
