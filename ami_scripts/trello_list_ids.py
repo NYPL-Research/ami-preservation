@@ -3,18 +3,23 @@
 import os
 import requests
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import trello
+
 def fetch_trello_lists_and_members(board_id):
     # Fetch API key and token from environment variables
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
+    api_key, token = trello.credentials()
 
     if not api_key or not token:
         print("API key or token is not set.")
         return
 
     # URL to fetch all lists on a board
-    list_url = f"https://api.trello.com/1/boards/{board_id}/lists"
-    member_url = f"https://api.trello.com/1/boards/{board_id}/members"
+    list_url = f"{trello.API_ROOT}/boards/{board_id}/lists"
+    member_url = f"{trello.API_ROOT}/boards/{board_id}/members"
 
     # Parameters including the API key and token
     params = {

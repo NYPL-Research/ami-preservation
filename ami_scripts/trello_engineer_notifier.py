@@ -4,6 +4,12 @@ import os
 import argparse
 import requests
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import trello
+
 # Set up the argument parser
 parser = argparse.ArgumentParser(description="Move a Trello card to an engineer's specific list and notify them")
 parser.add_argument('-c', '--card', required=True, help='Card ID to be moved')
@@ -29,9 +35,8 @@ def get_list_id(engineer_name):
     return list_id
 
 def get_card_id_by_name(board_id, card_name):
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
-    url = f"https://api.trello.com/1/boards/{board_id}/cards?key={api_key}&token={token}"
+    api_key, token = trello.credentials()
+    url = f"{trello.API_ROOT}/boards/{board_id}/cards?key={api_key}&token={token}"
     response = requests.get(url)
     if response.status_code != 200:
         print(f"Failed to fetch cards, status code: {response.status_code}")
@@ -49,9 +54,8 @@ def get_card_id_by_name(board_id, card_name):
 
 def move_card(card_id, list_id, position='bottom'):
     """Move the specified card to the given list ID and set its position."""
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
-    url = f"https://api.trello.com/1/cards/{card_id}"
+    api_key, token = trello.credentials()
+    url = f"{trello.API_ROOT}/cards/{card_id}"
     params = {
         'key': api_key,
         'token': token,
@@ -84,9 +88,8 @@ def assign_member(card_id, engineer_name):
         print(f"No Trello username found for {engineer_name}")
         return None
 
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
-    url = f"https://api.trello.com/1/cards/{card_id}/actions/comments"
+    api_key, token = trello.credentials()
+    url = f"{trello.API_ROOT}/cards/{card_id}/actions/comments"
     comment_text = f"@{member_username} you have been assigned to this card."
     query = {
         'key': api_key,
@@ -115,9 +118,8 @@ def assign_member_to_card(card_id, engineer_name):
         print(f"No member ID found for {engineer_name}")  
         return False  
 
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
-    url = f"https://api.trello.com/1/cards/{card_id}/idMembers"
+    api_key, token = trello.credentials()
+    url = f"{trello.API_ROOT}/cards/{card_id}/idMembers"
     payload = {
         'key': api_key,
         'token': token,

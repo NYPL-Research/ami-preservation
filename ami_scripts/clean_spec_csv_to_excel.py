@@ -8,6 +8,12 @@ import pandas as pd
 import re
 import chardet
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import trello
+
 
 def get_args():
     parser = argparse.ArgumentParser(description='Prep SPEC CSV for Import into AMIDB')
@@ -212,8 +218,7 @@ def get_box_barcode(row, df):
     return barcode_value
 
 def categorize_and_create_trello_cards(df, single_card=False):
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
+    api_key, token = trello.credentials()
     list_ids = {
         'Audio': os.getenv('TRELLO_AUDIO_LIST_ID'),
         'Video': os.getenv('TRELLO_VIDEO_LIST_ID'),
@@ -272,7 +277,7 @@ def categorize_and_create_trello_cards(df, single_card=False):
         most_represented_category = max(category_counts, key=category_counts.get)
         card_name = work_order_id
         card_desc = f"**Total media objects:** {sum(total_formats.values())}\n{generate_description(total_formats, all_titles)}"
-        create_card(api_key, token, list_ids[most_represented_category], card_name, card_desc)
+        trello.create_card(api_key, token, list_ids[most_represented_category], card_name, card_desc)
     else:
         # Loop for individual cards adjusted to use 'category' correctly
         for barcode, details in box_details.items():
@@ -280,7 +285,7 @@ def categorize_and_create_trello_cards(df, single_card=False):
             card_desc = generate_description(details['formats'], details['titles'])
             # Check if category is set and exists in list_ids
             if details['category'] in list_ids:
-                create_card(api_key, token, list_ids[details['category']], card_name, card_desc)
+                trello.create_card(api_key, token, list_ids[details['category']], card_name, card_desc)
 
     # Initialize a dictionary to track barcodes per category
     barcodes_per_category = {'Audio': set(), 'Video': set(), 'Film': set()}
@@ -294,21 +299,6 @@ def categorize_and_create_trello_cards(df, single_card=False):
     for category, barcodes in barcodes_per_category.items():
         print(f"{len(barcodes)} {category} Barcodes: {', '.join(str(barcode) for barcode in barcodes)}")
 
-def create_card(api_key, token, list_id, card_name, card_desc=""):
-    """Create a card in a specified Trello list"""
-    url = "https://api.trello.com/1/cards"
-    query = {
-        'key': api_key,
-        'token': token,
-        'idList': list_id,
-        'name': card_name,
-        'desc': card_desc
-    }
-    response = requests.post(url, params=query)
-    if response.status_code == 200:
-        print(f"Card '{card_name}' created successfully!")
-    else:
-        print(f"Failed to create card. Status code: {response.status_code}, Response: {response.text}")
 
 def cleanup_csv(args):
     if args.source:

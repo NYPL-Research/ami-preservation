@@ -3,13 +3,18 @@
 import os
 import requests
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import trello
+
 
 def move_cards(source_list_id, target_list_id):
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
+    api_key, token = trello.credentials()
     
     # Get the correct target board ID from the target list
-    url_get_list = f"https://api.trello.com/1/lists/{target_list_id}?key={api_key}&token={token}"
+    url_get_list = f"{trello.API_ROOT}/lists/{target_list_id}?key={api_key}&token={token}"
     list_response = requests.get(url_get_list)
     if list_response.status_code == 200:
         list_details = list_response.json()
@@ -19,7 +24,7 @@ def move_cards(source_list_id, target_list_id):
         print(f"Failed to fetch target list details: {list_response.text}")
         return
 
-    url_get_cards = f"https://api.trello.com/1/lists/{source_list_id}/cards?key={api_key}&token={token}"
+    url_get_cards = f"{trello.API_ROOT}/lists/{source_list_id}/cards?key={api_key}&token={token}"
     cards_response = requests.get(url_get_cards)
     if cards_response.status_code != 200:
         print("Failed to fetch cards:", cards_response.status_code, cards_response.text)
@@ -29,7 +34,7 @@ def move_cards(source_list_id, target_list_id):
     print(f"Moving {len(cards)} cards from the source list to the target list.")
 
     for card in cards:
-        url_move_card = f"https://api.trello.com/1/cards/{card['id']}"
+        url_move_card = f"{trello.API_ROOT}/cards/{card['id']}"
         params = {
             'key': api_key,
             'token': token,

@@ -6,6 +6,12 @@ import requests
 import csv
 from datetime import datetime
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import trello
+
 # --- CONFIGURATION ---
 # Set this to False if you want to see projects that are 100% in QC
 HIDE_COMPLETED = True 
@@ -30,8 +36,7 @@ def get_trello_data(url, api_key, token):
     return response.json()
 
 def main():
-    api_key = os.getenv('TRELLO_API_KEY')
-    token = os.getenv('TRELLO_TOKEN')
+    api_key, token = trello.credentials()
     prod_board_id = os.getenv('NYPL_MPL_BOARD_ID')
     qc_board_id = os.getenv('MPS_QUALITY_CONTROL_BOARD_ID')
 
@@ -42,15 +47,15 @@ def main():
     print("Fetching Board Data... this takes a few seconds.\n")
 
     # Fetch Lists mapping
-    prod_lists_data = get_trello_data(f"https://api.trello.com/1/boards/{prod_board_id}/lists", api_key, token)
-    qc_lists_data = get_trello_data(f"https://api.trello.com/1/boards/{qc_board_id}/lists", api_key, token)
+    prod_lists_data = get_trello_data(f"{trello.API_ROOT}/boards/{prod_board_id}/lists", api_key, token)
+    qc_lists_data = get_trello_data(f"{trello.API_ROOT}/boards/{qc_board_id}/lists", api_key, token)
     
     prod_lists = {lst['id']: lst['name'] for lst in prod_lists_data} if prod_lists_data else {}
     qc_lists = {lst['id']: lst['name'] for lst in qc_lists_data} if qc_lists_data else {}
 
     # Fetch all Cards
-    prod_cards = get_trello_data(f"https://api.trello.com/1/boards/{prod_board_id}/cards", api_key, token)
-    qc_cards = get_trello_data(f"https://api.trello.com/1/boards/{qc_board_id}/cards", api_key, token)
+    prod_cards = get_trello_data(f"{trello.API_ROOT}/boards/{prod_board_id}/cards", api_key, token)
+    qc_cards = get_trello_data(f"{trello.API_ROOT}/boards/{qc_board_id}/cards", api_key, token)
 
     report_data = {}
     total_projects = 0
