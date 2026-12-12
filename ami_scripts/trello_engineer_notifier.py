@@ -12,7 +12,7 @@ from ami_scripts.common import trello
 
 # Set up the argument parser
 parser = argparse.ArgumentParser(description="Move a Trello card to an engineer's specific list and notify them")
-parser.add_argument('-c', '--card', required=True, help='Card ID to be moved')
+parser.add_argument('-c', '--card', required=True, help='Name of the card to move (matched without regard to case)')
 parser.add_argument('-e', '--engineer', required=True, help='Engineer name to determine the list the card will be moved to')
 args = parser.parse_args()
 
@@ -154,7 +154,7 @@ def main():
         if result and 'id' in result:
             print(f"Card successfully moved to {args.engineer}'s list.")
             notification_result = assign_member(card_id, args.engineer)
-            if 'id' in notification_result:
+            if notification_result and 'id' in notification_result:
                 print("Engineer notified successfully.")
                 member_assignment_result = assign_member_to_card(card_id, args.engineer)
                 if member_assignment_result:

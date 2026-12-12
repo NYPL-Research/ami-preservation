@@ -56,6 +56,10 @@ def main():
     # Fetch all Cards
     prod_cards = get_trello_data(f"{trello.API_ROOT}/boards/{prod_board_id}/cards", api_key, token)
     qc_cards = get_trello_data(f"{trello.API_ROOT}/boards/{qc_board_id}/cards", api_key, token)
+    if prod_cards is None or qc_cards is None:
+        # A report missing one board's cards would understate every MDR, so stop instead.
+        print(f"{Color.RED}Could not fetch cards from Trello (see error above); no report produced.{Color.END}")
+        raise SystemExit(1)
 
     report_data = {}
     total_projects = 0

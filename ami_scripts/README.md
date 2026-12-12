@@ -1693,12 +1693,12 @@ trello_engineer_notifier -c "MDR1234 Box 5" -e smith
 
 | Option | What it does |
 |---|---|
-| `-c`, `--card` | **Required.** The card to move. Despite the help text ("Card ID"), this is the card's name, matched exactly but ignoring upper/lower case. |
+| `-c`, `--card` | **Required.** The name of the card to move, matched exactly but ignoring upper/lower case. |
 | `-e`, `--engineer` | **Required.** Engineer name, used to look up their list, username and member ID. |
 
 Notes:
 - This moves and comments on live Trello cards immediately.
-- If the comment step fails after the card has moved, the script stops with an error and the engineer is not added to the card.
+- If the comment step fails after the card has moved, the script prints "Failed to notify the engineer." and does not add them as a member; the card stays on their list.
 
 ### trello_list_ids.py
 
