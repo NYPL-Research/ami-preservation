@@ -8,6 +8,12 @@ import argparse
 from pathlib import Path
 from collections import namedtuple
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 # ── Configuration ───────────────────────────────────────────────────────────────
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 
@@ -15,7 +21,7 @@ VIDEO_EXTS = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
 AUDIO_EXTS = {'.wav', '.flac'}
 ALL_EXTS   = VIDEO_EXTS | AUDIO_EXTS
 
-JDBC_JAR   = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+JDBC_JAR   = filemaker.jdbc_jar_path()
 
 # ── Helpers ────────────────────────────────────────────────────────────────────
 def connect_to_database(dev: bool):
@@ -29,14 +35,8 @@ def connect_to_database(dev: bool):
         logging.error("Missing one of FM_SERVER/FM_DEV_SERVER, AMI_DATABASE, AMI_DATABASE_USERNAME, or AMI_DATABASE_PASSWORD in env.")
         sys.exit(1)
 
-    url = f'jdbc:filemaker://{server}/{db}'
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            url,
-            [user, pw],
-            JDBC_JAR
-        )
+        conn = filemaker.connect(server, db, user, pw, JDBC_JAR)
         logging.info(f"Connected to {'DEV' if dev else 'PROD'} FileMaker at {server}")
         return conn
     except Exception as e:

@@ -8,6 +8,12 @@ import argparse
 from collections import defaultdict
 import re
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 # Configure logging
 logging.basicConfig(level=logging.INFO, format='%(message)s')
 logger = logging.getLogger(__name__)
@@ -43,17 +49,12 @@ else:
 database_name = os.getenv('AMI_DATABASE')
 username = os.getenv('AMI_DATABASE_USERNAME')
 password = os.getenv('AMI_DATABASE_PASSWORD')
-jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+jdbc_path = filemaker.jdbc_jar_path()
 
 # Connect to the database
 def connect_to_database():
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            f'jdbc:filemaker://{server_ip}/{database_name}',
-            [username, password],
-            jdbc_path
-        )
+        conn = filemaker.connect(server_ip, database_name, username, password, jdbc_path)
         logging.info("Connected to the database.")
         return conn
     except Exception as e:

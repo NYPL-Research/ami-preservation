@@ -4,6 +4,12 @@ import argparse
 import jaydebeapi
 import os
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 def get_args():
     parser = argparse.ArgumentParser(description='Test JDBC connection to FileMaker Server')
     parser.add_argument('--use-dev', action='store_true',
@@ -23,20 +29,15 @@ def test_jdbc_connection(use_dev=False):
     print(f"Database Name: {database_name}")
     print(f"Username: {username}")
     print(f"Password: {'<hidden>' if password else 'None'}")
-    print(f"JDBC Path: {os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')}")
+    print(f"JDBC Path: {filemaker.jdbc_jar_path()}")
 
     # Dynamically set the JDBC path
-    jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+    jdbc_path = filemaker.jdbc_jar_path()
 
     conn = None
 
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            f'jdbc:filemaker://{server_ip}/{database_name}',
-            [username, password],
-            jdbc_path
-        )
+        conn = filemaker.connect(server_ip, database_name, username, password, jdbc_path)
         print(f"Connection to {'development' if use_dev else 'production'} server successful!")
 
     except Exception as e:

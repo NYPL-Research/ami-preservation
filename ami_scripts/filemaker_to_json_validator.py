@@ -18,6 +18,12 @@ import subprocess
 import shutil
 from collections import Counter
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 
 # =============================================================================
 # CONFIGURATION AND CONSTANTS
@@ -52,7 +58,7 @@ class Config:
             config_values[attr] = value
         
         # Default JDBC path
-        jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+        jdbc_path = filemaker.jdbc_jar_path()
         config_values['jdbc_path'] = jdbc_path
         
         return cls(**config_values)
@@ -239,14 +245,8 @@ class FileMakerClient:
         
     def connect(self) -> bool:
         """Establish database connection."""
-        url = f'jdbc:filemaker://{self.config.server_ip}/{self.config.database_name}'
         try:
-            self.connection = jaydebeapi.connect(
-                'com.filemaker.jdbc.Driver', 
-                url,
-                [self.config.username, self.config.password],
-                self.config.jdbc_path
-            )
+            self.connection = filemaker.connect(self.config.server_ip, self.config.database_name, self.config.username, self.config.password, self.config.jdbc_path)
             logging.info(f"Connected to FileMaker at {self.config.server_ip}")
             return True
         except Exception as e:

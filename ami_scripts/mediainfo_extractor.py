@@ -22,6 +22,12 @@ from typing import Dict, List, Optional, Set, Tuple, Union
 import jaydebeapi
 from pymediainfo import MediaInfo
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 
 # Configuration constants
 VIDEO_EXTENSIONS: Set[str] = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
@@ -478,7 +484,7 @@ class DatabaseManager:
         self.database_name = os.getenv('AMI_DATABASE') 
         self.username = os.getenv('AMI_DATABASE_USERNAME')
         self.password = os.getenv('AMI_DATABASE_PASSWORD')
-        self.jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+        self.jdbc_path = filemaker.jdbc_jar_path()
 
     def filter_for_jdbc(self, record: Dict, is_vendor: bool = False) -> Dict:
         """Filter record to include only JDBC-compatible fields."""
@@ -492,12 +498,7 @@ class DatabaseManager:
 
     def connect(self):
         """Establish database connection."""
-        return jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            f'jdbc:filemaker://{self.server_ip}/{self.database_name}',
-            [self.username, self.password],
-            self.jdbc_path
-        )
+        return filemaker.connect(self.server_ip, self.database_name, self.username, self.password, self.jdbc_path)
 
     def insert_records(self, conn, insert_data: List[Dict], table_name: str = "tbl_techinfo") -> None:
         """Insert records into the database."""

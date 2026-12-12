@@ -9,6 +9,12 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.colors import ListedColormap
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 def fetch_data_from_jdbc(use_dev=False):
     # Load environment variables for the appropriate server
     server_ip = os.getenv('FM_DEV_SERVER') if use_dev else os.getenv('FM_SERVER')
@@ -17,18 +23,13 @@ def fetch_data_from_jdbc(use_dev=False):
     password = os.getenv('FM_DATABASE_PASSWORD')
 
     # Dynamically set the JDBC path
-    jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+    jdbc_path = filemaker.jdbc_jar_path()
 
     conn = None
     df = pd.DataFrame()
 
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            f'jdbc:filemaker://{server_ip}/{database_name}',
-            [username, password],
-            jdbc_path
-        )
+        conn = filemaker.connect(server_ip, database_name, username, password, jdbc_path)
         print(f"Connection to {'Dev' if use_dev else 'Prod'} database successful!")
         print("Now Fetching Data (Expect ~10 minutes)")
 

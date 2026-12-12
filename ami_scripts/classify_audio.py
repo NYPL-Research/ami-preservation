@@ -36,6 +36,12 @@ from collections import Counter
 
 import numpy as np
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 # -------------------------
 # Configuration
 # -------------------------
@@ -49,7 +55,7 @@ DB_DEV_IP = os.getenv('FM_DEV_SERVER')
 DB_NAME = os.getenv('AMI_DATABASE')
 DB_USER = os.getenv('AMI_DATABASE_USERNAME')
 DB_PASS = os.getenv('AMI_DATABASE_PASSWORD')
-JDBC_PATH = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+JDBC_PATH = filemaker.jdbc_jar_path()
 
 SILENCE_THRESH_DB = -60.0
 
@@ -787,14 +793,8 @@ def connect_to_database(use_dev=False):
         logger.error("Database IP not set in environment variables.")
         return None
     
-    url = f'jdbc:filemaker://{target_ip}/{DB_NAME}'
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            url,
-            [DB_USER, DB_PASS],
-            JDBC_PATH
-        )
+        conn = filemaker.connect(target_ip, DB_NAME, DB_USER, DB_PASS, JDBC_PATH)
         logger.info(f"Connected to FileMaker at {target_ip}")
         return conn
     except Exception as e:

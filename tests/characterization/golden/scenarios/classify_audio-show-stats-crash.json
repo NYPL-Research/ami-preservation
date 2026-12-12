@@ -62,6 +62,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "classify_audio",
-  "stderr": "Database IP not set in environment variables.\nContinuing in offline mode (Analysis Only).\nFound 1 file(s) to process.\n\n[1/1] myd_999999_v01f01_pm.wav\n  Result: mono\n  Total Audio Tracks: 2\n  ⚠️  Ch1/Ch2 Pair Analysis: corr=1.000\n  Channel Stats (dBFS):\nTraceback (most recent call last):\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_module_as_main\n    return _run_code(code, main_globals, None,\n  File \"<PYTHON>/lib/python3.10/runpy.py\", line <N>, in _run_code\n    exec(code, run_globals)\n  File \"ami_scripts/classify_audio.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/classify_audio.py\", line <N>, in main\n    logger.info(f\"    Ch{ch}: RMS={s.get('rms', -inf):.1f}  Peak={s.get('peak', -inf):.1f}\")\nNameError: name 'inf' is not defined. Did you mean: 'int'?\n",
+  "stderr": "Database IP not set in environment variables.\nContinuing in offline mode (Analysis Only).\nFound 1 file(s) to process.\n\n[1/1] myd_999999_v01f01_pm.wav\n  Result: mono\n  Total Audio Tracks: 2\n  ⚠️  Ch1/Ch2 Pair Analysis: corr=1.000\n  Channel Stats (dBFS):\nTraceback (most recent call last):\n  File \"ami_scripts/classify_audio.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/classify_audio.py\", line <N>, in main\n    logger.info(f\"    Ch{ch}: RMS={s.get('rms', -inf):.1f}  Peak={s.get('peak', -inf):.1f}\")\nNameError: name 'inf' is not defined. Did you mean: 'int'?\n",
   "stdout": ""
 }

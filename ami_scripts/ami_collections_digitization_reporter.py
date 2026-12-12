@@ -12,6 +12,12 @@ import re
 import itertools
 import seaborn as sns  # NEW: Import seaborn for the new chart
 
+if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make ami_scripts importable
+    import sys
+    from pathlib import Path as _Path
+    sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+from ami_scripts.common import filemaker
+
 
 def fetch_data_from_jdbc():
     # Load environment variables
@@ -21,18 +27,13 @@ def fetch_data_from_jdbc():
     password = os.getenv('AMI_DATABASE_PASSWORD')
 
     # Dynamically set the JDBC path
-    jdbc_path = os.path.expanduser('~/Desktop/ami-preservation/ami_scripts/jdbc/fmjdbc.jar')
+    jdbc_path = filemaker.jdbc_jar_path()
 
     conn = None
     df = pd.DataFrame()
 
     try:
-        conn = jaydebeapi.connect(
-            'com.filemaker.jdbc.Driver',
-            f'jdbc:filemaker://{server_ip}/{database_name}',
-            [username, password],
-            jdbc_path
-        )
+        conn = filemaker.connect(server_ip, database_name, username, password, jdbc_path)
         print("Connection to AMIDB successful!")
         print("Now Fetching Data (Expect 2-3 minutes)")
 

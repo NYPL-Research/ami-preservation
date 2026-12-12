@@ -226,6 +226,8 @@ def _mask_date_dependent_checksums(manifest: str, bag_dir: Path, norm: Normalize
 
 
 def _strip_tracebacks_of_paths(text: str) -> str:
+    # `python -m` adds two runpy frames to every traceback; running as a file does not.
+    text = re.sub(r'(?m)^  File "[^"]*/runpy\.py", line \d+, in \w+\n(?:    .*\n)?', '', text)
     text = re.sub(r'File "[^"]*/(ami_scripts/[^"]+)", line \d+', r'File "\1", line <N>', text)
     return re.sub(r'File "[^"]*/(lib/python[\d.]+/[^"]+)", line \d+', r'File "<PYTHON>/\1", line <N>', text)
 
