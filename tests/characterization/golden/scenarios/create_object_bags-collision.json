@@ -35,7 +35,7 @@
       "status": "created"
     },
     "batch/Video/123456/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n1778ad2f2c306238f6a752b54f078d78 manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "created"
     }

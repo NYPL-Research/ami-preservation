@@ -80,7 +80,7 @@
       "status": "created"
     },
     "out/myd_123456_v01f01/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nea91ecb78986505a455b57dce321ae1e manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "created"
     }

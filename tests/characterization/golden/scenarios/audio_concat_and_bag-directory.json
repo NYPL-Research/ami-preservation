@@ -108,7 +108,7 @@
       "status": "created"
     },
     "out/myd_111111_v01f01/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nd59d862046c6432882713bcb0e26ea67 manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "created"
     },
@@ -150,7 +150,7 @@
       "status": "created"
     },
     "out/myd_222222_v01f01/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nca72f09e762a4cc6bdfbd917384ef96f manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "created"
     }

@@ -78,7 +78,7 @@
       "status": "changed"
     },
     "bags/123456/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\nf8014bebb18ef3fa050437c1e8397721 manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "changed"
     }

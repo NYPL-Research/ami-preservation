@@ -54,7 +54,7 @@
       "status": "created"
     },
     "batch/Audio/234567/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n6bd935c9266ad04c23ef1670880aec79 manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 139,
       "status": "created"
     },
@@ -125,7 +125,7 @@
       "status": "created"
     },
     "batch/Video/123456/tagmanifest-md5.txt": {
-      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n6fa215e973ec770c550ef85bf856cc94 tags/myd_123456_v01_pm.framemd5\nc2475ca4afe8aea97ac3404fdbe996d1 manifest-md5.txt\n",
+      "content": "9e5ad981e0d29adc278f6a294b8c2aca bagit.txt\n<DATE-DEPENDENT> bag-info.txt\n6fa215e973ec770c550ef85bf856cc94 tags/myd_123456_v01_pm.framemd5\n<DATE-DEPENDENT> manifest-md5.txt\n",
       "size": 204,
       "status": "created"
     },

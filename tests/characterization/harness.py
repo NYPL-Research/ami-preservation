@@ -16,7 +16,8 @@ Normalization makes identical behavior give identical snapshots:
     RAWcooked progress meters, and transfer rates. File contents and command arguments keep
     their real values (durations in a CSV, filter graphs like fps=29.97, "version 2.0").
   * BagIt manifests: the checksum of any listed file whose content contains a date is
-    replaced by <DATE-DEPENDENT>, since that file legitimately changes from day to day.
+    replaced by <DATE-DEPENDENT>, since that file legitimately changes from day to day; so is a
+    tagmanifest's checksum of a manifest that lists such files.
 """
 from __future__ import annotations
 
@@ -219,7 +220,13 @@ def _mask_date_dependent_checksums(manifest: str, bag_dir: Path, norm: Normalize
                 content = target.read_text(errors='strict')
             except (OSError, UnicodeDecodeError):
                 content = None
-            if content is not None and norm.text(content) != norm._paths(content):
+            date_dependent = content is not None and norm.text(content) != norm._paths(content)
+            # A manifest listed in tagmanifest-*.txt is date-dependent if any of its own entries are
+            # (its checksum then changes whenever a dated JSON does, e.g. after midnight UTC).
+            if (content is not None and not date_dependent and re.fullmatch(r'manifest-\w+\.txt', target.name)
+                    and _mask_date_dependent_checksums(content, bag_dir, norm) != content):
+                date_dependent = True
+            if date_dependent:
                 line = line.replace(parts[0], '<DATE-DEPENDENT>', 1)
         out.append(line)
     return '\n'.join(out)
