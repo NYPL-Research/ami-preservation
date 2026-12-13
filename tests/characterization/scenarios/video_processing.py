@@ -51,7 +51,7 @@ SCENARIOS = [
     {'name': 'video_processing-pal-left-16x9', 'module': 'video_processing', 'setup': _pal_left,
      'args': _args('-p', 'left', '--force-16x9')},
     {'name': 'video_processing-auto-pan', 'module': 'video_processing', 'setup': _auto_pan,
-     'args': _args('-p', 'auto')},
+     'args': _args('-p', 'auto'), 'unordered_commands': True},  # ffmpeg | ltcdump: log order varies
     {'name': 'video_processing-hd-mov', 'module': 'video_processing', 'setup': _hd_mov, 'args': _args()},
     {'name': 'video_processing-parts', 'module': 'video_processing', 'setup': _parts, 'args': _args()},
     {'name': 'video_processing-hdv', 'module': 'video_processing', 'setup': _hdv, 'args': _args()},
@@ -63,4 +63,5 @@ SCENARIOS = [
 import fixtures_audio_extra as _fxa
 SCENARIOS.append({'name': 'video_processing-auto-pan-ltc', 'module': 'video_processing',
                   'setup': lambda sb: _fxa.ltc_stereo(sb / 'batch' / f'{PM}.mkv', video=True),
-                  'args': _args('-p', 'auto'), 'timeout': 300})
+                  'args': _args('-p', 'auto'), 'timeout': 300,
+                  'unordered_commands': True})  # ffmpeg | ltcdump start together: log order varies

@@ -90,7 +90,8 @@ SCENARIOS = [
 
 # -p auto: LTC probe of each channel (ffmpeg | ltcdump), then volume analysis; must finish quickly.
 SCENARIOS.append({'name': 'remake_servicecopy_bags-pm-pan-auto', 'module': 'remake_servicecopy_bags',
-                  'setup': _pm_right, 'args': _args('-p', 'auto'), 'timeout': 180})
+                  'setup': _pm_right, 'args': _args('-p', 'auto'), 'timeout': 180,
+                  'unordered_commands': True})  # ffmpeg | ltcdump start together: log order varies
 
 # -p auto on a PM with real LTC on the right channel.
 import fixtures_audio_extra as _fxa
@@ -105,4 +106,5 @@ def _pm_ltc(sb):
 
 
 SCENARIOS.append({'name': 'remake_servicecopy_bags-pm-pan-auto-ltc', 'module': 'remake_servicecopy_bags',
-                  'setup': _pm_ltc, 'args': _args('-p', 'auto'), 'timeout': 300})
+                  'setup': _pm_ltc, 'args': _args('-p', 'auto'), 'timeout': 300,
+                  'unordered_commands': True})  # ffmpeg | ltcdump start together: log order varies

@@ -47,6 +47,9 @@ jobs:
       - name: Install the scripts and their Python dependencies
         run: python -m pip install -c tests/characterization/constraints.txt .
 
+      - name: Unit tests
+        run: for t in tests/unit/test_*.py; do python "$t" || exit 1; done
+
       - name: Help output of every script
         run: python tests/characterization/run.py check --help-only
 

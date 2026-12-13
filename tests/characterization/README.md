@@ -48,6 +48,7 @@ written (.xlsx as cell values, .pdf as page count). The clock is frozen at 2025-
 
 ```bash
 python -m pip install -c tests/characterization/constraints.txt .
+for t in tests/unit/test_*.py; do python "$t"; done            # unit tests (tests/unit/)
 python tests/characterization/run.py check --help-only      # every script's --help
 python tests/characterization/run_inprocess.py check        # service scripts against fakes
 ```

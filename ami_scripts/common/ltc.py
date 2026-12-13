@@ -78,7 +78,9 @@ def score_timecodes(
         good_rev = sum(1 for d in deltas if -max_jump <= d < 0)
         ratio = max(good_fwd, good_rev) / len(deltas)
 
-        if ratio > best_ratio:
+        # On a tie in ratio, prefer the rate under which more timecodes are valid: real 30 fps
+        # LTC also scores 1.0 at 24 fps once frames 24-29 are dropped as "invalid".
+        if ratio > 0 and (ratio, len(valid)) > (best_ratio, len(best_valid_seq)):
             best_ratio = ratio
             best_fps = fps
             best_valid_seq = valid
