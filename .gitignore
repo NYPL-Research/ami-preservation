@@ -4,3 +4,7 @@ docs/_site/
 # Python byte-compiled cache
 __pycache__/
 *.py[cod]
+
+# Python packaging output (pip install .)
+build/
+*.egg-info/
