@@ -616,8 +616,8 @@ class FileProcessor:
 
 def get_info(source_directory: Union[str, Path], metadata_directory: Union[str, Path]) -> None:
     """
-    Count JSON files by object type, validate them via AJV, 
-    and—if any fail—move all JSONs into an InvalidJSON folder.
+    Count JSON files by object type, validate them via AJV,
+    and move any that fail into an InvalidJSON folder (valid ones stay where they are).
     """
     source_dir = Path(source_directory)
     metadata_dir = Path(metadata_directory)
@@ -642,6 +642,7 @@ def get_info(source_directory: Union[str, Path], metadata_directory: Union[str, 
 
     # Validate
     valid_count = invalid_count = 0
+    invalid_files = []
     for json_path in json_files:
         try:
             data = json.loads(json_path.read_text())
@@ -657,6 +658,7 @@ def get_info(source_directory: Union[str, Path], metadata_directory: Union[str, 
                 valid_count += 1
             else:
                 invalid_count += 1
+                invalid_files.append(json_path)
                 logging.error(
                     "Validation failed for %s:\n%s",
                     json_path,
@@ -665,25 +667,23 @@ def get_info(source_directory: Union[str, Path], metadata_directory: Union[str, 
 
         except Exception as e:
             invalid_count += 1
+            invalid_files.append(json_path)
             logging.error("Error validating %s: %s", json_path, e)
 
     logging.info("Validation summary: %d valid, %d invalid", valid_count, invalid_count)
 
-    # If any invalid, move all JSONs into an “InvalidJSON” folder
-    if invalid_count > 0:
+    # Move only the JSONs that failed into an "InvalidJSON" folder
+    if invalid_files:
         invalid_dir = source_dir / 'InvalidJSON'
         invalid_dir.mkdir(parents=True, exist_ok=True)
-        for json_path in json_files:
+        for json_path in invalid_files:
             dest = invalid_dir / json_path.name
             try:
                 shutil.move(str(json_path), str(dest))
                 logging.debug("Moved %s → %s", json_path, dest)
             except Exception as e:
                 logging.error("Failed to move %s to %s: %s", json_path, invalid_dir, e)
-        logging.info(
-            "Moved all JSON files into '%s' due to one or more validation failures",
-            invalid_dir
-        )
+        logging.info("Moved %d invalid JSON file(s) into '%s'", len(invalid_files), invalid_dir)
 
 def get_ajv_command(data, file):
     object_type = data['source']['object']['type']

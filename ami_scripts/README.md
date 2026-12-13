@@ -1234,7 +1234,6 @@ filemaker_to_json_validator -i /path/to/batch -o /path/to/json_output -m /path/t
 
 Notes:
 - The script reads schemas from `<metadata-dir>/versions/2.0/schema`, so `-m` should point to the root of the `ami-metadata` repository.
-- Known issue: when one JSON file is invalid, all JSON files are moved to `InvalidJSON`, including the valid ones.
 
 ### fetch_and_export_fm_data.py
 
