@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import os
 import requests
 
@@ -50,7 +51,11 @@ def fetch_trello_lists_and_members(board_id):
         print("Failed to fetch members:", member_response.status_code)
 
 def main():
-    board_id = input("Enter the Trello board ID: ")
+    parser = argparse.ArgumentParser(
+        description="Print the lists and members (names and IDs) of a Trello board. Read-only.")
+    parser.add_argument('--board', help='Trello board ID (prompted for if not given)')
+    args = parser.parse_args()
+    board_id = args.board if args.board else input("Enter the Trello board ID: ")
     fetch_trello_lists_and_members(board_id)
 
 

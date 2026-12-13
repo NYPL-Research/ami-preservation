@@ -5,6 +5,6 @@
   "files_deleted": [],
   "files_written": {},
   "module": "trello_card_creator",
-  "stderr": "Traceback (most recent call last):\n  File \"ami_scripts/trello_card_creator.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/trello_card_creator.py\", line <N>, in main\n    card_name = input(\"What would you like to name the card? \").strip()\nEOFError: EOF when reading a line\n",
+  "stderr": "Traceback (most recent call last):\n  File \"ami_scripts/trello_card_creator.py\", line <N>, in <module>\n    main()\n  File \"ami_scripts/trello_card_creator.py\", line <N>, in main\n    card_name = (args.name if args.name is not None else input(\"What would you like to name the card? \")).strip()\nEOFError: EOF when reading a line\n",
   "stdout": "What would you like to name the card? "
 }

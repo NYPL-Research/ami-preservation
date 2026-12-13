@@ -1,0 +1,12 @@
+{
+  "args": [
+    "-h"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_mdr_aggregator",
+  "stderr": "",
+  "stdout": "usage: trello_mdr_aggregator.py [-h]\n\nReport the cards for each MDR project across the production board (NYPL_MPL_BOARD_ID) and the QC board\n(MPS_QUALITY_CONTROL_BOARD_ID). Read-only on Trello; also saves the report as a CSV on your Desktop.\n\noptions:\n  -h, --help  show this help message and exit\n"
+}

@@ -186,10 +186,11 @@ python3 tests/characterization/run_inprocess.py check
 Any difference is listed; re-record a snapshot only after confirming the change is intended.
 See [tests/characterization/README.md](../tests/characterization/README.md).
 
-> **Do not test scripts against live systems.** Some scripts act as soon as they start, with
-> no prompt: the Trello scripts move or create cards, `dvd_iso_rip` operates the disc drive,
-> and the FileMaker and AWS scripts read and write real records and buckets. Use the test
-> harness instead.
+> **Do not test scripts against live systems.** Running a script does real work with your real
+> credentials: `trello_qcqueue_mover` moves cards without asking, `dvd_iso_rip` operates the disc
+> drive, and the FileMaker and AWS scripts read and write real records and buckets. Every script
+> answers `-h` without acting, and the Trello scripts that change cards have `--dry-run`; for
+> anything more, use the test harness.
 
 ## Video
 
@@ -494,13 +495,15 @@ generate_test_media -o /path/to/destination -r ntsc
 
 Command: `dvd_iso_rip` · Needs: ddrescue, macOS (drutil, diskutil), colorama · Settings: none
 
-Interactive tool for making ISO images of DVDs with ddrescue on a Mac with an external disc drive. It takes no options. It opens the drive tray, asks for a destination folder, then loops: you insert a disc and press Enter, the script closes the tray, quits DVD Player if it opened, finds the drive, unmounts it, asks for a file name, and runs ddrescue (2048-byte blocks, up to 4 retry passes). It writes `<name>.iso` and a ddrescue map file `<name>.log` to the destination, then remounts and ejects the disc. At the end it prints how many discs succeeded and failed.
+Interactive tool for making ISO images of DVDs with ddrescue on a Mac with an external disc drive. It opens the drive tray, asks for a destination folder, then loops: you insert a disc and press Enter, the script closes the tray, quits DVD Player if it opened, finds the drive, unmounts it, asks for a file name, and runs ddrescue (2048-byte blocks, up to 4 retry passes). It writes `<name>.iso` and a ddrescue map file `<name>.log` to the destination, then remounts and ejects the disc. At the end it prints how many discs succeeded and failed.
 
 ```bash
-dvd_iso_rip
+dvd_iso_rip -o /path/to/iso_folder
 ```
 
-This script has no options.
+| Option | What it does |
+|---|---|
+| `-o`, `--output` | Folder for the ISO files (asked for if not given). |
 
 Notes:
 - The drive is found by looking for the first "external, physical" disk in `diskutil list`. Disconnect other external drives first so the wrong disk is not picked.
@@ -1657,11 +1660,17 @@ analyze_files -i /path/to/listing.txt
 
 Command: `trello_card_creator` · Needs: none · Settings: `TRELLO_API_KEY`, `TRELLO_TOKEN`, `TRELLO_BENJAMIN_LIST_ID`
 
-Creates a new card on Trello. It asks for a card name and an optional description, then adds the card to the list named by `TRELLO_BENJAMIN_LIST_ID`. It has no options.
+Creates a new card on Trello. It asks for a card name and an optional description, then adds the card to the list named by `TRELLO_BENJAMIN_LIST_ID`. With `--name` it runs without prompting.
 
 ```bash
-trello_card_creator
+trello_card_creator --name "Fix deck 3" --description "Audio room 2" --dry-run
 ```
+
+| Option | What it does |
+|---|---|
+| `--name` | Card name (asked for if not given). |
+| `--description` | Card description. Asked for only when `--name` is not given. |
+| `--dry-run` | Show the card that would be created, without creating it. |
 
 Notes:
 - The card is created on the live board as soon as you enter the name and description.
@@ -1689,17 +1698,21 @@ Notes:
 
 Command: `trello_list_ids` · Needs: none · Settings: `TRELLO_API_KEY`, `TRELLO_TOKEN`
 
-A read-only lookup for setting up the other Trello scripts. It asks for a board ID, then prints the name and ID of every list on that board, and the name, username and ID of every board member. It has no options.
+A read-only lookup for setting up the other Trello scripts. It asks for a board ID, then prints the name and ID of every list on that board, and the name, username and ID of every board member.
 
 ```bash
-trello_list_ids
+trello_list_ids --board BOARD_ID
 ```
+
+| Option | What it does |
+|---|---|
+| `--board` | Trello board ID (asked for if not given). |
 
 ### trello_mdr_aggregator.py
 
 Command: `trello_mdr_aggregator` · Needs: none · Settings: `TRELLO_API_KEY`, `TRELLO_TOKEN`, `NYPL_MPL_BOARD_ID`, `MPS_QUALITY_CONTROL_BOARD_ID`
 
-A read-only progress report on MDR projects. It reads every card on the production board and the quality-control board, groups cards by the MDR number at the start of the card name, and shows where each project's cards sit (board and list) and what percent have reached QC. Projects with all cards in QC are hidden. On-hold lists are highlighted. Single-card projects are listed alphabetically; multi-card projects are ranked by percent in QC. The same report is saved as `MDR_Active_Report_<date_time>.csv` on your Desktop. It has no options.
+A read-only progress report on MDR projects. It reads every card on the production board and the quality-control board, groups cards by the MDR number at the start of the card name, and shows where each project's cards sit (board and list) and what percent have reached QC. Projects with all cards in QC are hidden. On-hold lists are highlighted. Single-card projects are listed alphabetically; multi-card projects are ranked by percent in QC. The same report is saved as `MDR_Active_Report_<date_time>.csv` on your Desktop. It has no options besides `-h`.
 
 ```bash
 trello_mdr_aggregator
@@ -1712,11 +1725,15 @@ Notes:
 
 Command: `trello_qcqueue_mover` · Needs: none · Settings: `TRELLO_API_KEY`, `TRELLO_TOKEN`, `TRELLO_QCQUEUE_LIST_ID`, `IN_HOUSE_QC_INBOX_LIST_ID`
 
-Moves every card in the QC queue list (`TRELLO_QCQUEUE_LIST_ID`) to the in-house QC inbox list (`IN_HOUSE_QC_INBOX_LIST_ID`), even when the two lists are on different boards. It has no options and does not ask for confirmation.
+Moves every card in the QC queue list (`TRELLO_QCQUEUE_LIST_ID`) to the in-house QC inbox list (`IN_HOUSE_QC_INBOX_LIST_ID`), even when the two lists are on different boards. It moves the cards as soon as it runs, without asking; use `--dry-run` first to see which cards would move.
 
 ```bash
-trello_qcqueue_mover
+trello_qcqueue_mover --dry-run
 ```
+
+| Option | What it does |
+|---|---|
+| `--dry-run` | List the cards that would be moved, without moving them. |
 
 Notes:
 - This moves all cards in the source list on the live boards as soon as it runs.

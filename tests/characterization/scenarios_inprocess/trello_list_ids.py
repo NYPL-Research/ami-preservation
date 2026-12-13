@@ -14,3 +14,7 @@ SCENARIOS = [
                                       ('GET', r'/members', {'status': 401, 'text': 'unauthorized'}))}},
     {'name': f'{M}-missing-env', 'module': M, 'env': without(TRELLO_ENV, 'TRELLO_TOKEN'), 'stdin': 'board-x\n'},
 ]
+
+# Board ID as an option (no prompt)
+SCENARIOS.append({'name': f'{M}-board-option', 'module': M, 'env': TRELLO_ENV, 'args': ['--board', 'board-x'],
+                  'services': {'http': OK}})

@@ -24,7 +24,9 @@ import harness  # noqa: E402
 import fixtures  # noqa: E402,F401  (scenarios import it by name)
 
 SCRIPTS = HERE.parents[1] / 'ami_scripts'
-# Never executed, even with -h: no argparse, act immediately on Trello or a DVD drive.
+# Never executed in the real environment, even with -h: they act on Trello or the DVD drive when run.
+# Their -h is checked in the in-process harness instead (scenarios_inprocess/safe_help.py),
+# where credentials are fake and the network is blocked.
 NO_HELP = {'dvd_iso_rip', 'trello_card_creator', 'trello_list_ids', 'trello_mdr_aggregator', 'trello_qcqueue_mover'}
 
 

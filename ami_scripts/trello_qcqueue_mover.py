@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import os
 import requests
 
@@ -10,7 +11,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
 from ami_scripts.common import trello
 
 
-def move_cards(source_list_id, target_list_id):
+def move_cards(source_list_id, target_list_id, dry_run=False):
     api_key, token = trello.credentials()
     
     # Get the correct target board ID from the target list
@@ -31,6 +32,12 @@ def move_cards(source_list_id, target_list_id):
         return
 
     cards = cards_response.json()
+    if dry_run:
+        print(f"[DRY RUN] Would move {len(cards)} cards from the source list to the target list:")
+        for card in cards:
+            print(f"  {card['id']}  {card.get('name', '')}")
+        return
+
     print(f"Moving {len(cards)} cards from the source list to the target list.")
 
     for card in cards:
@@ -47,7 +54,17 @@ def move_cards(source_list_id, target_list_id):
         else:
             print(f"Card {card['id']} moved successfully to list {target_list_id} on board {target_board_id}.")
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Move every card in the QC queue list (TRELLO_QCQUEUE_LIST_ID) to the in-house QC "
+                    "inbox list (IN_HOUSE_QC_INBOX_LIST_ID). Moves cards as soon as it runs; use "
+                    "--dry-run to see which cards would move.")
+    parser.add_argument('--dry-run', action='store_true', help='List the cards that would be moved, without moving them')
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()  # first, so -h never moves anything
     source_list_id = os.getenv('TRELLO_QCQUEUE_LIST_ID')
     target_list_id = os.getenv('IN_HOUSE_QC_INBOX_LIST_ID')
 
@@ -55,7 +72,7 @@ def main():
         print("Source or target list ID not set. Check environment variables.")
         return
 
-    move_cards(source_list_id, target_list_id)
+    move_cards(source_list_id, target_list_id, dry_run=args.dry_run)
 
 if __name__ == "__main__":
     main()

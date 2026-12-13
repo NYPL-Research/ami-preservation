@@ -24,3 +24,7 @@ SCENARIOS = [
     {'name': f'{M}-cards-fail', 'module': M, 'env': TRELLO_ENV, 'services': {'http': _routes(cards_status=500)}},
     {'name': f'{M}-missing-env', 'module': M, 'env': without(TRELLO_ENV, 'IN_HOUSE_QC_INBOX_LIST_ID')},
 ]
+
+# --dry-run: reads the lists and cards, lists what would move, and makes no PUT
+SCENARIOS.append({'name': f'{M}-dry-run', 'module': M, 'env': TRELLO_ENV, 'args': ['--dry-run'],
+                  'services': {'http': _routes()}})

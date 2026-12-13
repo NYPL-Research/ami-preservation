@@ -1,0 +1,26 @@
+{
+  "args": [
+    "--name",
+    "Fix deck 3",
+    "--description",
+    "Audio rm 2"
+  ],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "POST",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/cards?key=fake-trello-key&token=fake-trello-token&idList=list-benjamin-fake&name=Fix+deck+3&desc=Audio+rm+2",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_card_creator",
+  "stderr": "",
+  "stdout": "Card 'Fix deck 3' created successfully!\n"
+}

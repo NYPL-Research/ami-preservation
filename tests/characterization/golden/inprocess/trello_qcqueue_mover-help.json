@@ -1,0 +1,12 @@
+{
+  "args": [
+    "-h"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_qcqueue_mover",
+  "stderr": "",
+  "stdout": "usage: trello_qcqueue_mover.py [-h] [--dry-run]\n\nMove every card in the QC queue list (TRELLO_QCQUEUE_LIST_ID) to the in-house QC inbox list\n(IN_HOUSE_QC_INBOX_LIST_ID). Moves cards as soon as it runs; use --dry-run to see which cards would move.\n\noptions:\n  -h, --help  show this help message and exit\n  --dry-run   List the cards that would be moved, without moving them\n"
+}

@@ -1,0 +1,12 @@
+{
+  "args": [
+    "-h"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_list_ids",
+  "stderr": "",
+  "stdout": "usage: trello_list_ids.py [-h] [--board BOARD]\n\nPrint the lists and members (names and IDs) of a Trello board. Read-only.\n\noptions:\n  -h, --help     show this help message and exit\n  --board BOARD  Trello board ID (prompted for if not given)\n"
+}

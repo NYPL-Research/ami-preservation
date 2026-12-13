@@ -1,0 +1,12 @@
+{
+  "args": [
+    "-h"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_card_creator",
+  "stderr": "",
+  "stdout": "usage: trello_card_creator.py [-h] [--name NAME] [--description DESCRIPTION] [--dry-run]\n\nCreate a Trello card in the list named by TRELLO_BENJAMIN_LIST_ID. Prompts for the card name and description unless\ngiven as options.\n\noptions:\n  -h, --help            show this help message and exit\n  --name NAME           Card name (prompted for if not given)\n  --description DESCRIPTION\n                        Card description (prompted for only when --name is not given)\n  --dry-run             Show the card that would be created, without creating it\n"
+}

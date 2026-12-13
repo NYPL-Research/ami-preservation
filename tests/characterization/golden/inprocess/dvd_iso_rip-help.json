@@ -1,0 +1,12 @@
+{
+  "args": [
+    "-h"
+  ],
+  "calls": [],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "dvd_iso_rip",
+  "stderr": "",
+  "stdout": "usage: dvd_iso_rip.py [-h] [-o OUTPUT]\n\nInteractively back up DVDs to ISO images with ddrescue. Opens and closes the disc tray, unmounts and ejects discs, and\nprompts for each ISO's name.\n\noptions:\n  -h, --help            show this help message and exit\n  -o OUTPUT, --output OUTPUT\n                        Folder for the ISO files (prompted for if not given)\n"
+}

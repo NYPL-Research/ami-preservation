@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import os
 import subprocess
 import time
@@ -110,6 +111,12 @@ def run_ddrescue(dvd_path, output_file, log_file):
         return False
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Interactively back up DVDs to ISO images with ddrescue. Opens and closes the disc "
+                    "tray, unmounts and ejects discs, and prompts for each ISO's name.")
+    parser.add_argument('-o', '--output', help='Folder for the ISO files (prompted for if not given)')
+    args = parser.parse_args()  # first, so -h never touches the drive
+
     print(f"{Fore.CYAN}Welcome to the DVD Backup Script")
 
     # Statistics tracking
@@ -123,7 +130,7 @@ def main():
     open_disc_tray()
 
     # Prompt user for destination directory
-    dest_dir = input(f"{Fore.YELLOW}Enter the directory where ISO files should be saved: ").strip()
+    dest_dir = (args.output or input(f"{Fore.YELLOW}Enter the directory where ISO files should be saved: ")).strip()
     if not os.path.isdir(dest_dir):
         print(f"{Fore.RED}Invalid directory. Exiting.")
         return

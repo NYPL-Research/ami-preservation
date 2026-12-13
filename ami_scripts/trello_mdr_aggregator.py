@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import os
 import re
 import requests
@@ -36,6 +37,10 @@ def get_trello_data(url, api_key, token):
     return response.json()
 
 def main():
+    argparse.ArgumentParser(
+        description="Report the cards for each MDR project across the production board "
+                    "(NYPL_MPL_BOARD_ID) and the QC board (MPS_QUALITY_CONTROL_BOARD_ID). Read-only on Trello; "
+                    "also saves the report as a CSV on your Desktop.").parse_args()
     api_key, token = trello.credentials()
     prod_board_id = os.getenv('NYPL_MPL_BOARD_ID')
     qc_board_id = os.getenv('MPS_QUALITY_CONTROL_BOARD_ID')

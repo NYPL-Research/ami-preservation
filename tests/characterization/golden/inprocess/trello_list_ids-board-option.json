@@ -1,0 +1,34 @@
+{
+  "args": [
+    "--board",
+    "board-x"
+  ],
+  "calls": [
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-x/lists?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    },
+    {
+      "body": null,
+      "headers": {},
+      "op": "GET",
+      "stream": false,
+      "svc": "http",
+      "timeout": null,
+      "url": "https://api.trello.com/1/boards/board-x/members?key=fake-trello-key&token=fake-trello-token",
+      "verify": true
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [],
+  "files_written": {},
+  "module": "trello_list_ids",
+  "stderr": "",
+  "stdout": "Lists on the Board:\nList Name: Inbox, List ID: l1\nList Name: Done, List ID: l2\n\nMembers on the Board:\nMember Name: Fake Person, Member Username: fakeperson, Member ID: m1\n"
+}
