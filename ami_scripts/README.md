@@ -634,6 +634,7 @@ audio_processing -i /path/to/source_batch -o /path/to/output
 | `-m`, `--model` | Whisper model for transcription: `tiny`, `base`, `small`, `medium`, `large`. Default `medium`. |
 | `-f`, `--format` | Transcript format: `vtt`, `srt`, `txt`, `json`. Default `vtt`. |
 | `-t`, `--transcribe` | Transcribe the Edit Masters with Whisper and save the transcripts next to them. |
+| `--sc-workers` | Number of Service Copies to make at once. Default 1 (one after another, with progress bars); 2-4 can be faster on fast storage. Capped at 4 and at the number of CPUs. |
 
 Notes:
 - A WAV is skipped (not converted) if a FLAC with the same name already sits next to it in the source folder.
@@ -641,25 +642,17 @@ Notes:
 
 ### audio_processing_parallel.py
 
-Command: `python3 ami_scripts/audio_processing_parallel.py` · Needs: flac, ffmpeg, ffprobe, mediainfo; whisper (only with `-t`) · Settings: none
+Command: `python3 ami_scripts/audio_processing_parallel.py` · Needs: as `audio_processing` · Settings: none
 
-A variant of `audio_processing` that makes the MP4 service copies several at a time, and writes an ffmpeg log for each one (`ServiceCopies/*.ffmpeg.log`). Otherwise it creates the same PreservationMasters / EditMasters / ServiceCopies layout from a source folder.
+Kept only so existing commands keep working: it runs [`audio_processing`](#audio_processingpy) with `--sc-workers 2` (unless you give `--sc-workers` yourself). It takes the same options. Use `audio_processing --sc-workers 2` instead.
 
 ```bash
-python3 ami_scripts/audio_processing_parallel.py -i /path/to/source_batch -o /path/to/output --sc-workers 3
+python3 ami_scripts/audio_processing_parallel.py -i /path/to/source_batch -o /path/to/output
 ```
 
 | Option | What it does |
 |---|---|
-| `-i`, `--input` | **Required.** Source folder of audio files. Must already exist. |
-| `-o`, `--output` | **Required.** Output folder. Must already exist. |
-| `-m`, `--model` | Whisper model for transcription: `tiny`, `base`, `small`, `medium`, `large`. Default `medium`. |
-| `-f`, `--format` | Transcript format: `vtt`, `srt`, `txt`, `json`. Default `vtt`. |
-| `-t`, `--transcribe` | Transcribe the Edit Masters with Whisper. |
-| `--sc-workers` | Number of service copies made at once. Default 2; capped at 4 and at the number of CPUs. |
-
-Notes:
-- Known issue: this script behaves slightly differently from `audio_processing`; prefer `audio_processing` until they are reconciled (that is why it has no installed command). For example, it converts every WAV even when a FLAC already exists, and it does not copy existing `_pm`/`_em` FLAC files from the source.
+| `-i`, `--input`, `-o`, `--output`, `-m`, `--model`, `-f`, `--format`, `-t`, `--transcribe`, `--sc-workers` | As in `audio_processing`; `--sc-workers` defaults to 2 here. |
 
 ### audio_concat_and_bag.py
 

@@ -22,6 +22,7 @@ import importlib
 import re
 from pathlib import Path
 from typing import List, Tuple, Optional
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from enum import Enum
 from subprocess import CalledProcessError
@@ -65,6 +66,7 @@ class ProcessingConfig:
     model: str = 'medium'
     output_format: str = 'vtt'
     transcribe: bool = False
+    sc_workers: int = 1  # >1: make Service Copies in parallel (see --sc-workers)
 
     @property
     def new_dest_dir(self) -> Path:
@@ -315,6 +317,57 @@ class SimplifiedAudioProcessor:
             if last_t < duration_s:
                 bar.update(duration_s - last_t)
 
+    def _encode_service_copy_one(self, flac: Path, dest_dir: Path) -> Tuple[Path, bool, str]:
+        """Encode one FLAC to an MP4 Service Copy (same command as the sequential path).
+
+        Returns (output_file, success, error). ffmpeg's output is kept in memory and only the end
+        of it is reported on failure, so nothing extra is written into ServiceCopies.
+        """
+        output_file = dest_dir / f"{flac.stem.replace('_em', '_sc')}.mp4"
+        command = [
+            "ffmpeg",
+            "-y",  # overwrite
+            "-i", str(flac),
+            *ffmpeg.aac_service_copy_args(ffmpeg.probe_sample_rate(flac)),
+            str(output_file),
+        ]
+        try:
+            proc = subprocess.run(command, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        except Exception as e:
+            return output_file, False, str(e)
+        if proc.returncode != 0:
+            tail = "\n".join(proc.stderr.strip().splitlines()[-5:])
+            return output_file, False, f"ffmpeg exit code {proc.returncode}:\n{tail}"
+        return output_file, True, ""
+
+    def _generate_service_copies_parallel(self, flac_files: List[Path], dest_dir: Path) -> None:
+        """Make Service Copies with several ffmpeg jobs at once (--sc-workers, capped at 4)."""
+        workers = max(1, min(self.config.sc_workers, os.cpu_count() or 2, 4))
+        logger.info(f"Service copy workers: {workers}")
+
+        failures: List[Tuple[Path, str]] = []
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = {ex.submit(self._encode_service_copy_one, flac, dest_dir): flac for flac in flac_files}
+            pbar = tqdm(total=len(futures), unit="file", dynamic_ncols=True, desc="ServiceCopies")
+            for fut in as_completed(futures):
+                flac = futures[fut]
+                try:
+                    _output_file, ok, err = fut.result()
+                    if not ok:
+                        failures.append((flac, err))
+                        logger.error(f"SC failed for {flac.name}: {err}")
+                except Exception as e:
+                    failures.append((flac, str(e)))
+                    logger.error(f"SC failed for {flac.name}: {e}")
+                finally:
+                    pbar.update(1)
+            pbar.close()
+
+        if failures:
+            logger.warning(f"{len(failures)} service copy encode(s) failed (see errors above).")
+        else:
+            logger.info("Service copy generation completed without errors.")
+
     def _generate_service_copies(self, source_dir: Path, dest_dir: Path) -> None:
         """Generate AAC MP4 service copies from FLAC files in the source directory."""
         logger.info("Generating Service Copies...")
@@ -322,6 +375,10 @@ class SimplifiedAudioProcessor:
 
         if not flac_files:
             logger.warning(f"No FLAC files found in {source_dir} to generate Service Copies from.")
+            return
+
+        if self.config.sc_workers > 1:
+            self._generate_service_copies_parallel(flac_files, dest_dir)
             return
 
         # Outer progress: counts files
@@ -584,6 +641,12 @@ def create_argument_parser() -> argparse.ArgumentParser:
         action='store_true',
         help='Transcribe the audio files using Whisper'
     )
+    parser.add_argument(
+        '--sc-workers',
+        type=int,
+        default=1,
+        help='Number of Service Copies to make at once (default: 1; 2-4 can be faster on fast storage)'
+    )
     return parser
 
 
@@ -610,7 +673,8 @@ def main() -> None:
         dest_dir=args.output,
         model=args.model,
         output_format=args.format,
-        transcribe=args.transcribe
+        transcribe=args.transcribe,
+        sc_workers=args.sc_workers,
     )
     try:
         processor = SimplifiedAudioProcessor(config)

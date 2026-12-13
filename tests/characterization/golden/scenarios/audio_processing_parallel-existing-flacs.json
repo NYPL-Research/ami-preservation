@@ -10,26 +10,68 @@
   "commands": [
     {
       "argv": [
-        "flac",
-        "--best",
-        "--preserve-modtime",
-        "--verify",
-        "<SANDBOX>/src/myd_222222/myd_222222_v01f01_pm.wav",
-        "-o",
-        "<SANDBOX>/dest/myd_222222/myd_222222_v01f01_pm.flac"
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "a:0",
+        "-show_entries",
+        "stream=sample_rate",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_222222/EditMasters/myd_222222_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_222222/EditMasters/myd_222222_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-y",
+        "-i",
+        "<SANDBOX>/dest/myd_222222/EditMasters/myd_222222_v01f01_em.flac",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "320k",
+        "-ar",
+        "44100",
+        "-movflags",
+        "+faststart",
+        "<SANDBOX>/dest/myd_222222/ServiceCopies/myd_222222_v01f01_sc.mp4"
       ],
       "cwd": "<SANDBOX>"
     }
   ],
-  "exit_code": 1,
+  "exit_code": 0,
   "files_deleted": [],
   "files_written": {
+    "dest/myd_222222/EditMasters/myd_222222_v01f01_em.flac": {
+      "size": 20323,
+      "status": "created"
+    },
     "dest/myd_222222/PreservationMasters/myd_222222_v01f01_pm.flac": {
-      "size": 21309,
+      "size": 20323,
+      "status": "created"
+    },
+    "dest/myd_222222/ServiceCopies/myd_222222_v01f01_sc.mp4": {
+      "size": 27307,
       "status": "created"
     }
   },
   "module": "audio_processing_parallel",
-  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_222222\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 1, EM WAV: 0, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_222222_v01f01_pm.flac\n<DATETIME> - INFO - Generating Service Copies (parallel)...\n<DATETIME> - WARNING - No FLAC files found in <SANDBOX>/dest/myd_222222/EditMasters to generate Service Copies from.\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - ERROR - Mismatch between EM and PM FLAC files:\n<DATETIME> - ERROR -  PM files without EM: {'myd_222222_v01f01'}\n",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_222222\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 1, EM WAV: 0, PM FLAC: 1, EM FLAC: 1, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Skipping transcoding for myd_222222_v01f01_pm.wav as myd_222222_v01f01_pm.flac already exists\n<DATETIME> - INFO - Copying existing FLAC file: myd_222222_v01f01_pm.flac\n<DATETIME> - INFO - Copying existing FLAC file: myd_222222_v01f01_em.flac\n<DATETIME> - INFO - Moved PM file: myd_222222_v01f01_pm.flac\n<DATETIME> - INFO - Moved EM file: myd_222222_v01f01_em.flac\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 1, EM FLAC: 1, Service Copies: 1\n<DATETIME> - INFO - Processing completed successfully!\n",
   "stdout": ""
 }

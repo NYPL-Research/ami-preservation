@@ -73,12 +73,23 @@
     },
     {
       "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
         "ffmpeg",
         "-y",
         "-i",
         "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac",
-        "-threads",
-        "0",
         "-c:a",
         "aac",
         "-b:a",
@@ -108,12 +119,23 @@
     },
     {
       "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-show_entries",
+        "format=duration",
+        "-of",
+        "default=noprint_wrappers=1:nokey=1",
+        "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
         "ffmpeg",
         "-y",
         "-i",
         "<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac",
-        "-threads",
-        "0",
         "-c:a",
         "aac",
         "-b:a",
@@ -156,18 +178,8 @@
       "size": 23018,
       "status": "created"
     },
-    "dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.ffmpeg.log": {
-      "content": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, flac, from '<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f01_em.flac':\n  Duration: <TIME>, start: 0.000000, bitrate: 280 kb/s\n  Stream #0:0: Audio: flac, 96000 Hz, stereo, s32 (24 bit)\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> aac (native))\nPress [q] to stop, [?] for help\nOutput #0, mp4, to '<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, stereo, fltp, 320 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:0KiB audio:43KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 2.511724%\n[aac @ <ADDR>] Qavg: 60643.125\n",
-      "size": 2136,
-      "status": "created"
-    },
     "dest/myd_123456/ServiceCopies/myd_123456_v01f01_sc.mp4": {
       "size": 45466,
-      "status": "created"
-    },
-    "dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.ffmpeg.log": {
-      "content": "ffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\nInput #0, flac, from '<SANDBOX>/dest/myd_123456/EditMasters/myd_123456_v01f02_em.flac':\n  Duration: <TIME>, start: 0.000000, bitrate: 184 kb/s\n  Stream #0:0: Audio: flac, 48000 Hz, mono, s32 (24 bit)\nStream mapping:\n  Stream #0:0 -> #0:0 (flac (native) -> aac (native))\nPress [q] to stop, [?] for help\n[aac @ <ADDR>] Too many bits 6826.666667 > 6144 per frame requested, clamping to max\nOutput #0, mp4, to '<SANDBOX>/dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Audio: aac (LC) (mp4a / <ADDR>D), 48000 Hz, mono, fltp, 288 kb/s\n    Metadata:\n      encoder         : Lavc62.11.100 aac\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:0KiB audio:19KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 5.145052%\n[aac @ <ADDR>] Qavg: 60415.094\n",
-      "size": 2222,
       "status": "created"
     },
     "dest/myd_123456/ServiceCopies/myd_123456_v01f02_sc.mp4": {
@@ -176,6 +188,6 @@
     }
   },
   "module": "audio_processing_parallel",
-  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_123456\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 3, EM WAV: 2, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f01_pm.flac\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f02_pm.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f01_em.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f02_em.flac\n<DATETIME> - INFO - Copied CUE file: myd_123456_v01f01.cue\n<DATETIME> - INFO - Copied CSV file: myd_123456_v01f01.csv\n<DATETIME> - INFO - Generating Service Copies (parallel)...\n<DATETIME> - INFO - Service copy workers: 1\n<DATETIME> - INFO - Service copy generation completed without errors.\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 2, EM FLAC: 2, Service Copies: 2\n<DATETIME> - INFO - Processing completed successfully!\n",
+  "stderr": "<DATETIME> - INFO - Created base destination: <SANDBOX>/dest/myd_123456\n<DATETIME> - INFO - Initial file summary: PM AEA: 0, PM WAV: 3, EM WAV: 2, PM FLAC: 0, EM FLAC: 0, ISO: 0\n<DATETIME> - INFO - Starting Standard Workflow\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f01_pm.flac\n<DATETIME> - INFO - Moved PM file: myd_123456_v01f02_pm.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f01_em.flac\n<DATETIME> - INFO - Moved EM file: myd_123456_v01f02_em.flac\n<DATETIME> - INFO - Copied CUE file: myd_123456_v01f01.cue\n<DATETIME> - INFO - Copied CSV file: myd_123456_v01f01.csv\n<DATETIME> - INFO - Generating Service Copies...\n<DATETIME> - INFO - Standard workflow completed\n<DATETIME> - INFO - All EM and PM FLAC files match.\n<DATETIME> - INFO - Final file summary: PM FLAC: 2, EM FLAC: 2, Service Copies: 2\n<DATETIME> - INFO - Processing completed successfully!\n",
   "stdout": ""
 }
