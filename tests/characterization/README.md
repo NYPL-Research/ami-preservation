@@ -40,3 +40,29 @@ replaced, `requests` is answered at the transport level, subprocess calls from a
 recorded and never executed, and sockets are blocked as a backstop. Snapshots
 (`golden/inprocess/`) hold exit code, output, every recorded service call, and every file
 written (.xlsx as cell values, .pdf as page count). The clock is frozen at 2025-03-14 10:30.
+
+## Continuous integration
+
+`.github/workflows/tests.yml` runs on every pull request (and push to main) that touches
+`ami_scripts/`, `tests/` or `pyproject.toml`, on macOS with Python 3.10:
+
+```bash
+python -m pip install -c tests/characterization/constraints.txt .
+python tests/characterization/run.py check --help-only      # every script's --help
+python tests/characterization/run_inprocess.py check        # service scripts against fakes
+```
+
+Neither step needs media tools or credentials. The media scenarios are **not** run in CI: their
+output files' checksums depend on the exact ffmpeg / x264 / RAWcooked builds, so run them
+locally before merging a change to a media script:
+
+```bash
+python3 tests/characterization/run.py check
+```
+
+`constraints.txt` pins the Python packages to the versions the snapshots were recorded with.
+After upgrading packages locally, re-run the checks, re-record any snapshot that changes only
+because of the upgrade, and regenerate `constraints.txt` from the new versions.
+
+Python warnings (e.g. matplotlib's) are left out of the compared output: their wording depends on
+library versions, fonts and the graphics backend, not on what the script does.

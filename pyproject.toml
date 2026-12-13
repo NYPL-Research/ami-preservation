@@ -25,6 +25,7 @@ classifiers = [
 dependencies = [
     "pandas",
     "openpyxl",
+    "XlsxWriter",
     "boto3",
     "requests",
     "py-trello",
@@ -40,7 +41,13 @@ dependencies = [
     "PyPDF2",
     "colorama",
     "numpy",
-    "chardet"
+    "chardet",
+    "bookops-nypl-platform @ git+https://github.com/BookOps-CAT/bookops-nypl-platform@711229b9f01760e52f3d7faad05965ab5b83ad53",
+    "isolyzer",
+    "librosa",
+    "scipy",
+    "plotly",
+    "pycdlib"
 ]
 
 # ---------------------------------------------------------------

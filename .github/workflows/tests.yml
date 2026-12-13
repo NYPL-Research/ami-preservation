@@ -1,0 +1,54 @@
+name: Script tests
+
+# Runs the parts of the characterization suite that need no media tools:
+#   - every script's --help output
+#   - the service scripts (FileMaker, S3, Trello, SCSB, Preservica, NYPL Platform) against
+#     recording fakes: fake credentials only, network blocked, subprocess calls recorded
+#     but never executed
+# The media scenarios (ffmpeg, RAWcooked, ...) produce files whose checksums depend on the
+# exact tool versions, so run them locally before merging:
+#   python3 tests/characterization/run.py check
+
+on:
+  pull_request:
+    paths:
+      - 'ami_scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - '.github/workflows/tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'ami_scripts/**'
+      - 'tests/**'
+      - 'pyproject.toml'
+      - '.github/workflows/tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  characterization:
+    # macOS like our workstations: some scripts process files in the order the file system lists
+    # them, and the snapshots were recorded on APFS.
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # The snapshots were recorded with Python 3.10; argparse's help layout differs by version.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+          cache: pip
+
+      # Pinned to the versions the snapshots were recorded with (see constraints.txt)
+      - name: Install the scripts and their Python dependencies
+        run: python -m pip install -c tests/characterization/constraints.txt .
+
+      - name: Help output of every script
+        run: python tests/characterization/run.py check --help-only
+
+      - name: Service scripts against recording fakes
+        run: python tests/characterization/run_inprocess.py check -j 4

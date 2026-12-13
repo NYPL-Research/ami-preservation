@@ -16,8 +16,6 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
 from ami_scripts.common import filemaker
 from ami_scripts.common import log
 
-# Logging setup (module level: this script checks its environment at import time)
-log.setup()
 
 def parse_arguments():
     parser = argparse.ArgumentParser(description="Script to read SPEC AMI IDs from a CSV or Excel file and process them using a Filemaker database.")
@@ -26,14 +24,6 @@ def parse_arguments():
     parser.add_argument('-o', '--output', required=True, help="The path to the output Excel file for exporting data.")
     return filemaker.resolve_spec_credentials(parser, parser.parse_args())
 
-# Environment variables
-server = os.getenv('FM_SERVER')
-database = filemaker.spec_env('SPEC_DATABASE')
-layout = filemaker.spec_env('SPEC_LAYOUT')
-
-if not all([server, database, layout]):
-    logging.error("Server, database, and layout need to be set as environment variables.")
-    exit(1)
 
 def connect_to_filemaker(server, username, password, database, layout):
     fms = filemaker.data_api_server(server, database, layout, username, password)
@@ -106,7 +96,16 @@ def process_records(fms, spec_ami_ids, output_path):
     return not_found_ids  # Optionally return the list of not found IDs
 
 def main():
-    args = parse_arguments()
+    log.setup()
+    args = parse_arguments()  # before the environment check, so -h works without FileMaker settings
+
+    server = os.getenv('FM_SERVER')
+    database = filemaker.spec_env('SPEC_DATABASE')
+    layout = filemaker.spec_env('SPEC_LAYOUT')
+    if not all([server, database, layout]):
+        logging.error("Server, database, and layout need to be set as environment variables.")
+        exit(1)
+
     fms = connect_to_filemaker(server, args.username, args.password, database, layout)
     if fms:
         spec_ami_ids = read_spec_ami_ids(args.input)

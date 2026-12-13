@@ -73,6 +73,8 @@ def main() -> int:
     parser.add_argument('mode', choices=['record', 'check'])
     parser.add_argument('-k', '--keyword', help='Only scenarios (and help snapshots) whose name contains this text')
     parser.add_argument('--skip-help', action='store_true')
+    parser.add_argument('--help-only', action='store_true',
+                        help='Only the --help snapshots (no media scenarios; needs no external tools)')
     args = parser.parse_args()
 
     failures = 0
@@ -92,7 +94,7 @@ def main() -> int:
                     if problems:
                         failures += 1
                         print(f'HELP {module}: CHANGED\n  ' + '\n  '.join(problems))
-        for scenario in load_scenarios(args.keyword):
+        for scenario in ([] if args.help_only else load_scenarios(args.keyword)):
             golden = harness.GOLDEN / 'scenarios' / f"{scenario['name']}.json"
             snap = run_scenario(scenario, root / 'scenarios')
             if args.mode == 'record':

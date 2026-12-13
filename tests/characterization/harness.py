@@ -98,6 +98,28 @@ _CONSOLE_ONLY = [
 _PROGRESS_LINE = re.compile(r'^\s*(?:frame=|size=|\d+(?:\.\d+)? ?[KMG]iB/s|\d+%\|).*$|^.*\b\d+(?:\.\d+)?x realtime\b.*$')
 
 
+_WARNING_LINE = re.compile(r'^\S+:\d+: \w*Warning: ')
+
+
+def _drop_python_warnings(text: str) -> str:
+    """Drop Python warnings (e.g. matplotlib's UserWarnings) and the source line printed under each.
+
+    Their wording depends on library versions, fonts and the graphics backend, not on what the
+    script does, so they differ between machines.
+    """
+    out, skip_source = [], False
+    for line in text.split('\n'):
+        if _WARNING_LINE.match(line):
+            skip_source = True
+            continue
+        if skip_source and line.startswith('  '):
+            skip_source = False
+            continue
+        skip_source = False
+        out.append(line)
+    return '\n'.join(out)
+
+
 class Normalizer:
     def __init__(self, sandbox: Path, extra_patterns=()):
         self.extra = [(re.compile(p), r) for p, r in extra_patterns]
@@ -124,6 +146,7 @@ class Normalizer:
         # then drop pure progress lines entirely (their number depends on machine speed).
         value = '\n'.join(line.split('\r')[-1] for line in value.split('\n'))
         value = '\n'.join(line for line in value.split('\n') if not _PROGRESS_LINE.match(line))
+        value = _drop_python_warnings(value)
         value = self.text(value)
         for pattern, repl in _CONSOLE_ONLY:
             value = pattern.sub(repl, value)
