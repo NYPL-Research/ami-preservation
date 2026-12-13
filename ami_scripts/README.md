@@ -1217,7 +1217,7 @@ Command: `filemaker_to_json_validator` · Needs: Java, FileMaker JDBC driver, aj
 
 Builds the JSON metadata sidecars for a batch from the AMI database. For every media file under the input folder it looks up the record by filename, turns the flat database fields into nested AMI JSON, and writes `<filename>.json` into the output folder, keeping the same subfolder layout as the input. If caption files (`.srt`, `.scc`, `.vtt`) sit next to a media file with the same name stem, their names are added to `technical.timedTextFiles`, and the script also tries to write that list back to the database record.
 
-By default the JSON files are then validated against the AMI schemas with `ajv`. If any file fails validation, **all** JSON files in the output folder are moved into an `InvalidJSON` subfolder.
+By default the JSON files are then validated against the AMI schemas with `ajv`. Files that fail validation are moved into an `InvalidJSON` subfolder; valid files stay where they are.
 
 ```bash
 filemaker_to_json_validator -i /path/to/batch -o /path/to/json_output -m /path/to/ami-metadata
