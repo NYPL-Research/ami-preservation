@@ -66,3 +66,39 @@ def fake_aea(dest: Path, tag: bytes = b'AEA') -> Path:
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(tag * 700)
     return dest
+
+
+def ltc_stereo(dest: Path, *, seconds: int = 12, ltc_channel: str = 'right', fps: int = 30,
+               video: bool = False) -> Path:
+    """Program audio (pink noise with a slow swell, so it reads as active) on one channel and real LTC (ltcgen, from 01:00:00:00) on the other.
+
+    The classic "timecode on a spare channel" layout that LTC detection exists for. With video=True
+    the audio is muxed with an NTSC FFV1 picture into an MKV (for video_processing / remake tests).
+    """
+    params = dict(kind='ltc_stereo', program='pink-tremolo', seconds=seconds, ltc=ltc_channel, fps=fps, video=video, ext=dest.suffix)
+
+    def build(out: Path):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            ltc = Path(tmp) / 'ltc.wav'
+            subprocess.run(['ltcgen', '-f', str(fps), '-s', '48000', '-t', '01:00:00:00',
+                            '-l', f'{seconds}:00', str(ltc)], check=True, capture_output=True)
+            tone = (f'anoisesrc=color=pink:amplitude=0.3:seed=7:sample_rate=48000:duration={seconds},'
+                    'tremolo=f=0.5:d=0.9')
+            left, right = ('[1:a]', '[0:a]') if ltc_channel == 'right' else ('[0:a]', '[1:a]')
+            graph = f'{left}{right}amerge=inputs=2,aformat=channel_layouts=stereo[a]'
+            args = ['-i', str(ltc), '-f', 'lavfi', '-i', tone]
+            if video:
+                w, h, rate, sar, _ = fx.NTSC
+                args += ['-f', 'lavfi', '-i', f'testsrc2=size={w}x{h}:rate={rate}:duration={seconds},setsar={sar}']
+                args += ['-filter_complex', graph, '-map', '2:v', '-map', '[a]',
+                         '-c:v', 'ffv1', '-level', '3', '-g', '1', '-c:a', 'pcm_s24le']
+            else:
+                args += ['-filter_complex', graph, '-map', '[a]', '-c:a', 'pcm_s24le']
+            fx._ffmpeg(args + ['-t', str(seconds), *fx.BITEXACT, str(out)])
+
+    src = fx._cached(f'ltc{dest.suffix}', params, build)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dest)
+    return dest

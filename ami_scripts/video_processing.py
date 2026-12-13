@@ -29,6 +29,7 @@ from ami_scripts.common.colorbars import (
 )
 from ami_scripts.common import ffmpeg
 from ami_scripts.common import log
+from ami_scripts.common import ltc
 
 LOGGER = logging.getLogger(__name__)
 video_extensions = {'.mkv', '.mov', '.mp4', '.dv', '.iso'}
@@ -189,73 +190,14 @@ def transcribe_directory(input_directory, model, output_format):
             output_writer = whisper.utils.get_writer(output_format, str(file.parent))
             output_writer(transcription_response, file.stem)
 
-def detect_ltc_in_channel(input_file, stream_index, channel, probe_duration=240, match_threshold=6, min_unique=4, min_monotonic_ratio=0.6, fps_candidates=(24, 25, 30), start_time=0.0):
-    pan_filter = 'pan=mono|c0=c0' if channel == 'left' else 'pan=mono|c0=c1'
-    ffmpeg_command = ["ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error"]
-    if start_time > 0.0:
-        ffmpeg_command.extend(["-ss", f"{start_time:.6f}"])
-    ffmpeg_command.extend([
-        "-t", str(probe_duration),
-        "-i", str(input_file), "-map", f"0:{stream_index}", "-af", pan_filter,
-        "-ar", "48000", "-ac", "1", "-f", "wav", "pipe:1"
-    ])
-    ltcdump_command = ["ltcdump", "-"]
-
-    # ffmpeg's stderr is discarded: an unread stderr pipe fills up and stalls the ffmpeg | ltcdump pipeline
-    ffmpeg_proc = subprocess.Popen(ffmpeg_command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    ltcdump_proc = subprocess.Popen(ltcdump_command, stdin=ffmpeg_proc.stdout, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-    ffmpeg_proc.stdout.close()
-    ltcdump_out, ltcdump_err = ltcdump_proc.communicate()
-    ffmpeg_proc.wait()
-
-    LOGGER.info(f"ltcdump output: {ltcdump_out}")
-
-    tc_pat = re.compile(r'(?P<h>\d{2}):(?P<m>\d{2}):(?P<s>\d{2})[.:;](?P<f>\d{2})')
-    raw = [(int(m.group('h')), int(m.group('m')), int(m.group('s')), int(m.group('f'))) for m in tc_pat.finditer(ltcdump_out)]
-
-    if not raw:
-        LOGGER.info("Found LTC matches: []")
-        return False
-
-    def to_frames(h, m, s, f, fps):
-        return (((h * 60) + m) * 60 + s) * fps + f
-
-    seen = set()
-    ordered_unique = []
-    for tc in raw:
-        if tc not in seen:
-            seen.add(tc)
-            ordered_unique.append(tc)
-
-    best_ratio = 0.0
-    best_fps = None
-    best_valid_seq = []
-
-    for fps in fps_candidates:
-        valid = [(h, m, s, f) for (h, m, s, f) in ordered_unique if m < 60 and s < 60 and f < fps]
-        if len(valid) < match_threshold or len(set(valid)) < min_unique: continue
-
-        frames = [to_frames(h, m, s, f, fps) for (h, m, s, f) in valid]
-        if len(frames) < 2: continue
-
-        deltas = [frames[i+1] - frames[i] for i in range(len(frames) - 1)]
-        max_jump = 2 * fps
-
-        good_fwd = sum(1 for d in deltas if 0 < d <= max_jump)
-        good_rev = sum(1 for d in deltas if -max_jump <= d < 0)
-        ratio = max(good_fwd, good_rev) / len(deltas)
-
-        if ratio > best_ratio:
-            best_ratio = ratio
-            best_fps = fps
-            best_valid_seq = valid
-
-    LOGGER.info(f"Found LTC matches: {[f'{h:02d}:{m:02d}:{s:02d}.{f:02d}' for (h, m, s, f) in best_valid_seq]}")
-    LOGGER.info(f"LTC score → fps={best_fps} monotonic_ratio={best_ratio:.2f} valid={len(best_valid_seq)} unique={len(set(best_valid_seq))}")
-
-    if best_fps is not None and best_ratio >= min_monotonic_ratio and len(best_valid_seq) >= match_threshold:
-        return True
-    return False
+def detect_ltc_in_channel(input_file, stream_index, channel, probe_duration=240, start_time=0.0):
+    """True if the 'left' or 'right' channel carries LTC (shared detector: common/ltc.py)."""
+    is_ltc, fps, ratio, timecodes = ltc.detect_ltc_in_channel(
+        input_file, stream_index, 1 if channel == 'left' else 2, probe_duration, start=start_time)
+    LOGGER.info(f"Found LTC matches: {[f'{h:02d}:{m:02d}:{s:02d}.{f:02d}' for (h, m, s, f) in timecodes]}")
+    if fps is not None or timecodes:  # nothing decoded at all: no score to report
+        LOGGER.info(f"LTC score → fps={fps} monotonic_ratio={ratio:.2f} valid={len(timecodes)} unique={len(set(timecodes))}")
+    return is_ltc
 
 def analyze_channel_activity(input_file, stream_index, channel, probe_duration=240, headroom_db=8.0, min_active_ratio=0.01, start_time=0.0):
     chan_idx = 0 if channel == 'left' else 1

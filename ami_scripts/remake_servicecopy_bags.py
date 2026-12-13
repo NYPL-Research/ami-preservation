@@ -17,6 +17,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
 from ami_scripts.common import ffmpeg
 from ami_scripts.common import bagit
 from ami_scripts.common import log
+from ami_scripts.common import ltc
 
 try:
     from pymediainfo import MediaInfo
@@ -29,7 +30,6 @@ logger = logging.getLogger(__name__)
 # Constants
 REQUIRED_BAGIT_FILES = ['bag-info.txt', 'bagit.txt', 'manifest-md5.txt', 'tagmanifest-md5.txt']
 SILENCE_THRESHOLD = -60.0  # dB
-DEFAULT_MATCH_THRESHOLD = 5
 DEFAULT_PROBE_DURATION = 120
 
 
@@ -84,66 +84,16 @@ def run_command(cmd: List[str], input_data: Optional[bytes] = None,
         raise
 
 
-def detect_ltc_in_channel(input_file: Path, stream_index: int, channel: str, 
-                         probe_duration: int = DEFAULT_PROBE_DURATION, 
-                         match_threshold: int = DEFAULT_MATCH_THRESHOLD) -> bool:
-    """
-    Detect LTC (Linear Time Code) in a specific audio channel.
-    
-    Args:
-        input_file: Path to input media file
-        stream_index: Audio stream index
-        channel: 'left' or 'right'
-        probe_duration: Duration in seconds to analyze
-        match_threshold: Minimum matches required to consider LTC valid
-        
-    Returns:
-        True if LTC is detected with sufficient matches
-    """
+def detect_ltc_in_channel(input_file: Path, stream_index: int, channel: str,
+                          probe_duration: int = DEFAULT_PROBE_DURATION) -> bool:
+    """True if the 'left' or 'right' channel carries LTC (shared detector: common/ltc.py)."""
     if channel not in ['left', 'right']:
         raise ValueError("Channel must be 'left' or 'right'")
-    
-    # Set up channel mapping
-    pan_filter = 'pan=mono|c0=c0' if channel == 'left' else 'pan=mono|c0=c1'
-
-    # Build FFmpeg command for audio extraction
-    ffmpeg_cmd = [
-        "ffmpeg",
-        "-t", str(probe_duration),
-        "-i", str(input_file),
-        "-map", f"0:{stream_index}",
-        "-af", pan_filter,
-        "-ar", "48000",
-        "-ac", "1",
-        "-f", "wav",
-        "pipe:1"
-    ]
-
-    ltcdump_cmd = ["ltcdump", "-"]
-
-    try:
-        # Run FFmpeg -> ltcdump pipeline
-        # ffmpeg's stderr is discarded: an unread stderr pipe fills up and stalls the ffmpeg | ltcdump pipeline
-        with subprocess.Popen(ffmpeg_cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as ffmpeg_proc:
-            with subprocess.Popen(ltcdump_cmd, stdin=ffmpeg_proc.stdout, 
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, 
-                                text=True) as ltcdump_proc:
-                ffmpeg_proc.stdout.close()  # Allow ffmpeg to receive SIGPIPE
-                ltcdump_out, ltcdump_err = ltcdump_proc.communicate()
-                ffmpeg_proc.wait()
-
-        # Extract timecode matches (HH:MM:SS:FF format)
-        matches = re.findall(r'\d{2}:\d{2}:\d{2}:\d{2}', ltcdump_out)
-        
-        logger.debug(f"LTC analysis for {input_file} stream {stream_index} {channel}: {len(matches)} matches")
-        if matches:
-            logger.debug(f"First few matches: {matches[:5]}")
-
-        return len(matches) >= match_threshold
-
-    except Exception as e:
-        logger.warning(f"LTC detection failed for {input_file} stream {stream_index} {channel}: {e}")
-        return False
+    is_ltc, fps, ratio, timecodes = ltc.detect_ltc_in_channel(
+        input_file, stream_index, 1 if channel == 'left' else 2, probe_duration)
+    logger.debug(f"LTC analysis for {input_file} stream {stream_index} {channel}: "
+                 f"{len(timecodes)} valid timecodes, fps={fps}, monotonic_ratio={ratio:.2f}, LTC={is_ltc}")
+    return is_ltc
 
 
 def analyze_audio_volume(input_file: Path, stream_index: int, channel: str, 

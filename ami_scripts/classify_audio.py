@@ -42,6 +42,7 @@ if __package__ in (None, ""):  # run as a plain file (python3 <script>.py): make
     sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 from ami_scripts.common import filemaker
 from ami_scripts.common import log
+from ami_scripts.common import ltc
 
 # -------------------------
 # Configuration
@@ -61,11 +62,7 @@ JDBC_PATH = filemaker.jdbc_jar_path()
 SILENCE_THRESH_DB = -60.0
 
 # LTC detection
-LTC_PROBE_DURATION_DEFAULT = 240
-LTC_MATCH_THRESHOLD = 6
-LTC_MIN_UNIQUE = 4
-LTC_MIN_MONOTONIC_RATIO = 0.6
-LTC_FPS_CANDIDATES = (24, 25, 30)
+# (thresholds and the detector live in ami_scripts/common/ltc.py)
 
 # Waveform thresholds
 DUAL_MONO_CORR_MIN = 0.97
@@ -431,104 +428,6 @@ def analyze_pair_waveform(
     return "Stereo Left", "Stereo Right", metrics_out, flags
 
 # -------------------------
-# LTC detection (ltcdump)
-# -------------------------
-
-def detect_ltc_in_channel(
-    input_file: str,
-    stream_index: int,
-    channel_1based: int,
-    probe_duration: int,
-    start: int = 0,
-    match_threshold: int = LTC_MATCH_THRESHOLD,
-    min_unique: int = LTC_MIN_UNIQUE,
-    min_monotonic_ratio: float = LTC_MIN_MONOTONIC_RATIO,
-    fps_candidates: Tuple[int, ...] = LTC_FPS_CANDIDATES
-) -> Tuple[bool, Optional[int], float, List[Tuple[int, int, int, int]]]:
-    ch0 = channel_1based - 1
-    pan_filter = f"pan=mono|c0=c{ch0}"
-
-    ffmpeg_command = [
-        "ffmpeg", "-hide_banner", "-nostats", "-loglevel", "error",
-        "-ss", str(start),
-        "-t", str(probe_duration),
-        "-i", str(input_file),
-        "-map", f"0:{stream_index}",
-        "-af", pan_filter,
-        "-ar", "48000", "-ac", "1",
-        "-f", "wav", "pipe:1"
-    ]
-    ltcdump_command = ["ltcdump", "-"]
-
-    try:
-        # ffmpeg's stderr is discarded: an unread stderr pipe fills up and stalls the ffmpeg | ltcdump pipeline
-        ffmpeg_proc = subprocess.Popen(ffmpeg_command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-        ltcdump_proc = subprocess.Popen(
-            ltcdump_command,
-            stdin=ffmpeg_proc.stdout,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True
-        )
-        if ffmpeg_proc.stdout:
-            ffmpeg_proc.stdout.close()
-        ltcdump_out, _ = ltcdump_proc.communicate()
-        ffmpeg_proc.wait()
-    except Exception as e:
-        logger.debug(f"[LTC] Exception for {input_file} s{stream_index} ch{channel_1based}: {e}")
-        return False, None, 0.0, []
-
-    tc_pat = re.compile(r'(?P<h>\d{2}):(?P<m>\d{2}):(?P<s>\d{2})[.:;](?P<f>\d{2})')
-    raw = [(int(m.group('h')), int(m.group('m')), int(m.group('s')), int(m.group('f')))
-           for m in tc_pat.finditer(ltcdump_out)]
-
-    if not raw:
-        return False, None, 0.0, []
-
-    def to_frames(h, m, s, f, fps):
-        return (((h * 60) + m) * 60 + s) * fps + f
-
-    # Deduplicate preserving order
-    seen = set()
-    ordered_unique = []
-    for tc in raw:
-        if tc not in seen:
-            seen.add(tc)
-            ordered_unique.append(tc)
-
-    best_ratio = 0.0
-    best_fps: Optional[int] = None
-    best_valid_seq: List[Tuple[int, int, int, int]] = []
-
-    for fps in fps_candidates:
-        valid = [(h, m, s, f) for (h, m, s, f) in ordered_unique
-                 if m < 60 and s < 60 and f < fps]
-
-        if len(valid) < match_threshold or len(set(valid)) < min_unique:
-            continue
-
-        frames = [to_frames(h, m, s, f, fps) for (h, m, s, f) in valid]
-        if len(frames) < 2:
-            continue
-
-        deltas = [frames[i + 1] - frames[i] for i in range(len(frames) - 1)]
-        max_jump = 2 * fps
-
-        good_fwd = sum(1 for d in deltas if 0 < d <= max_jump)
-        good_rev = sum(1 for d in deltas if -max_jump <= d < 0)
-        ratio = max(good_fwd, good_rev) / len(deltas)
-
-        if ratio > best_ratio:
-            best_ratio = ratio
-            best_fps = fps
-            best_valid_seq = valid
-
-    if best_fps is not None and best_ratio >= min_monotonic_ratio and len(best_valid_seq) >= match_threshold:
-        return True, best_fps, best_ratio, best_valid_seq
-
-    return False, best_fps, best_ratio, best_valid_seq
-
-# -------------------------
 # Analysis Helpers
 # -------------------------
 
@@ -584,13 +483,13 @@ def process_stream_ltc(
     Updates 'labels' in place.
     """
     logs = []
-    probe = min(ltc_duration, LTC_PROBE_DURATION_DEFAULT)
+    probe = min(ltc_duration, ltc.PROBE_DURATION)
     for local_ch in range(1, local_channels + 1):
         gch = base_channel + (local_ch - 1)
         if labels.get(gch) == "None":
             continue
         
-        is_ltc, best_fps, best_ratio, _ = detect_ltc_in_channel(
+        is_ltc, best_fps, best_ratio, _ = ltc.detect_ltc_in_channel(
             input_file=input_file,
             stream_index=stream_index,
             channel_1based=local_ch,

@@ -58,3 +58,9 @@ SCENARIOS = [
     {'name': 'video_processing-trim-colorbars', 'module': 'video_processing', 'setup': _bars,
      'args': _args('--trim-colorbars')},
 ]
+
+# -p auto with real LTC on the right channel: the right channel is dropped, left used on both sides.
+import fixtures_audio_extra as _fxa
+SCENARIOS.append({'name': 'video_processing-auto-pan-ltc', 'module': 'video_processing',
+                  'setup': lambda sb: _fxa.ltc_stereo(sb / 'batch' / f'{PM}.mkv', video=True),
+                  'args': _args('-p', 'auto'), 'timeout': 300})

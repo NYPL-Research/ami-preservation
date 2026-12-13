@@ -3,7 +3,7 @@
 FileMaker (JDBC) is never contacted: every scenario blanks FM_SERVER / FM_DEV_SERVER so
 connect_to_database() returns None ("offline mode"); --update then only counts 'Skipped'.
 ltcdump runs for real but is not in the harness shim list, so its calls are not recorded.
-Not covered: positive LTC detection (no LTC generator available offline), real DB updates.
+Positive LTC detection: classify_audio-ltc-right (real LTC from ltcgen). Not covered: real DB updates.
 """
 from pathlib import Path
 import fixtures as fx
@@ -50,3 +50,8 @@ SCENARIOS = [
     {'name': 'classify_audio-empty-dir', 'module': M, 'setup': lambda sb: (sb / 'empty').mkdir(),
      'args': lambda sb: ['-i', str(sb / 'empty')], 'env': OFFLINE},
 ]
+
+# Real LTC (ltcgen) on Ch2, program tone on Ch1: Ch2 must be classified as Timecode.
+SCENARIOS.append({'name': 'classify_audio-ltc-right', 'module': M,
+                  'setup': lambda sb: fxa.ltc_stereo(sb / 'myd_121212_v01f01_pm.wav'),
+                  'args': lambda sb: ['-i', str(sb / 'myd_121212_v01f01_pm.wav'), *SMALL], 'env': OFFLINE})

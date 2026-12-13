@@ -167,6 +167,7 @@ everywhere:
 | [`common/bagit.py`](common/bagit.py) | Updating an existing bag after files change: manifest, Payload-Oxum, tagmanifest. |
 | [`common/filemaker.py`](common/filemaker.py) | FileMaker connections, the AMI and SPEC environment variables, and `--dev-server`. |
 | [`common/colorbars.py`](common/colorbars.py) | Color-bar detection used by `video_processing --trim-colorbars` and `trim_colorbars`. |
+| [`common/ltc.py`](common/ltc.py) | LTC (timecode) detection used by `classify_audio` and by `-p auto` in `video_processing` and `remake_servicecopy_bags`: a channel counts as LTC only if ltcdump decodes a steadily running sequence of timecodes. |
 | [`common/log.py`](common/log.py) | The log line format. |
 | [`common/trello.py`](common/trello.py), [`common/aws.py`](common/aws.py) | Trello credentials and card creation; the AWS SSO check and service-copy bucket name. |
 
@@ -266,7 +267,7 @@ remake_servicecopy_bags -i /path/to/bags --source pm -p auto
 | `-v`, `--verbose` | Show detailed debug logging, including the ffmpeg commands. |
 
 Notes:
-- `left` and `right` copy that channel to both sides and `center` mixes both channels, as in `video_processing`. `auto` measures each channel (and checks for LTC) and pans, keeps, or drops each stream accordingly.
+- `left` and `right` copy that channel to both sides and `center` mixes both channels, as in `video_processing`. `auto` measures each channel (and checks for LTC with the shared detector in `common/ltc.py`, the same one `classify_audio` uses) and pans, keeps, or drops each stream accordingly.
 
 ### hflip_film_packages.py
 

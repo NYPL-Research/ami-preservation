@@ -1,0 +1,256 @@
+{
+  "args": [
+    "-i",
+    "<SANDBOX>/batch",
+    "-p",
+    "auto"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "ffprobe",
+        "-v",
+        "error",
+        "-select_streams",
+        "v:0",
+        "-show_entries",
+        "stream=width,height,sample_aspect_ratio",
+        "-of",
+        "csv=p=0",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffprobe",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-show_entries",
+        "stream=index:stream=codec_type",
+        "-select_streams",
+        "a",
+        "-of",
+        "compact=p=0:nk=1",
+        "-v",
+        "0"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,highpass=f=20,lowpass=f=18000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.0.RMS_level:mode=print",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,highpass=f=20,lowpass=f=18000,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.0.RMS_level:mode=print",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1,volumedetect",
+        "-f",
+        "null",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0.0",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c0",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ltcdump",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0.0",
+        "-t",
+        "240",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:1",
+        "-af",
+        "pan=mono|c0=c1",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-f",
+        "wav",
+        "pipe:1"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ltcdump",
+        "-"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-map",
+        "0:v",
+        "-c:v",
+        "libx264",
+        "-movflags",
+        "faststart",
+        "-pix_fmt",
+        "yuv420p",
+        "-crf",
+        "21",
+        "-vf",
+        "idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=4/3",
+        "<SANDBOX>/batch/myh_123456_v01_sc.mp4"
+      ],
+      "cwd": "<SANDBOX>"
+    },
+    {
+      "argv": [
+        "ffmpeg",
+        "-i",
+        "<SANDBOX>/batch/myh_123456_v01_pm.mkv",
+        "-f",
+        "framemd5",
+        "-an",
+        "<SANDBOX>/batch/myh_123456_v01_pm.framemd5"
+      ],
+      "cwd": "<SANDBOX>"
+    }
+  ],
+  "exit_code": 0,
+  "files_deleted": [
+    "batch/myh_123456_v01_pm.mkv"
+  ],
+  "files_written": {
+    "batch/PreservationMasters/myh_123456_v01_pm.framemd5": {
+      "content": "#format: frame checksums\n#version: 2\n#hash: MD5\n#software: Lavf62.3.100\n#tb 0: 1001/30000\n#media_type 0: video\n#codec_id 0: rawvideo\n#dimensions 0: 720x486\n#sar 0: 10/11\n#stream#, dts,        pts, duration,     size, hash\n0,          0,          0,        1,   524880, 7752754ab3f7c4d4f419a5a11035e3ff\n0,          1,          1,        1,   524880, 55d12a67c44ec00ca68e5616b8001bd4\n0,          2,          2,        1,   524880, a91072cd7b857a6c769d0ec8ba6a6fbd\n0,          3,          3,        1,   524880, 2eb90e7345bd707a68871c56b1d9ddd8\n0,          4,          4,        1,   524880, 2d40dc8a703747e55179532399cfb242\n0,          5,          5,        1,   524880, 2c4a8c7f1e1ef91a948870baceccf884\n0,          6,          6,        1,   524880, 2188efec0a28d93f75df39caa6456dc7\n0,          7,          7,        1,   524880, 9db83bd0f1d00e7f300230300e28a671\n0,          8,          8,        1,   524880, 7bb3013ce163589b0cd931a406c29e6a\n0,          9,          9,        1,   524880, 122172ebdf6a5eb9bb3b6436f929d8ef\n0,         10,         10,        1,   524880, d49a1269a9bf616f7f8896db213449f1\n0,         11,         11,        1,   524880, 4e7927914ec8bfda6d4aea5d3959a467\n0,         12,         12,        1,   524880, 7458041f59145f1e423811c79bfc0703\n0,         13,         13,        1,   524880, 4dc237a680f57a0aedd8043857ea2624\n0,         14,         14,        1,   524880, cd06e3f9764d8470fa95a91a8086a00c\n0,         15,         15,        1,   524880, 668ed0d0f346c783dbe30847ec454e61\n0,         16,         16,        1,   524880, 9fb401695d757f408b256015bf3824f4\n0,         17,         17,        1,   524880, fb0cf88c68a0594a12875d351822a344\n0,         18,         18,        1,   524880, e95d87617ffcca893d51e68dd7c7fdb2\n0,         19,         19,        1,   524880, 44e337a1dced1a98e14609aeb752c030\n0,         20,         20,        1,   524880, 1c947bd7ef9af93921219b9e02e06c45\n0,         21,         21,        1,   524880, 2ee5af7ff5fc3bdd48d8a36aa18b9b97\n0,         22,         22,        1,   524880, 6f2148ad19640b9cd609f6f8a2c2ff08\n0,         23,         23,        1,   524880, 02a7dd335f4fcbb0816e904a93d140d4\n0,         24,         24,        1,   524880, 27937e613128a71a7339e6dca49ffda4\n0,         25,         25,        1,   524880, d433894ae77ea8bb4c582c9ceac145d6\n0,         26,         26,        1,   524880, 1e2fa5da3c8d43bc8366e031574c33a3\n0,         27,         27,        1,   524880, 642947134f33a9b5c213c104e01acb27\n0,         28,         28,        1,   524880, 0f44a027752ac4725e90c0e15552a855\n0,         29,         29,        1,   524880, d2f336f45931e831f3e3f7b6c7f5585d\n0,         30,         30,        1,   524880, 2e9a42073d15a04ce0c32f1978eb3ec4\n0,         31,         31,        1,   524880, c0f5a986ed961eaccdc6d55b3abdc633\n0,         32,         32,        1,   524880, 2a662aaf4c0ebce781e815c1065fb50e\n0,         33,         33,        1,   524880, 7fe4785ba55bb0bdf4006de04fec1c28\n0,         34,         34,        1,   524880, 74254c195b063d9209d1fe04ad9d7526\n0,         35,         35,        1,   524880, 756da351a9183793cc80b732fcbd3595\n0,         36,         36,        1,   524880, 2992168cedf67db25e90852f758de5bd\n0,         37,         37,        1,   524880, bd0d8335981536db5d403515b088e1f9\n0,         38,         38,        1,   524880, fcce03653b780126b1804d859945e7ae\n0,         39,         39,        1,   524880, 25bfc4088da3d00574eb922389ee5a86\n0,         40,         40,        1,   524880, edf54c846e138aa34e0948345e5776ae\n0,         41,         41,        1,   524880, f855613cde5272c4c5aa4bbe306699da\n0,         42,         42,        1,   524880, c0374aa3c2866e33d60fbf557dd04ebd\n0,         43,         43,        1,   524880, 6115e036f99e21c1e6bbe74f9dbde44a\n0,         44,         44,        1,   524880, 7388c02aef1411de4dd2bf992b1d1ec7\n0,         45,         45,        1,   524880, 5773388d67d9ec388d77755fae8cba94\n0,         46,         46,        1,   524880, 2116ee8c0b86bd96ca3fe7430a42c1f6\n0,         47,         47,        1,   524880, b747a3efa68d8af7bee1754a5818c5b6\n0,         48,         48,        1,   524880, 2ff6d151bb86d13f9e9d06ddb8a613dc\n0,         49,         49,        1,   524880, 078949491caf8071bd0a21cc593026e9\n0,         50,         50,        1,   524880, c4482e8d5a705b0597777470c98fdff2\n0,         51,         51,        1,   524880, 7000145ed1ca7f7e369933de16422b95\n0,         52,         52,        1,   524880, ad0d9fd80e5ae70a29ad6e90f1275869\n0,         53,         53,        1,   524880, b72fd1d9c32299342da15cf37b97b9c2\n0,         54,         54,        1,   524880, ddaa925eec093c7f843cf5562173100d\n0,         55,         55,        1,   524880, d8cb8f340cf4a7d7211e10a71b86f3ed\n0,         56,         56,        1,   524880, 0a36a4108de5408201a3e8a8a3c03a04\n0,         57,         57,        1,   524880, 87eb990056e10c85ef9d3b1af28d91d7\n0,         58,         58,        1,   524880, 9add2fd56c72e53d17dd4acca52c7038\n0,         59,         59,        1,   524880, 89c7103eb61384ba3faef1574b450598\n0,         60,         60,        1,   524880, 56bdea2bfdcdab12d9c059f09f884f53\n0,         61,         61,        1,   524880, adeb5865408e4039b15d5b1d49e83b5c\n0,         62,         62,        1,   524880, 934e2c751963fef6dd083ceb15a30184\n0,         63,         63,        1,   524880, e43c8926e9aa08ac9174b099b582ff4f\n0,         64,         64,        1,   524880, 145695726d9a2c8bcccae224a795b3a1\n0,         65,         65,        1,   524880, d4d086daa8e12bc08dc7db2a3d19c31c\n0,         66,         66,        1,   524880, a1bd8906c732c62dbf781a43172620ec\n0,         67,         67,        1,   524880, 69a16f8e3b814e9c3ee3a78ab741387e\n0,         68,         68,        1,   524880, 96a881106f893969d5c73d1b13b68e22\n0,         69,         69,        1,   524880, 0976d07a21d1af615c32d7ffe0507c9e\n0,         70,         70,        1,   524880, 05eb7d1cdabbea703ec3833a80e8c9a4\n0,         71,         71,        1,   524880, f82ed27983dbaeeb0bd9dd61adaea9f3\n0,         72,         72,        1,   524880, fef7de8dd276ecc86640c201bcebea87\n0,         73,         73,        1,   524880, 0a471fd888ec2ecdbafc4d0be929ec38\n0,         74,         74,        1,   524880, 2699125c283a33239caa7652e8aed99f\n0,         75,         75,        1,   524880, 0be34172273b3718e55a052809ecc49a\n0,         76,         76,        1,   524880, d6df00b1a1381736892b30f582e4e4e6\n0,         77,         77,        1,   524880, b14459237ce405fd3274e274a59b0d07\n0,         78,         78,        1,   524880, 2bbea85a19b02b72b7942fa5de8ae7fa\n0,         79,         79,        1,   524880, 83c5f899bd82efc22081371533a519f7\n0,         80,         80,        1,   524880, bcb154c7300fa499499125bd2c4a963d\n0,         81,         81,        1,   524880, 118dc0c19c588d1d6d33d518d2246194\n0,         82,         82,        1,   524880, 79b517c371aeddcac03f4c24e394e0ff\n0,         83,         83,        1,   524880, 0b9fbb112d08a7079ffe4bdb65b6a3c3\n0,         84,         84,        1,   524880, cbbeeb1a80cc2d520301c35a2878bc74\n0,         85,         85,        1,   524880, ffba3c7453e111bfdcf12add86212b4a\n0,         86,         86,        1,   524880, 851980e20fb47c1720865c8ad0d3ca80\n0,         87,         87,        1,   524880, 77e3e2fc3587c32b857ccb00138071b7\n0,         88,         88,        1,   524880, f6abf576975a6b0776777e1daa6d2f12\n0,         89,         89,        1,   524880, 3ac7a9fbe55fc2ee5284808a7a245341\n0,         90,         90,        1,   524880, 1617d0decafa091a53a40fe636c408c8\n0,         91,         91,        1,   524880, f9f30bbbfd9ab121d37cb2ded9b04946\n0,         92,         92,        1,   524880, 54d22140733a4e4cb0e5a71c73d21153\n0,         93,         93,        1,   524880, 23315960f8e503ce47140b5593a62fcd\n0,         94,         94,        1,   524880, 8b902194a29c4a3194722ce4abd092ce\n0,         95,         95,        1,   524880, d349faef3349fdca534b34604018fb30\n0,         96,         96,        1,   524880, 3f2d45fa99c1c5320104a8427a262258\n0,         97,         97,        1,   524880, a73b30b217269f7a5c14a3ac0f90f8c1\n0,         98,         98,        1,   524880, 16280fae3fc9c616668d219a17237fce\n0,         99,         99,        1,   524880, cee65576d25e667af9c529f08bef6127\n0,        100,        100,        1,   524880, fa99e3bc431549d47632fa2cfe1ac289\n0,        101,        101,        1,   524880, 7f0f49afec454730d7c05a4aad5c1e7f\n0,        102,        102,        1,   524880, 4bb071e3b22fc0359a2e6bc5b5e1db17\n0,        103,        103,        1,   524880, e3be376a69a2d961bf05d012fc0a48c0\n0,        104,        104,        1,   524880, 901ef9e896cf139b31c44efd84203321\n0,        105,        105,        1,   524880, badcd1dd637bae36eb51baea80850959\n0,        106,        106,        1,   524880, fe7a11181adba8c0eda249850bf7108b\n0,        107,        107,        1,   524880, d1ec290d1a2bac9bf6528e0eb0745b5a\n0,        108,        108,        1,   524880, 0a107e463fcef69d5efe1601c3119f2f\n0,        109,        109,        1,   524880, 631fade994559bd35402fcc90ac7e3f9\n0,        110,        110,        1,   524880, dfa2bcd3ba1c08fbcf03fb6c1addd657\n0,        111,        111,        1,   524880, 9d787a937d8e032d8fda70c041def10e\n0,        112,        112,        1,   524880, 905652fb92a3bfa5862b2322a1b2c598\n0,        113,        113,        1,   524880, 5113dc1e420773e65f40cf82bc4507b6\n0,        114,        114,        1,   524880, b72f6b93a2d6afcbd93d1273b6aebd56\n0,        115,        115,        1,   524880, b84b4c1975afe4702f11fc498aba7545\n0,        116,        116,        1,   524880, eb4152925a9956d2f76f1d6e31135b97\n0,        117,        117,        1,   524880, ff555a95dc4193ccac5fba6a97575a96\n0,        118,        118,        1,   524880, e65a0d413b2bc64fc23d817613f38f8e\n0,        119,        119,        1,   524880, eb0e8a442974f964763173f06025a61b\n0,        120,        120,        1,   524880, fd545414f6b46d7618340509dfc5307f\n0,        121,        121,        1,   524880, 953060696fa1d3e08e8d774961b98958\n0,        122,        122,        1,   524880, 6f3efe57fd5706d05b56fb0a9473f41f\n0,        123,        123,        1,   524880, 26fba05aca8ae8eb5dc4bf47922d2823\n0,        124,        124,        1,   524880, 057910e54d7330ffb4385312c986c672\n0,        125,        125,        1,   524880, 12816f7967a42ad6552496920da871e4\n0,        126,        126,        1,   524880, ec5d9876c9a67fbd3e7888525d9feab4\n0,        127,        127,        1,   524880, 133853fa16856d319ca28f8125ad0f39\n0,        128,        128,        1,   524880, a73904fb6d23d5d7d98ea720c6de78df\n0,        129,        129,        1,   524880, f58fd86bde268c80cc60a76434be6dd4\n0,        130,        130,        1,   524880, ea7e4f6aad2cf3bc260e96a249f70cb3\n0,        131,        131,        1,   524880, f4760136cf393c7601b292699e4d70b5\n0,        132,        132,        1,   524880, 8d52d6bd6fac0e45556f41e694be6313\n0,        133,        133,        1,   524880, ac2a004082b72c2c4ae70c1674171cdb\n0,        134,        134,        1,   524880, 97f23c548ebc869a8e3929ecdae0fae6\n0,        135,        135,        1,   524880, d4582bd2849e88a91045bba898214683\n0,        136,        136,        1,   524880, bf7bef906fe168f3a5deec0637495fe1\n0,        137,        137,        1,   524880, 1c8747a081686ce50ff84526d409ba5c\n0,        138,        138,        1,   524880, 50eae44771de3b28c7f5e3cdf4a57de1\n0,        139,        139,        1,   524880, 7e69a268583537f6001dbd2ae4d32e2f\n0,        140,        140,        1,   524880, a694e7881a3a857dae12970b2ca4c86a\n0,        141,        141,        1,   524880, 4776ee447b3d8f69445f8a29aad9f522\n0,        142,        142,        1,   524880, 9d0dbb57ebdabda2ea6dd57653193657\n0,        143,        143,        1,   524880, 7b84f91a5959cc4a0cad8bd7c9b74bd7\n0,        144,        144,        1,   524880, 46496ac64a37d79c9966a3fd97daff87\n0,        145,        145,        1,   524880, fa9f30dae9b69edcd209747b2f185959\n0,        146,        146,        1,   524880, 24530d0b5a7bff15851b1b4d79468a05\n0,        147,        147,        1,   524880, 72109637cc27f747825189e628139057\n0,        148,        148,        1,   524880, d5b8a7e47e9b8e8e5583d8df473231ea\n0,        149,        149,        1,   524880, 75277ae8d68a2c17d598ac7943dc86c4\n0,        150,        150,        1,   524880, 66f2eb681aa62d283a7e13fc149839b7\n0,        151,        151,        1,   524880, 7fdb511bf4c61b71770392040a373e32\n0,        152,        152,        1,   524880, c1095080824c2c76c2e4a5bfa5debd43\n0,        153,        153,        1,   524880, ceb2065d92b2c5cbd9c5fab34436bfc4\n0,        154,        154,        1,   524880, 15e9912f187a2ac7f858bfb597e29819\n0,        155,        155,        1,   524880, 93e6175010a8b49fbed0975d4374e251\n0,        156,        156,        1,   524880, 4dc831db8c05858886750501d1d594b9\n0,        157,        157,        1,   524880, 520e4ab813a723126d5193d9dea95d4e\n0,        158,        158,        1,   524880, 4ddfb6ecdaa8044be950e7b251e60590\n0,        159,        159,        1,   524880, 8dc32c9f422ffd4170959adde52e1ef4\n0,        160,        160,        1,   524880, 876b0ea2b1713595670e97c6696e41d0\n0,        161,        161,        1,   524880, 6a87fb15f5bed6871fa160c3b94eec95\n0,        162,        162,        1,   524880, 9338f0311232351d41cd62bc95bc2c78\n0,        163,        163,        1,   524880, f5808dbf35e8910a3151a122495f4461\n0,        164,        164,        1,   524880, 9f30311347e064b54c1dcfa0343ef24b\n0,        165,        165,        1,   524880, a728f431fbf42c63625992a2f373833d\n0,        166,        166,        1,   524880, 65e37d638c1c85f00b124b1319cc8ba7\n0,        167,        167,        1,   524880, ad49241287b206a581ea0acaab41bf80\n0,        168,        168,        1,   524880, 5c79b296e7d40d5ddec2cf93f3114270\n0,        169,        169,        1,   524880, d6ef247adef6eb2382c512999c21bbe0\n0,        170,        170,        1,   524880, 9b4e1ef70dbfbcdbe03dad87c4d74026\n0,        171,        171,        1,   524880, 95ee2007e112a831fc67737874987618\n0,        172,        172,        1,   524880, f0ca09a7df437b92248157d567e8701f\n0,        173,        173,        1,   524880, 4f3943643759f1cb91f5966b8cccefd4\n0,        174,        174,        1,   524880, 0dd16e66b0d15f6c35b655a5dcc128db\n0,        175,        175,        1,   524880, b27284abc6bfb1dc087ba378623b65c0\n0,        176,        176,        1,   524880, 4c22115c8f7eec17703d778ae91e0d72\n0,        177,        177,        1,   524880, 605ddfc88d62de3bb215fb01c730dcf3\n0,        178,        178,        1,   524880, febe95851874aaed5cd92a48133cb506\n0,        179,        179,        1,   524880, 3b13b34870abc4015a0e0356a552926a\n0,        180,        180,        1,   524880, 30a3ec767dffecfb9a2ac7ef45321877\n0,        181,        181,        1,   524880, fab55c2ffd2650c1f42241a5008ec4f7\n0,        182,        182,        1,   524880, 12efb0cf49ff35c0c68478135258b1a3\n0,        183,        183,        1,   524880, e0ab2545e768d3df182833e28d2a305b\n0,        184,        184,        1,   524880, f53d0325da842019fd839f4c691dfc59\n0,        185,        185,        1,   524880, b2703a3f934c4efa2361983f432cde8c\n0,        186,        186,        1,   524880, b0f1c89a5988f9402e159e119fdf3125\n0,        187,        187,        1,   524880, cfdd95cc034ec93b5c381ab32c4715b0\n0,        188,        188,        1,   524880, c179119df610c5134991a507ed332bde\n0,        189,        189,        1,   524880, 35e7dafda9cf990648b20e4962797235\n0,        190,        190,        1,   524880, 46b11384ce634c64ddeacbfc4bb458e3\n0,        191,        191,        1,   524880, 2bc43c5703dda31de1d71be1825e7bf2\n0,        192,        192,        1,   524880, e2c5f950dc25fe25011f77c2e9ec798d\n0,        193,        193,        1,   524880, 3ee69a86ff6ae2ce38294e70f7d53543\n0,        194,        194,        1,   524880, d2c28ba93c0496273232139ed3650124\n0,        195,        195,        1,   524880, 18b8f54ad1b90158ccdef5d62ad6cd8e\n0,        196,        196,        1,   524880, b380498ab4aa24be6332d5caa2d18f16\n0,        197,        197,        1,   524880, 84170e5655092c79191e85a76f8d7b2e\n0,        198,        198,        1,   524880, f46dd7477619c387bfbe31aca98e955c\n0,        199,        199,        1,   524880, 55e77f3c9ac2fcb390062586bb5cdce6\n0,        200,        200,        1,   524880, ea23fab1b8e0e6736c7edf1f4eb0b42b\n0,        201,        201,        1,   524880, 9aef656a617570cb0af08b2e173a6c40\n0,        202,        202,        1,   524880, fa9fbd75f0a4b70cc7d42bc5895ca9b0\n0,        203,        203,        1,   524880, 8df7f49230496d82557007f3e712d896\n0,        204,        204,        1,   524880, f8361d59e51c8a05b5f308539e4af34a\n0,        205,        205,        1,   524880, f9549c4e93b08b32e3b58c40a76c166b\n0,        206,        206,        1,   524880, 20e7191f895f60d6f019ba1a23102238\n0,        207,        207,        1,   524880, 2d735378b32644bac36b8660514e7908\n0,        208,        208,        1,   524880, 8eb4f193b315103248430f641e9a153d\n0,        209,        209,        1,   524880, db187027eb90cfc08ddecf93faa584ef\n0,        210,        210,        1,   524880, 67c4e46008d63280c953c41cdccad9a7\n0,        211,        211,        1,   524880, 491b4810b9f4bb87305c1e82f47e5ce3\n0,        212,        212,        1,   524880, 635e9735714ba1581d10a5228c336a8a\n0,        213,        213,        1,   524880, 39eff626dc8fe508c3069a85e63160fb\n0,        214,        214,        1,   524880, b67d6f45b71dbea7b9aa2fe040fd369c\n0,        215,        215,        1,   524880, 0efe68161567ed336d46d30ed305777a\n0,        216,        216,        1,   524880, 3999a2473acbfa511c270469b7adf021\n0,        217,        217,        1,   524880, ed6e13a3481cfa38a278880c1c82e633\n0,        218,        218,        1,   524880, a3cb7b2e14a7436fc2aa48af904e8dfc\n0,        219,        219,        1,   524880, 549cf26609fac7a7f1f3165008f163df\n0,        220,        220,        1,   524880, 861695a95ae15a5a585ee645bf648a4e\n0,        221,        221,        1,   524880, fda4148ebcba15f37c931dc8868992a2\n0,        222,        222,        1,   524880, 07bbce55c5c1833f06114a6ca13aab66\n0,        223,        223,        1,   524880, 56d7d1be34bff1e148f13c4fbadc5f17\n0,        224,        224,        1,   524880, d8ba769441cac48a249e85ddf626e752\n0,        225,        225,        1,   524880, 6fba3caf9f418e2d12b4f7029dee1233\n0,        226,        226,        1,   524880, f42e4c082e9e31808cea73ef572c750a\n0,        227,        227,        1,   524880, ad0351540d88f91082cecbd3148b1374\n0,        228,        228,        1,   524880, 2a9e232a94e9e63fbc42678eee0422b1\n0,        229,        229,        1,   524880, 11ab914e044c847b6ad8b1b21e7a1a71\n0,        230,        230,        1,   524880, b445f4f9fa1b9d173096826c71084e5f\n0,        231,        231,        1,   524880, bb14417e1e915fdf4b2b7b5c77985722\n0,        232,        232,        1,   524880, cae3261a282dc83880e84c69513481bc\n0,        233,        233,        1,   524880, c8b26a5488f6155fde6c40bd871b7e2a\n0,        234,        234,        1,   524880, 20df0e2ab89abcc511b0f9530d3c2cbd\n0,        235,        235,        1,   524880, d953063d2319743b2a467918e6885c36\n0,        236,        236,        1,   524880, ce52938a51264ac23da632d653e2d8fe\n0,        237,        237,        1,   524880, ea0bb477fa7dfafd2ab953ace566a6c5\n0,        238,        238,        1,   524880, a16eb44653e6c3dda278808bfc098009\n0,        239,        239,        1,   524880, 8bb37e00b88a7feb1fb91fa4d09d053f\n0,        240,        240,        1,   524880, 5af5dbae9c3c6ed150f24b7b47ce90c2\n0,        241,        241,        1,   524880, 3fd695dda39e7363e1ede984a7556257\n0,        242,        242,        1,   524880, 695df513689f14ad23ee015374a82362\n0,        243,        243,        1,   524880, 0463b0b0736636bf3bc187fa850b8580\n0,        244,        244,        1,   524880, 8eb1f30ebf9c420675493a1798f61f7d\n0,        245,        245,        1,   524880, e5b002b2d3e5c21426d68aeac3d92e1f\n0,        246,        246,        1,   524880, dd50ea26d1877037b13d55b1418f2ce2\n0,        247,        247,        1,   524880, 26e014d7a894eed4e34e6cac07ea437e\n0,        248,        248,        1,   524880, 5d659823753499641b88df6e9315ed1e\n0,        249,        249,        1,   524880, bd192f7c7d2ad49c3956385e91d893f1\n0,        250,        250,        1,   524880, aaa53b9b16809a778e38b22abb9cf9e1\n0,        251,        251,        1,   524880, 260c137748e3cf25361f635ef91ca603\n0,        252,        252,        1,   524880, a64b6334194ede18fee1c1c3e73b480b\n0,        253,        253,        1,   524880, 3bcad16dd648d9b9b2fed55ed20e1205\n0,        254,        254,        1,   524880, fed65c03c9c6a127396a3d838169c2b6\n0,        255,        255,        1,   524880, 5533c10ef7fd9e25d16747054d5bc88e\n0,        256,        256,        1,   524880, 4e8e90e53bf81e0eabe2f8d4c123166d\n0,        257,        257,        1,   524880, 18372a8513a33d7a9f65a461f7d954e3\n0,        258,        258,        1,   524880, f9eea2ee2b3e024d363832faee9e4e9e\n0,        259,        259,        1,   524880, 39adeb050b1d5a0d48447d87faccf52c\n0,        260,        260,        1,   524880, 09f873d2996a14a9dde6774c68c4eec6\n0,        261,        261,        1,   524880, e1656611fc94b7718a27e16d7f07852a\n0,        262,        262,        1,   524880, 539e01bc2b3fcd19cb7e6969bfaf501d\n0,        263,        263,        1,   524880, e6c2b9df6c528b499fd8ded535742015\n0,        264,        264,        1,   524880, 4e0065cd5113e29bc5898132b4553a4f\n0,        265,        265,        1,   524880, 4a5c722b54b3daafdbc6cfed9eaa79d4\n0,        266,        266,        1,   524880, c3adaceec6b8f0023c79f224a7376d60\n0,        267,        267,        1,   524880, 6a04e5a6226da54dcd7fd0014daf09e1\n0,        268,        268,        1,   524880, 6706f56af1911707442f6c78eb5c436c\n0,        269,        269,        1,   524880, fc78616e6bb76812627175263d1b6e71\n0,        270,        270,        1,   524880, d3fe7a039f65b2f1e96d6d39b737de0a\n0,        271,        271,        1,   524880, 477deeec2b345620090afa752a0ebad4\n0,        272,        272,        1,   524880, 8440e304aa5946ad85080269f05bd8c2\n0,        273,        273,        1,   524880, 0d9ae35a1bde97904fa9e034d02f5aea\n0,        274,        274,        1,   524880, e99512057297575ea4b4f726deab7ef6\n0,        275,        275,        1,   524880, b7fd2d382910ad39e502df840e6f1064\n0,        276,        276,        1,   524880, bea989eaf241c18cb87df3f47d2f12f2\n0,        277,        277,        1,   524880, 8ab09cfb657099bc4a206b8c2ed8253c\n0,        278,        278,        1,   524880, 1024ba32dc69d1848fe56e68c964ec02\n0,        279,        279,        1,   524880, 0285bf81d66b042d483182daace96a91\n0,        280,        280,        1,   524880, 7b359b6b2b5bbd3336da485d1a097733\n0,        281,        281,        1,   524880, 5012ea2e23aaa5da5c6ebbf1b2c3e4b5\n0,        282,        282,        1,   524880, 04022767b33d1d8bbb59eddf819d090a\n0,        283,        283,        1,   524880, d470e3452b1963d018bcb6451c37b339\n0,        284,        284,        1,   524880, fc8a50b5d0ce77ce63688b459c156a42\n0,        285,        285,        1,   524880, f36b069fb0d391f31bdb5a8d2ac3c9d4\n0,        286,        286,        1,   524880, ddfd8f52eb06a27a9750d3e60456522d\n0,        287,        287,        1,   524880, 4a497c087e208216cbe1c9c9cd0a590e\n0,        288,        288,        1,   524880, e0a31bae80e669e76e33b7532b5a01d6\n0,        289,        289,        1,   524880, 4b5dd163267dde421b48da52484d5e79\n0,        290,        290,        1,   524880, b55b417b17a225b1caf4a7494fa050ed\n0,        291,        291,        1,   524880, 30b39cf50b37d8b1af45601aa599938b\n0,        292,        292,        1,   524880, 5677d7178feae64fa1d0d9ad45609f11\n0,        293,        293,        1,   524880, f289b674da8e1318805b40ec5a62b713\n0,        294,        294,        1,   524880, 64d209ddf268aefea179328d1b951670\n0,        295,        295,        1,   524880, 133bffab571a2061518df9f99be0beec\n0,        296,        296,        1,   524880, 5025b903f795aa6d0cc22c606cfb00ae\n0,        297,        297,        1,   524880, beb06769336c3786c75866f0e0ce2287\n0,        298,        298,        1,   524880, 5b0ce80cb5126beceb937e1d3582bc5c\n0,        299,        299,        1,   524880, 86998189786e6323851ec39c47e33f66\n0,        300,        300,        1,   524880, 114b7362f99d90cdfa689e23ad1368c6\n0,        301,        301,        1,   524880, 3cbdee4e04e33e1bcf9882c92aa99173\n0,        302,        302,        1,   524880, 96eafc76e1c1361aadfe21a040e76312\n0,        303,        303,        1,   524880, 6e04aa087d325756be698808bff7da8d\n0,        304,        304,        1,   524880, 90788134e7756fdaba07819fd8175d4e\n0,        305,        305,        1,   524880, 5a37db2b94d5874849471a0daddd4a7d\n0,        306,        306,        1,   524880, 34528bcfacfd67159145ddeee9b3a790\n0,        307,        307,        1,   524880, 43fd15cc142b204bad5ccee187b4f1fa\n0,        308,        308,        1,   524880, 7310f9f94fc84689486321ac22aaf591\n0,        309,        309,        1,   524880, 6e91e41bfe629e6332a02c37bcd33205\n0,        310,        310,        1,   524880, 571ebbce88c4bed1e0215de3128b3e62\n0,        311,        311,        1,   524880, 137fb6d7f7107a82de535f1f4fdd6ec6\n0,        312,        312,        1,   524880, d206ef00c58de2fba50bbb8b79147afb\n0,        313,        313,        1,   524880, 36bfd1ec0acbfdd3205e9d87e2039f40\n0,        314,        314,        1,   524880, 30f9941c7e166a7959eb39caf393cf6a\n0,        315,        315,        1,   524880, ed6b413dbcc3c1194ff8dd8c9da8f7b7\n0,        316,        316,        1,   524880, ac7280b283eea308274e586c8d37a220\n0,        317,        317,        1,   524880, 83f5b45ccae3e8560ba938639cc363ef\n0,        318,        318,        1,   524880, b7cd2e34b346474c20b197ac5911e85b\n0,        319,        319,        1,   524880, 7f29997686bc40900dae03dc9c9657f2\n0,        320,        320,        1,   524880, 5c4e5841a756be97ebbdceb271276169\n0,        321,        321,        1,   524880, 5debe5672405172756fb8b4287cbd20b\n0,        322,        322,        1,   524880, 28d85a80e786bdfbae7d3373f11afff9\n0,        323,        323,        1,   524880, a617c3316bbb5219dd2daac8bd0be635\n0,        324,        324,        1,   524880, c6fea6ea3c1e5a2533e3312aaaec102a\n0,        325,        325,        1,   524880, 53c2ccb9db80e9f9386b789a061c64f3\n0,        326,        326,        1,   524880, dab71ef892f35e47b6cbe410547b9bce\n0,        327,        327,        1,   524880, ad2859d01d72ed80ebca1f0c5002ab61\n0,        328,        328,        1,   524880, 7798015c40a6575b90765be7f7381a4e\n0,        329,        329,        1,   524880, c261cd9ac7b7f86d78065cd71a5da375\n0,        330,        330,        1,   524880, 431c541d65119d1176fd153645d0f6b6\n0,        331,        331,        1,   524880, 34620211d90a93013124bf6a9ffb94c6\n0,        332,        332,        1,   524880, dcdbe3e1c9d92b69236c952fdffbead6\n0,        333,        333,        1,   524880, 5345c59ff6f5041ffbcd91f4086cdcc9\n0,        334,        334,        1,   524880, 517a18129c356593be697f09e6e98fe2\n0,        335,        335,        1,   524880, c268f27fbca9d4a876b6ba1866035e7b\n0,        336,        336,        1,   524880, 166e4ee4de68fb33a4355d9ac2c67873\n0,        337,        337,        1,   524880, ef5ee28432b6c94a002383f39676dc56\n0,        338,        338,        1,   524880, 43fa6658cea4b596783c0ef50ab18772\n0,        339,        339,        1,   524880, 34f45eb4cb49a1dd0da9a036f5f86d5c\n0,        340,        340,        1,   524880, 0b7aebd3ef0e21195a3da34ec3df4002\n0,        341,        341,        1,   524880, dfbe7dd7864b243d830f363d51daa644\n0,        342,        342,        1,   524880, 34d4ab3aad22434f3882d1c6a4fe559b\n0,        343,        343,        1,   524880, 2fb7eb93c64f18670cde24e92f0ae3d5\n0,        344,        344,        1,   524880, 06f7484e490e99a982c9ee310d3c2ad9\n0,        345,        345,        1,   524880, f2b2a56859503b602520a707b8f73f6b\n0,        346,        346,        1,   524880, cc75367485165ff8d1e4ac8aed9da3e8\n0,        347,        347,        1,   524880, 8cee01764ae9cbbd3690acb9a7ccebf2\n0,        348,        348,        1,   524880, 8c9c556c106a802a8617382c3d2bf374\n0,        349,        349,        1,   524880, 33bf34c7cb6e8106d92bd17ff0717e66\n0,        350,        350,        1,   524880, 6d71f20d70a235889e3f2b4f858e7104\n0,        351,        351,        1,   524880, ab798f7b203a5a193e174869d1f7c5c8\n0,        352,        352,        1,   524880, 0e106fe0b090f2c1ae649f6de6147c8d\n0,        353,        353,        1,   524880, 1ebabdaffdebc8ca3d1a2715222e0200\n0,        354,        354,        1,   524880, 516a9a7cdb1e65f51ce5db752d651fd5\n0,        355,        355,        1,   524880, f7ae3d5d6981311254678b64c3587eb9\n0,        356,        356,        1,   524880, b4ed934855a69e8d22c8c7f6098fc8ff\n0,        357,        357,        1,   524880, b80505d5479771cebe2ae2c73bc66a5b\n0,        358,        358,        1,   524880, d8223aa4ee0c45b70370609de4be6333\n0,        359,        359,        1,   524880, 74abbd93a22a93e065cc5436e7c095a2\n",
+      "size": 29022,
+      "status": "created"
+    },
+    "batch/PreservationMasters/myh_123456_v01_pm.mkv": {
+      "size": 11842553,
+      "status": "created"
+    },
+    "batch/ServiceCopies/myh_123456_v01_sc.mp4": {
+      "size": 3175149,
+      "status": "created"
+    }
+  },
+  "module": "video_processing",
+  "stderr": "<DATETIME> - INFO - Converting MKV and DV to MP4...\n<DATETIME> - INFO -   → Analyzing audio for auto-panning (probing 240s starting at <SECONDS>)...\n<DATETIME> - INFO - Detected 1 audio streams: [1] in <SANDBOX>/batch/myh_123456_v01_pm.mkv\n<DATETIME> - INFO - Analyzing audio stream: 1\n<DATETIME> - INFO - Stream 1 – L: nf=-24.6dB p50=-24.6dB p95=-24.6dB thr=-16.6dB act=0.00% mean=-28.7 max=-12.6 | R: nf=-18.2dB p50=-18.2dB p95=-18.2dB thr=-10.2dB act=0.00% mean=-18.1 max=-18.0\n<DATETIME> - INFO - Found LTC matches: []\n<DATETIME> - INFO - Found LTC matches: ['<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>', '<TIME>']\n<DATETIME> - INFO - LTC score → fps=<N> monotonic_ratio=1.00 valid=288 unique=288\n<DATETIME> - INFO - Stream 1: Right LTC + left silent → dropping stream.\n<DATETIME> - INFO -   → All audio streams stripped (LTC/Silence). No audio mapped.\n<DATETIME> - INFO - FFmpeg command: ffmpeg -i <SANDBOX>/batch/myh_123456_v01_pm.mkv -map 0:v -c:v libx264 -movflags faststart -pix_fmt yuv420p -crf 21 -vf idet,bwdif=1,crop=w=720:h=480:x=0:y=4,setdar=4/3 <SANDBOX>/batch/myh_123456_v01_sc.mp4\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 7887 kb/s\n  Stream #0:0: Video: ffv1, yuv420p(tv, progressive), 720x486, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:     0 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:     0 BFF:     0 Progressive:     0 Undetermined:     0\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> h264 (libx264))\nPress [q] to stop, [?] for help\n[libx264 @ <ADDR>] using SAR=8/9\n[libx264 @ <ADDR>] using cpu capabilities: ARMv8 NEON DotProd I8MM\n[libx264 @ <ADDR>] profile High, level 3.1, 4:2:0, 8-bit\n[libx264 @ <ADDR>] 264 - core 165 r3222 b35605a - H.264/MPEG-4 AVC codec - Copyleft 2003-2025 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=12 lookahead_threads=2 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=25 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=21.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00\nOutput #0, mp4, to '<SANDBOX>/batch/myh_123456_v01_sc.mp4':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: h264 (avc1 / <ADDR>), yuv420p(tv, progressive), 720x480 [SAR 8:9 DAR 4:3], q=2-31, 59.94 fps, 60k tbn\n    Metadata:\n      encoder         : Lavc62.11.100 libx264\n      DURATION        : <TIME>\n    Side data:\n      cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A\n[Parsed_idet_0 @ <ADDR>] Repeated Fields: Neither:   360 Top:     0 Bottom:     0\n[Parsed_idet_0 @ <ADDR>] Single frame detection: TFF:   148 BFF:   151 Progressive:    61 Undetermined:     0\n[Parsed_idet_0 @ <ADDR>] Multi frame detection: TFF:   148 BFF:   151 Progressive:    61 Undetermined:     0\n[mp4 @ <ADDR>] Starting second pass: moving the moov atom to the beginning of the file\n[out#0/mp4 @ <ADDR>] video:3091KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.301681%\n[libx264 @ <ADDR>] frame I:3     Avg QP:14.78  size: 14164\n[libx264 @ <ADDR>] frame P:181   Avg QP:23.58  size:  5482\n[libx264 @ <ADDR>] frame B:536   Avg QP:29.50  size:  3974\n[libx264 @ <ADDR>] consecutive B-frames:  0.7%  0.0%  0.4% 98.9%\n[libx264 @ <ADDR>] mb I  I16..4: 49.3% 37.3% 13.4%\n[libx264 @ <ADDR>] mb P  I16..4:  1.3%  3.2%  0.5%  P16..4: 11.2%  5.1%  3.2%  0.0%  0.0%    skip:75.5%\n[libx264 @ <ADDR>] mb B  I16..4:  0.2%  0.2%  0.0%  B16..8: 13.2%  1.7%  0.5%  direct: 4.4%  skip:79.7%  L0:61.4% L1:31.3% BI: 7.3%\n[libx264 @ <ADDR>] 8x8 transform intra:57.1% inter:28.0%\n[libx264 @ <ADDR>] coded y,uvDC,uvAC intra: 9.4% 22.9% 20.6% inter: 4.6% 13.6% 12.7%\n[libx264 @ <ADDR>] i16 v,h,dc,p: 66% 30%  4%  0%\n[libx264 @ <ADDR>] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu:  6%  9% 83%  0%  0%  0%  0%  0%  0%\n[libx264 @ <ADDR>] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 28% 22% 32%  2%  2%  3%  4%  3%  3%\n[libx264 @ <ADDR>] i8c dc,h,v,p: 61% 22% 17%  1%\n[libx264 @ <ADDR>] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ <ADDR>] ref P L0: 49.6%  7.8% 25.4% 17.3%\n[libx264 @ <ADDR>] ref B L0: 84.1% 12.1%  3.8%\n[libx264 @ <ADDR>] ref B L1: 94.7%  5.3%\n[libx264 @ <ADDR>] kb/s:2107.83\n<DATETIME> - INFO - MP4 created: <SANDBOX>/batch/myh_123456_v01_sc.mp4\n<DATETIME> - INFO - Generating framemd5 files...\nffmpeg version <VERSION> Copyright (c) 2000-2025 the FFmpeg developers\n  built with Apple clang version <VERSION> (clang-1700.6.4.2)\n  configuration: --prefix=/opt/homebrew/Cellar/ffmpeg/8.0.1 --enable-shared --cc=clang --host-cflags= --host-ldflags= --enable-gpl --enable-libaom --enable-libdav1d --enable-libharfbuzz --enable-libmp3lame --enable-libopus --enable-libsnappy --enable-libsvtav1 --enable-libtheora --enable-libvorbis --enable-libvpx --enable-libx264 --enable-libx265 --enable-libfontconfig --enable-libfreetype --enable-frei0r --enable-libass --enable-demuxer=dash --enable-neon --enable-opencl --enable-audiotoolbox --enable-videotoolbox --disable-htmlpages --enable-libjxl\n  libavutil      60.  8.100 / 60.  8.100\n  libavcodec     62. 11.100 / 62. 11.100\n  libavformat    62.  3.100 / 62.  3.100\n  libavdevice    62.  1.100 / 62.  1.100\n  libavfilter    11.  4.100 / 11.  4.100\n  libswscale      9.  1.100 /  9.  1.100\n  libswresample   6.  1.100 /  6.  1.100\n[aist#0:1/pcm_s24le @ <ADDR>] Guessed Channel Layout: stereo\nInput #0, matroska,webm, from '<SANDBOX>/batch/myh_123456_v01_pm.mkv':\n  Metadata:\n    encoder         : Lavf\n  Duration: <TIME>, start: 0.000000, bitrate: 7887 kb/s\n  Stream #0:0: Video: ffv1, yuv420p(tv, progressive), 720x486, SAR 10:11 DAR 400:297, 29.97 fps, 29.97 tbr, 1k tbn\n    Metadata:\n      ENCODER         : Lavc ffv1\n      DURATION        : <TIME>\n  Stream #0:1: Audio: pcm_s24le, 48000 Hz, stereo, s32 (24 bit), 2304 kb/s\n    Metadata:\n      ENCODER         : Lavc pcm_s24le\n      DURATION        : <TIME>\nStream mapping:\n  Stream #0:0 -> #0:0 (ffv1 (native) -> rawvideo (native))\nPress [q] to stop, [?] for help\nOutput #0, framemd5, to '<SANDBOX>/batch/myh_123456_v01_pm.framemd5':\n  Metadata:\n    encoder         : Lavf62.3.100\n  Stream #0:0: Video: rawvideo (I420 / <ADDR>), yuv420p(tv, progressive), 720x486 [SAR 10:11 DAR 400:297], q=2-31, 125845 kb/s, 29.97 fps, 29.97 tbn\n    Metadata:\n      encoder         : Lavc62.11.100 rawvideo\n      DURATION        : <TIME>\n[out#0/framemd5 @ <ADDR>] video:184528KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\n<DATETIME> - INFO - Moving files...\n",
+  "stdout": ""
+}

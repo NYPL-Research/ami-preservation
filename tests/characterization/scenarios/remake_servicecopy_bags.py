@@ -92,3 +92,17 @@ SCENARIOS = [
 SCENARIOS.append({'name': 'remake_servicecopy_bags-pm-pan-auto', 'module': 'remake_servicecopy_bags',
                   'setup': _pm_right, 'args': _args('-p', 'auto'), 'timeout': 180})
 
+# -p auto on a PM with real LTC on the right channel.
+import fixtures_audio_extra as _fxa
+
+
+def _pm_ltc(sb):
+    bag = sb / 'bags' / 'bag1'
+    _fxa.ltc_stereo(bag / 'data' / 'PreservationMasters' / f'{ID}_pm.mkv', video=True)
+    fx.video(bag / 'data' / 'ServiceCopies' / f'{ID}_sc.mp4', standard=fx.NTSC_480, seconds=1, container='mp4',
+             vcodec='libx264')
+    fxe.make_bag(bag)
+
+
+SCENARIOS.append({'name': 'remake_servicecopy_bags-pm-pan-auto-ltc', 'module': 'remake_servicecopy_bags',
+                  'setup': _pm_ltc, 'args': _args('-p', 'auto'), 'timeout': 300})

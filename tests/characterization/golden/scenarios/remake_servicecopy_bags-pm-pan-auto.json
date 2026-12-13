@@ -74,6 +74,12 @@
     {
       "argv": [
         "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0",
         "-t",
         "120",
         "-i",
@@ -102,6 +108,12 @@
     {
       "argv": [
         "ffmpeg",
+        "-hide_banner",
+        "-nostats",
+        "-loglevel",
+        "error",
+        "-ss",
+        "0",
         "-t",
         "120",
         "-i",
